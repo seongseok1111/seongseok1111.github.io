@@ -48,27 +48,65 @@
       padding: 0 24px;
     }
 
-    /* 상단 네비게이션 (좌측 로고 제거, 우측 정렬) */
+    /* 상단 네비게이션 */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.85);
+      background: rgba(11, 17, 32, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-inner {
-      height: 60px;
+      min-height: 64px;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* 왼쪽 상단: 내쓰만 = 내가 쓰려고 만든 앱 */
+    .brand-formula {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand-eq {
+      color: #7dd3fc;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand-meaning {
+      color: #f1f5f9;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
       gap: 24px;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -122,40 +160,19 @@
       max-width: 720px;
     }
 
-    /* 내쓰만 = 내가 쓰려고 만든 앱 강조 배지 */
-    .hero-formula {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      margin-bottom: 26px;
-      flex-wrap: wrap;
-    }
-
-    .formula-brand {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: -0.01em;
-    }
-
-    .formula-eq {
+      border: 1px solid rgba(56, 189, 248, 0.28);
       color: #7dd3fc;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .formula-meaning {
-      color: #e0f2fe;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
     }
 
     .hero h1 {
@@ -718,10 +735,21 @@
         display: none;
       }
       .hero {
-        padding: 60px 0 88px;
+        padding: 64px 0 88px;
       }
       .phone-frame {
         max-width: 215px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-pill {
+        font-size: 12px;
+        padding: 3px 8px;
+      }
+      .brand-eq,
+      .brand-meaning {
+        font-size: 12.5px;
       }
     }
   </style>
@@ -731,6 +759,12 @@
   <!-- 상단 네비게이션 -->
   <nav class="navbar">
     <div class="container nav-inner">
+      <a href="#" class="brand-formula">
+        <span class="brand-pill" data-ko="내쓰만" data-en="NAESSEUMAN">내쓰만</span>
+        <span class="brand-eq">=</span>
+        <span class="brand-meaning" data-ko="내가 쓰려고 만든 앱" data-en="Apps I Built for Myself">내가 쓰려고 만든 앱</span>
+      </a>
+
       <div class="nav-right">
         <ul class="nav-links">
           <li><a href="#apps" data-ko="출시 앱" data-en="Apps">출시 앱</a></li>
@@ -746,11 +780,7 @@
   <header class="hero">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-formula">
-          <span class="formula-brand" data-ko="내쓰만" data-en="NAESSEUMAN">내쓰만</span>
-          <span class="formula-eq">=</span>
-          <span class="formula-meaning" data-ko="내가 쓰려고 만든 앱" data-en="Apps I Built for Myself">내가 쓰려고 만든 앱</span>
-        </div>
+        <div class="hero-badge">ANDROID APP STUDIO</div>
 
         <h1
           data-ko="<span class='hl'>내</span>가 <span class='hl'>쓰</span>려고 <span class='hl'>만</span>들었기에,<br>군더더기 없이 편합니다."
