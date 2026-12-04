@@ -354,85 +354,193 @@
       flex-wrap: wrap;
     }
 
-    /* 우측 미니 앱 UI 목업 */
+    /* 우측 실제 스크린샷 스마트폰 프레임 */
     .mockup-stage {
       background: linear-gradient(145deg, #eff6ff 0%, #e0f2fe 100%);
       border-radius: 20px;
-      padding: 24px;
+      padding: 28px 20px 22px;
       border: 1px solid #dbeafe;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       position: relative;
     }
 
-    .mockup-phone {
+    .phone-carousel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 230px;
+      background: #0f172a;
+      padding: 8px;
+      border-radius: 30px;
+      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      position: relative;
+    }
+
+    .phone-screen {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #1e293b;
+      cursor: zoom-in;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 450px;
+      object-fit: cover;
+      transition: opacity 0.22s ease, transform 0.25s ease;
+    }
+
+    .phone-screen:hover img {
+      transform: scale(1.015);
+    }
+
+    .screen-fallback {
+      display: none;
+      padding: 24px 16px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .slide-nav-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1e293b;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: all 0.15s ease;
+    }
+
+    .slide-nav-btn:hover {
       background: #ffffff;
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
-      border: 1px solid #e2e8f0;
-    }
-
-    .mockup-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .mockup-live {
-      color: #2563eb;
-      background: #eff6ff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-    }
-
-    .rate-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f8fafc;
-      margin-bottom: 10px;
-      border: 1px solid #f1f5f9;
-    }
-
-    .rate-row.active {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-    }
-
-    .rate-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .cur-code {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .cur-name {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .cur-val {
-      text-align: right;
-      font-weight: 800;
-      font-size: 15.5px;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .rate-row.active .cur-val {
       color: var(--primary);
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .slide-nav-btn.visible {
+      display: inline-flex;
+    }
+
+    .slide-dots {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .slide-dots.visible {
+      display: flex;
+    }
+
+    .slide-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: #94a3b8;
+      opacity: 0.45;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .slide-dot.active {
+      width: 20px;
+      background: var(--primary);
+      opacity: 1;
+    }
+
+    .zoom-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* 스크린샷 확대 모달 (라이트박스) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      max-width: 92vw;
+      max-height: 90vh;
+    }
+
+    .lightbox-img {
+      max-width: 82vw;
+      max-height: 86vh;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.18);
     }
 
     /* 섹션 공통 헤더 */
@@ -610,6 +718,9 @@
       .hero {
         padding: 64px 0 88px;
       }
+      .phone-frame {
+        max-width: 215px;
+      }
     }
   </style>
 </head>
@@ -702,41 +813,32 @@
         </div>
       </div>
 
-      <!-- 우측 프리뷰 UI (나중에 실제 앱 스크린샷 이미지로 교체 가능) -->
+      <!-- 우측 실제 앱 스크린샷 영역 -->
       <div class="mockup-stage">
-        <div class="mockup-phone">
-          <div class="mockup-top">
-            <span>CURRENCY PREVIEW</span>
-            <span class="mockup-live">LIVE CALC</span>
-          </div>
-          <div class="rate-row active">
-            <div>
-              <div class="cur-code">USD</div>
-              <div class="cur-name">US Dollar</div>
+        <div class="phone-carousel">
+          <button type="button" class="slide-nav-btn" id="prevSlideBtn" aria-label="이전 스크린샷">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="phone-frame">
+            <div class="phone-screen" id="phoneScreen">
+              <img id="screenImg" src="images/exchange-1.png" alt="내쓰만 환율계산기 스크린샷">
+              <div class="screen-fallback" id="screenFallback">
+                <code>images/exchange-1.png</code><br>스크린샷을 업로드해 주세요.
+              </div>
             </div>
-            <div class="cur-val">100.00</div>
           </div>
-          <div class="rate-row">
-            <div>
-              <div class="cur-code">KRW</div>
-              <div class="cur-name">Korean Won</div>
-            </div>
-            <div class="cur-val">138,500</div>
-          </div>
-          <div class="rate-row">
-            <div>
-              <div class="cur-code">JPY</div>
-              <div class="cur-name">Japanese Yen</div>
-            </div>
-            <div class="cur-val">15,240</div>
-          </div>
-          <div class="rate-row">
-            <div>
-              <div class="cur-code">EUR</div>
-              <div class="cur-name">Euro</div>
-            </div>
-            <div class="cur-val">92.40</div>
-          </div>
+
+          <button type="button" class="slide-nav-btn" id="nextSlideBtn" aria-label="다음 스크린샷">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="slide-dots" id="slideDots"></div>
+
+        <div class="zoom-hint" id="zoomHint">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          <span data-ko="클릭하여 크게 보기" data-en="Click to enlarge">클릭하여 크게 보기</span>
         </div>
       </div>
     </section>
@@ -817,6 +919,20 @@
     </div>
   </footer>
 
+  <!-- 스크린샷 확대 보기 모달 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">&times;</button>
+    <div class="lightbox-inner">
+      <button type="button" class="slide-nav-btn" id="lbPrevBtn" aria-label="이전 스크린샷">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img src="" alt="앱 스크린샷 확대" class="lightbox-img" id="lightboxImg">
+      <button type="button" class="slide-nav-btn" id="lbNextBtn" aria-label="다음 스크린샷">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
   <script>
     // 한/영 언어 전환
     const langBtn = document.getElementById('langToggle');
@@ -846,6 +962,142 @@
         window.location.href = 'mailto:seongseok1111@gmail.com';
       }
     });
+
+    // 앱 스크린샷 갤러리 (exchange-1.png ~ exchange-5.png 자동 감지)
+    const screenshotCandidates = [
+      'images/exchange-1.png',
+      'images/exchange-2.png',
+      'images/exchange-3.png',
+      'images/exchange-4.png',
+      'images/exchange-5.png'
+    ];
+
+    const screenImg = document.getElementById('screenImg');
+    const screenFallback = document.getElementById('screenFallback');
+    const phoneScreen = document.getElementById('phoneScreen');
+    const prevBtn = document.getElementById('prevSlideBtn');
+    const nextBtn = document.getElementById('nextSlideBtn');
+    const dotsWrap = document.getElementById('slideDots');
+    const zoomHint = document.getElementById('zoomHint');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lbPrevBtn = document.getElementById('lbPrevBtn');
+    const lbNextBtn = document.getElementById('lbNextBtn');
+
+    let slides = [];
+    let currentIndex = 0;
+
+    function checkImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function updateSlide(index) {
+      if (!slides.length) return;
+      currentIndex = (index + slides.length) % slides.length;
+      screenImg.style.opacity = '0.35';
+      setTimeout(() => {
+        screenImg.src = slides[currentIndex];
+        lightboxImg.src = slides[currentIndex];
+        screenImg.style.opacity = '1';
+      }, 90);
+
+      dotsWrap.querySelectorAll('.slide-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    async function initGallery() {
+      const results = await Promise.all(screenshotCandidates.map(checkImage));
+      slides = results.filter(Boolean);
+
+      if (slides.length === 0) {
+        screenImg.style.display = 'none';
+        screenFallback.style.display = 'block';
+        zoomHint.style.display = 'none';
+        phoneScreen.style.cursor = 'default';
+        return;
+      }
+
+      screenImg.src = slides[0];
+      screenImg.style.display = 'block';
+      screenFallback.style.display = 'none';
+
+      if (slides.length > 1) {
+        prevBtn.classList.add('visible');
+        nextBtn.classList.add('visible');
+        lbPrevBtn.classList.add('visible');
+        lbNextBtn.classList.add('visible');
+        dotsWrap.classList.add('visible');
+
+        dotsWrap.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `${idx + 1}번 스크린샷`);
+          dot.addEventListener('click', () => updateSlide(idx));
+          dotsWrap.appendChild(dot);
+        });
+      }
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => updateSlide(currentIndex + 1));
+    lbPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateSlide(currentIndex - 1);
+    });
+    lbNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      updateSlide(currentIndex + 1);
+    });
+
+    // 확대 모달 열기/닫기
+    phoneScreen.addEventListener('click', () => {
+      if (!slides.length) return;
+      lightboxImg.src = slides[currentIndex];
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && slides.length > 1) updateSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight' && slides.length > 1) updateSlide(currentIndex + 1);
+    });
+
+    // 모바일 스와이프 지원
+    let touchStartX = 0;
+    phoneScreen.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    phoneScreen.addEventListener('touchend', (e) => {
+      if (slides.length <= 1) return;
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        updateSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+    }, { passive: true });
+
+    initGallery();
   </script>
 
 </body>
