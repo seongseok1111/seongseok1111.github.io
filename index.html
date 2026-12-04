@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEONGSEOK | Android Apps</title>
+  <meta name="description" content="일상에 꼭 필요한 실용적인 안드로이드 앱을 만듭니다.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --tag-bg: #eff6ff;
+      --tag-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 상단 헤더 */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 48px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--tag-text);
+      background-color: var(--tag-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* 본문 섹션 */
+    main {
+      padding: 48px 0 64px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .app-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: var(--tag-bg);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .app-category {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .app-desc {
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .app-card.coming-soon {
+      border-style: dashed;
+      background-color: #fbfdff;
+      justify-content: center;
+      text-align: center;
+      min-height: 220px;
+    }
+
+    .coming-soon p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 8px;
+    }
+
+    /* 문의 영역 */
+    .contact-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-box h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .contact-box p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* 푸터 */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge">ANDROID DEVELOPER</span>
+      <h1>SEONGSEOK</h1>
+      <p>일상에서 가볍고 편리하게 쓸 수 있는 실용적인 안드로이드 앱을 만듭니다.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">출시 앱</h2>
+
+    <div class="app-grid">
+      <!-- 앱 1: 내쓰만 환율계산기 -->
+      <article class="app-card">
+        <div>
+          <div class="app-header">
+            <div class="app-icon">💱</div>
+            <!-- 아이콘 이미지를 올리면 위 줄 대신 <div class="app-icon"><img src="images/exchange-icon.png" alt="내쓰만 환율계산기"></div> 사용 -->
+            <div>
+              <div class="app-name">내쓰만 환율계산기</div>
+              <div class="app-category">금융 · 유틸리티</div>
+            </div>
+          </div>
+          <p class="app-desc">
+            여행과 일상에서 빠르게 환율을 확인하고 계산할 수 있도록 군더더기 없이 만든 직관적인 환율 계산기 앱입니다.
+          </p>
+          <div class="tag-list">
+            <span class="tag">실시간 환율</span>
+            <span class="tag">간편 계산</span>
+            <span class="tag">Android</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.easy.currencycalc2026" class="btn btn-primary" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://sites.google.com/view/ss-currency-converter/홈" class="btn btn-secondary" target="_blank" rel="noopener">개인정보처리방침</a>
+        </div>
+      </article>
+
+      <!-- 새 앱 출시 시 이 카드를 위 앱 1 형식으로 바꿔서 추가하세요 -->
+      <article class="app-card coming-soon">
+        <div>
+          <div class="app-name">Next App Coming Soon</div>
+          <p>더 유용하고 즐거운 새로운 안드로이드 앱을 준비하고 있습니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="contact-box">
+      <div>
+        <h2>문의 및 지원 (Contact)</h2>
+        <p>앱 사용 중 불편한 점이나 개선 의견이 있다면 언제든 이메일로 연락해 주세요.</p>
+      </div>
+      <a href="mailto:seongseok1111@gmail.com" class="btn btn-secondary">seongseok1111@gmail.com</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 SEONGSEOK. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
