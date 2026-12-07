@@ -218,6 +218,12 @@
       transition: all 0.18s ease;
     }
 
+    .btn-sm {
+      padding: 10px 16px;
+      font-size: 13.5px;
+      border-radius: 10px;
+    }
+
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
@@ -268,7 +274,7 @@
       grid-template-columns: 1.15fr 0.85fr;
       gap: 36px;
       align-items: center;
-      margin-bottom: 56px;
+      margin-bottom: 48px;
     }
 
     .status-pill {
@@ -282,6 +288,7 @@
       padding: 5px 11px;
       border-radius: 999px;
       margin-bottom: 18px;
+      width: fit-content;
     }
 
     .status-pill::before {
@@ -290,6 +297,16 @@
       height: 7px;
       border-radius: 50%;
       background: #10b981;
+    }
+
+    .status-pill.testing {
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .status-pill.testing::before {
+      background: #f59e0b;
     }
 
     .app-title-row {
@@ -320,11 +337,32 @@
       display: block;
     }
 
+    .icon-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .icon-fallback.unit {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    }
+
+    .icon-fallback.minigame {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    }
+
     .app-name {
       font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.25;
+    }
+
+    .app-card .app-name {
+      font-size: 20px;
     }
 
     .app-category {
@@ -339,11 +377,21 @@
       margin-bottom: 22px;
     }
 
+    .app-card .app-desc {
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
     .feature-list {
       list-style: none;
       display: grid;
       gap: 10px;
       margin-bottom: 28px;
+    }
+
+    .app-card .feature-list {
+      gap: 8px;
+      margin-bottom: 22px;
     }
 
     .feature-list li {
@@ -353,6 +401,10 @@
       font-size: 14.5px;
       color: #334155;
       font-weight: 500;
+    }
+
+    .app-card .feature-list li {
+      font-size: 13.8px;
     }
 
     .check-icon {
@@ -369,8 +421,100 @@
 
     .card-actions {
       display: flex;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    /* 비공개 테스트 앱 2열 그리드 */
+    .testing-section {
+      margin-bottom: 56px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .app-card .card-actions {
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .release-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    /* 테스트 앱 스크린샷 미니 썸네일 스트립 (파일 업로드 시 자동 표시) */
+    .mini-preview-wrap {
+      display: none;
+      margin-bottom: 20px;
+    }
+
+    .mini-preview-wrap.visible {
+      display: block;
+    }
+
+    .mini-preview-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .mini-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .mini-thumb-btn {
+      width: 68px;
+      height: 120px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #0f172a;
+      padding: 0;
+      cursor: zoom-in;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mini-thumb-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .mini-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* 우측 실제 스크린샷 스마트폰 프레임 */
@@ -728,6 +872,9 @@
         grid-template-columns: 1fr;
         padding: 26px;
       }
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
       .values-grid {
         grid-template-columns: 1fr;
       }
@@ -767,7 +914,8 @@
 
       <div class="nav-right">
         <ul class="nav-links">
-          <li><a href="#apps" data-ko="출시 앱" data-en="Apps">출시 앱</a></li>
+          <li><a href="#apps" data-ko="앱 목록" data-en="Apps">앱 목록</a></li>
+          <li><a href="#testing" data-ko="테스트 중" data-en="Testing">테스트 중</a></li>
           <li><a href="#values" data-ko="내쓰만 철학" data-en="Philosophy">내쓰만 철학</a></li>
           <li><a href="#contact" data-ko="문의" data-en="Contact">문의</a></li>
         </ul>
@@ -797,7 +945,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#apps" class="btn btn-primary" data-ko="출시 앱 둘러보기" data-en="Explore Apps">출시 앱 둘러보기</a>
+          <a href="#apps" class="btn btn-primary" data-ko="앱 둘러보기" data-en="Explore Apps">앱 둘러보기</a>
           <a href="#contact" class="btn btn-ghost-dark" data-ko="문의하기" data-en="Contact">문의하기</a>
         </div>
       </div>
@@ -888,6 +1036,132 @@
       </div>
     </section>
 
+    <!-- 비공개 테스트 중인 앱 -->
+    <section id="testing" class="testing-section">
+      <div class="section-head">
+        <div class="section-eyebrow">CLOSED TESTING</div>
+        <h2 class="section-title" data-ko="비공개 테스트 중인 앱" data-en="Apps in Closed Testing">비공개 테스트 중인 앱</h2>
+      </div>
+
+      <div class="apps-grid">
+        <!-- 내쓰만 단위계산기 -->
+        <article class="app-card">
+          <div class="status-pill testing" data-ko="비공개 테스트" data-en="Closed Testing">비공개 테스트</div>
+
+          <div class="app-title-row">
+            <div class="app-icon-box">
+              <img src="images/unit-icon.png" alt="내쓰만 단위계산기" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="icon-fallback unit" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="app-name" data-ko="내쓰만 단위계산기" data-en="Easy Unit Converter">내쓰만 단위계산기</h3>
+              <div class="app-category" data-ko="도구 · 실생활 유틸리티" data-en="Tools · Utility">도구 · 실생활 유틸리티</div>
+            </div>
+          </div>
+
+          <p
+            class="app-desc"
+            data-ko="길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 계산기입니다."
+            data-en="A fast, clean unit converter for everyday length, weight, area, temperature, and more—without unnecessary clutter."
+          >
+            길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 계산기입니다.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="check-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-ko="자주 쓰는 생활·업무 단위 실시간 동시 변환" data-en="Instant multi-unit conversion across everyday categories">자주 쓰는 생활·업무 단위 실시간 동시 변환</span>
+            </li>
+            <li>
+              <span class="check-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-ko="카테고리별 입력값 유지 및 간편 초기화 지원" data-en="Preserves per-category inputs with one-tap reset">카테고리별 입력값 유지 및 간편 초기화 지원</span>
+            </li>
+            <li>
+              <span class="check-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-ko="켜자마자 바로 계산하는 가볍고 직관적인 화면" data-en="Lightweight, intuitive layout ready right on launch">켜자마자 바로 계산하는 가볍고 직관적인 화면</span>
+            </li>
+          </ul>
+
+          <!-- images/unit-1.png ~ unit-5.png 업로드 시 자동 표시 -->
+          <div class="mini-preview-wrap" id="unitPreviewWrap">
+            <div class="mini-preview-label" data-ko="미리보기 (클릭하여 확대)" data-en="Preview (Click to enlarge)">미리보기 (클릭하여 확대)</div>
+            <div class="mini-thumbs" id="unitThumbs"></div>
+          </div>
+
+          <div class="card-actions">
+            <span class="release-note" data-ko="정식 출시 준비 중" data-en="Preparing for Release">정식 출시 준비 중</span>
+            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%8B%A8%EC%9C%84%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-secondary btn-sm" data-ko="테스터 참여 문의" data-en="Join Closed Test">테스터 참여 문의</a>
+          </div>
+        </article>
+
+        <!-- 내쓰만 미니게임 -->
+        <article class="app-card">
+          <div class="status-pill testing" data-ko="비공개 테스트" data-en="Closed Testing">비공개 테스트</div>
+
+          <div class="app-title-row">
+            <div class="app-icon-box">
+              <img src="images/minigame-icon.png" alt="내쓰만 미니게임" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="icon-fallback minigame" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="app-name" data-ko="내쓰만 미니게임" data-en="MyMiniGames">내쓰만 미니게임</h3>
+              <div class="app-category" data-ko="캐주얼 · 미니게임 모음" data-en="Casual · Mini-Game Collection">캐주얼 · 미니게임 모음</div>
+            </div>
+          </div>
+
+          <p
+            class="app-desc"
+            data-ko="잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다."
+            data-en="A lightweight collection of quick, pick-up-and-play casual mini-games designed for short breaks anytime."
+          >
+            잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="check-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-ko="오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록" data-en="Includes Omok, Potion Sort, Tower Stack, and more">오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록</span>
+            </li>
+            <li>
+              <span class="check-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-ko="복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이" data-en="Jump straight into any game with zero heavy loading">복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이</span>
+            </li>
+            <li>
+              <span class="check-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-ko="직관적인 규칙과 손에 익는 쾌적한 조작감" data-en="Simple rules with crisp, responsive controls">직관적인 규칙과 손에 익는 쾌적한 조작감</span>
+            </li>
+          </ul>
+
+          <!-- images/minigame-1.png ~ minigame-5.png 업로드 시 자동 표시 -->
+          <div class="mini-preview-wrap" id="minigamePreviewWrap">
+            <div class="mini-preview-label" data-ko="미리보기 (클릭하여 확대)" data-en="Preview (Click to enlarge)">미리보기 (클릭하여 확대)</div>
+            <div class="mini-thumbs" id="minigameThumbs"></div>
+          </div>
+
+          <div class="card-actions">
+            <span class="release-note" data-ko="정식 출시 준비 중" data-en="Preparing for Release">정식 출시 준비 중</span>
+            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-secondary btn-sm" data-ko="테스터 참여 문의" data-en="Join Closed Test">테스터 참여 문의</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- 내쓰만 개발 철학 섹션 -->
     <section id="values">
       <div class="section-head">
@@ -932,8 +1206,8 @@
     <div class="upcoming-banner">
       <div>
         <h3 data-ko="다음 '내쓰만' 앱도 계속 만들고 있습니다" data-en="More Everyday Apps on the Way">다음 '내쓰만' 앱도 계속 만들고 있습니다</h3>
-        <p data-ko="생활 편의 유틸리티와 가볍게 즐길 수 있는 미니게임 앱들이 순차적으로 공개될 예정입니다." data-en="New everyday utilities and casual mini-game apps are currently in development.">
-          생활 편의 유틸리티와 가볍게 즐길 수 있는 미니게임 앱들이 순차적으로 공개될 예정입니다.
+        <p data-ko="테스트 중인 앱들의 정식 출시와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 공개될 예정입니다." data-en="Alongside upcoming public releases, new practical everyday utilities are continuously in development.">
+          테스트 중인 앱들의 정식 출시와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 공개될 예정입니다.
         </p>
       </div>
       <span class="upcoming-tag">IN DEVELOPMENT</span>
@@ -943,8 +1217,8 @@
     <section id="contact" class="contact-card">
       <div>
         <h2 data-ko="문의 및 지원" data-en="Contact & Support">문의 및 지원</h2>
-        <p data-ko="앱 사용 중 오류 제보나 개선 아이디어가 있다면 언제든 메일로 보내주세요." data-en="Have feedback, bug reports, or suggestions? Feel free to reach out anytime.">
-          앱 사용 중 오류 제보나 개선 아이디어가 있다면 언제든 메일로 보내주세요.
+        <p data-ko="앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요." data-en="Have feedback, bug reports, or want to join a closed test? Feel free to reach out anytime.">
+          앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요.
         </p>
       </div>
       <div class="contact-actions">
@@ -1008,8 +1282,73 @@
       }
     });
 
-    // 앱 스크린샷 갤러리 (exchange-1.png ~ exchange-5.png 자동 감지)
-    const screenshotCandidates = [
+    // 이미지 존재 여부 확인 유틸
+    function checkImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    // 공용 라이트박스 (환율계산기 + 테스트 앱 모두 지원)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lbPrevBtn = document.getElementById('lbPrevBtn');
+    const lbNextBtn = document.getElementById('lbNextBtn');
+
+    let lbSlides = [];
+    let lbIndex = 0;
+
+    function openLightbox(slideList, startIndex) {
+      if (!slideList || !slideList.length) return;
+      lbSlides = slideList;
+      lbIndex = startIndex || 0;
+      lightboxImg.src = lbSlides[lbIndex];
+
+      const hasMulti = lbSlides.length > 1;
+      lbPrevBtn.classList.toggle('visible', hasMulti);
+      lbNextBtn.classList.toggle('visible', hasMulti);
+
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function moveLightbox(delta) {
+      if (lbSlides.length <= 1) return;
+      lbIndex = (lbIndex + delta + lbSlides.length) % lbSlides.length;
+      lightboxImg.src = lbSlides[lbIndex];
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    lbPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      moveLightbox(-1);
+    });
+    lbNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      moveLightbox(1);
+    });
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') moveLightbox(-1);
+      if (e.key === 'ArrowRight') moveLightbox(1);
+    });
+
+    // 대표 앱(내쓰만 환율계산기) 스크린샷 갤러리
+    const exchangeCandidates = [
       'images/exchange-1.png',
       'images/exchange-2.png',
       'images/exchange-3.png',
@@ -1025,31 +1364,15 @@
     const dotsWrap = document.getElementById('slideDots');
     const zoomHint = document.getElementById('zoomHint');
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lbPrevBtn = document.getElementById('lbPrevBtn');
-    const lbNextBtn = document.getElementById('lbNextBtn');
-
-    let slides = [];
+    let exchangeSlides = [];
     let currentIndex = 0;
 
-    function checkImage(src) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(src);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
     function updateSlide(index) {
-      if (!slides.length) return;
-      currentIndex = (index + slides.length) % slides.length;
+      if (!exchangeSlides.length) return;
+      currentIndex = (index + exchangeSlides.length) % exchangeSlides.length;
       screenImg.style.opacity = '0.35';
       setTimeout(() => {
-        screenImg.src = slides[currentIndex];
-        lightboxImg.src = slides[currentIndex];
+        screenImg.src = exchangeSlides[currentIndex];
         screenImg.style.opacity = '1';
       }, 90);
 
@@ -1058,11 +1381,11 @@
       });
     }
 
-    async function initGallery() {
-      const results = await Promise.all(screenshotCandidates.map(checkImage));
-      slides = results.filter(Boolean);
+    async function initExchangeGallery() {
+      const results = await Promise.all(exchangeCandidates.map(checkImage));
+      exchangeSlides = results.filter(Boolean);
 
-      if (slides.length === 0) {
+      if (exchangeSlides.length === 0) {
         screenImg.style.display = 'none';
         screenFallback.style.display = 'block';
         zoomHint.style.display = 'none';
@@ -1070,19 +1393,17 @@
         return;
       }
 
-      screenImg.src = slides[0];
+      screenImg.src = exchangeSlides[0];
       screenImg.style.display = 'block';
       screenFallback.style.display = 'none';
 
-      if (slides.length > 1) {
+      if (exchangeSlides.length > 1) {
         prevBtn.classList.add('visible');
         nextBtn.classList.add('visible');
-        lbPrevBtn.classList.add('visible');
-        lbNextBtn.classList.add('visible');
         dotsWrap.classList.add('visible');
 
         dotsWrap.innerHTML = '';
-        slides.forEach((_, idx) => {
+        exchangeSlides.forEach((_, idx) => {
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
@@ -1095,54 +1416,53 @@
 
     prevBtn.addEventListener('click', () => updateSlide(currentIndex - 1));
     nextBtn.addEventListener('click', () => updateSlide(currentIndex + 1));
-    lbPrevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      updateSlide(currentIndex - 1);
-    });
-    lbNextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      updateSlide(currentIndex + 1);
-    });
 
-    // 확대 모달 열기/닫기
     phoneScreen.addEventListener('click', () => {
-      if (!slides.length) return;
-      lightboxImg.src = slides[currentIndex];
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      openLightbox(exchangeSlides, currentIndex);
     });
 
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft' && slides.length > 1) updateSlide(currentIndex - 1);
-      if (e.key === 'ArrowRight' && slides.length > 1) updateSlide(currentIndex + 1);
-    });
-
-    // 모바일 스와이프 지원
+    // 모바일 스와이프 지원 (환율계산기 프레임)
     let touchStartX = 0;
     phoneScreen.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
     phoneScreen.addEventListener('touchend', (e) => {
-      if (slides.length <= 1) return;
+      if (exchangeSlides.length <= 1) return;
       const diff = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(diff) > 40) {
         updateSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
       }
     }, { passive: true });
 
-    initGallery();
+    // 테스트 앱 미니 스크린샷 자동 감지 (prefix-1.png ~ prefix-5.png)
+    async function initMiniGallery(prefix, thumbsId, wrapId, altText) {
+      const candidates = [1, 2, 3, 4, 5].map((n) => `images/${prefix}-${n}.png`);
+      const found = (await Promise.all(candidates.map(checkImage))).filter(Boolean);
+      if (!found.length) return;
+
+      const wrap = document.getElementById(wrapId);
+      const thumbs = document.getElementById(thumbsId);
+      thumbs.innerHTML = '';
+
+      found.forEach((src, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mini-thumb-btn';
+        btn.setAttribute('aria-label', `${altText} ${idx + 1}`);
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${altText} ${idx + 1}`;
+        btn.appendChild(img);
+        btn.addEventListener('click', () => openLightbox(found, idx));
+        thumbs.appendChild(btn);
+      });
+
+      wrap.classList.add('visible');
+    }
+
+    initExchangeGallery();
+    initMiniGallery('unit', 'unitThumbs', 'unitPreviewWrap', '내쓰만 단위계산기 스크린샷');
+    initMiniGallery('minigame', 'minigameThumbs', 'minigamePreviewWrap', '내쓰만 미니게임 스크린샷');
   </script>
 
 </body>
