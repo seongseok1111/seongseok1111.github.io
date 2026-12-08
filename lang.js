@@ -14,8 +14,8 @@ window.SITE_LANGS = [
 
 window.SITE_I18N = {
   ko: {
-    pageTitle: "내쓰만 — 내가 쓰려고 만든 앱",
-    brandPill: "내쓰만",
+    pageTitle: "MyOwn — 내가 쓰려고 만든 앱",
+    brandPill: "MyOwn",
     brandMeaning: "내가 쓰려고 만든 앱",
     navApps: "앱",
     navAbout: "소개",
@@ -25,7 +25,7 @@ window.SITE_I18N = {
     heroExplore: "앱 둘러보기",
     heroContact: "문의하기",
     statusReleased: "Google Play 정식 출시",
-    exchangeName: "내쓰만 환율계산기",
+    exchangeName: "MyOwn 환율계산기",
     exchangeCat: "금융 · 실생활 유틸리티",
     exchangeDesc: "해외여행, 직구, 일상 속에서 내가 바로 쓰려고 만든 환율 계산기입니다. 필요한 환율 확인과 계산을 가장 빠르고 직관적으로 끝낼 수 있도록 군더더기 없이 설계했습니다.",
     exchangeFeat1: "최대 7개국 실시간 환율 동시 계산",
@@ -35,7 +35,7 @@ window.SITE_I18N = {
     zoomHint: "클릭하여 크게 보기",
     upcomingTitle: "출시 예정",
     statusTesting: "비공개 테스트",
-    unitName: "내쓰만 단위계산기",
+    unitName: "MyOwn 단위계산기",
     unitCat: "도구 · 실생활 유틸리티",
     unitDesc: "길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 계산기입니다.",
     unitFeat1: "자주 쓰는 생활·업무 단위 실시간 동시 변환",
@@ -43,7 +43,7 @@ window.SITE_I18N = {
     unitFeat3: "켜자마자 바로 계산하는 가볍고 직관적인 화면",
     miniPreviewLabel: "미리보기 (클릭하여 확대)",
     joinTestBtn: "테스터 참여 문의",
-    minigameName: "내쓰만 미니게임",
+    minigameName: "MyOwn 미니게임",
     minigameCat: "캐주얼 · 미니게임 모음",
     minigameDesc: "잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다.",
     minigameFeat1: "오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록",
@@ -56,7 +56,7 @@ window.SITE_I18N = {
     val2Desc: "직접 사용하면서 불편했던 버튼 위치와 불필요한 메뉴를 과감히 덜어내고, 꼭 필요한 정보만 보기 좋게 정돈합니다.",
     val3Title: "직접 쓰며 계속 다듬는 완성도",
     val3Desc: "만들어 두고 끝내지 않습니다. 직접 쓰며 발견한 개선점과 사용자 피드백을 꾸준히 반영해 완성도를 높입니다.",
-    upcomingBannerTitle: "새로운 '내쓰만' 앱도 준비하고 있습니다",
+    upcomingBannerTitle: "새로운 MyOwn 앱도 준비하고 있습니다",
     upcomingBannerDesc: "출시 예정 앱들의 정식 공개와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 선보일 예정입니다.",
     contactTitle: "문의 및 지원",
     contactDesc: "앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요.",
@@ -68,7 +68,7 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "미니게임 방침"
   },
   en: {
-    pageTitle: "MyOwn — Apps I Built for Myself",
+    pageTitle: "MyOwn — Made for Myself",
     brandPill: "MyOwn",
     brandMeaning: "Made for Myself",
     navApps: "Apps",
