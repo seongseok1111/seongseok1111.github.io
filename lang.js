@@ -1,1655 +1,610 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>내쓰만 — 내가 쓰려고 만든 앱</title>
-  <meta name="description" content="내쓰만 = 내가 쓰려고 만든 앱. 직접 쓰면서 느낀 불편함을 가볍고 실용적인 안드로이드 앱으로 해결합니다.">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --dark-bg: #0b1120;
-      --dark-surface: #131c31;
-      --text: #0f172a;
-      --text-sub: #475569;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #38bdf8;
-      --radius-lg: 24px;
-      --radius-md: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      word-break: keep-all;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 상단 네비게이션 */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-inner {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    /* 왼쪽 상단: 내쓰만 = 내가 쓰려고 만든 앱 */
-    .brand-formula {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      flex-shrink: 1;
-      min-width: 0;
-    }
-
-    .brand-pill {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
-    }
-
-    .brand-eq {
-      color: #7dd3fc;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .brand-meaning {
-      color: #f1f5f9;
-      font-size: 14.5px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
-
-    /* 국기 이미지 포함 커스텀 언어 드롭다운 (PC/모바일 공통 국기 표시) */
-    .lang-dropdown {
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .lang-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f1f5f9;
-      padding: 0 12px;
-      height: 34px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-
-    .lang-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-    }
-
-    .lang-btn img,
-    .lang-option img {
-      width: 18px;
-      height: 13px;
-      border-radius: 2px;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-    }
-
-    .lang-arrow {
-      font-size: 9px;
-      color: #94a3b8;
-      margin-left: 1px;
-      transition: transform 0.15s ease;
-    }
-
-    .lang-dropdown.open .lang-arrow {
-      transform: rotate(180deg);
-    }
-
-    .lang-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 154px;
-      background: #131c31;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      z-index: 120;
-    }
-
-    .lang-dropdown.open .lang-menu {
-      display: block;
-    }
-
-    .lang-option {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 500;
-      font-family: inherit;
-      cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .lang-option:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-    }
-
-    .lang-option.selected {
-      background: rgba(37, 99, 235, 0.32);
-      color: #93c5fd;
-      font-weight: 700;
-    }
-
-    /* 히어로 섹션 */
-    .hero {
-      background-color: var(--dark-bg);
-      background-image:
-        radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.3), transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(56, 189, 248, 0.2), transparent 45%);
-      color: #ffffff;
-      padding: 84px 0 108px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-content {
-      max-width: 720px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #7dd3fc;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      font-weight: 800;
-      line-height: 1.24;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 .hl {
-      background: linear-gradient(90deg, #60a5fa, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: #94a3b8;
-      font-size: 17px;
-      line-height: 1.72;
-      margin-bottom: 34px;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .btn-sm {
-      padding: 10px 15px;
-      font-size: 13.5px;
-      border-radius: 10px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-soft {
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-    }
-
-    .btn-soft:hover {
-      background: #dbeafe;
-    }
-
-    .btn-ghost-dark {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .btn-ghost-dark:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .btn-secondary {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-    }
-
-    .btn-secondary:hover {
-      background: #e2e8f0;
-    }
-
-    /* 메인 영역 */
-    main {
-      margin-top: -44px;
-      padding-bottom: 80px;
-      position: relative;
-      z-index: 10;
-    }
-
-    /* 대표 앱 쇼케이스 카드 */
-    .featured-card {
-      background: var(--surface);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-      margin-bottom: 48px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #059669;
-      background: #ecfdf5;
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      width: fit-content;
-    }
-
-    .status-pill::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-    }
-
-    .status-pill.testing {
-      color: #b45309;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-    }
-
-    .status-pill.testing::before {
-      background: #f59e0b;
-    }
-
-    .app-title-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .app-icon-box {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
-    }
-
-    .app-icon-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .icon-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-    }
-
-    .icon-fallback.unit {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-    }
-
-    .icon-fallback.minigame {
-      background: linear-gradient(135deg, #8b5cf6, #ec4899);
-    }
-
-    .app-name {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .app-card .app-name {
-      font-size: 20px;
-    }
-
-    .app-category {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .app-desc {
-      color: var(--text-sub);
-      font-size: 15.5px;
-      margin-bottom: 22px;
-    }
-
-    .app-card .app-desc {
-      font-size: 14.5px;
-      margin-bottom: 18px;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .app-card .feature-list {
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14.5px;
-      color: #334155;
-      font-weight: 500;
-    }
-
-    .app-card .feature-list li {
-      font-size: 13.8px;
-    }
-
-    .check-icon {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #eff6ff;
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* 출시 예정 앱 2열 그리드 */
-    .upcoming-section {
-      margin-bottom: 56px;
-    }
-
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
-    }
-
-    .app-card .card-actions {
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    /* 출시 예정 앱 스크린샷 미니 썸네일 스트립 */
-    .mini-preview-wrap {
-      display: none;
-      margin-bottom: 20px;
-    }
-
-    .mini-preview-wrap.visible {
-      display: block;
-    }
-
-    .mini-preview-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .mini-thumbs {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .mini-thumb-btn {
-      width: 68px;
-      height: 120px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-      background: #0f172a;
-      padding: 0;
-      cursor: zoom-in;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .mini-thumb-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .mini-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* 우측 실제 스크린샷 스마트폰 프레임 */
-    .mockup-stage {
-      background: linear-gradient(145deg, #eff6ff 0%, #e0f2fe 100%);
-      border-radius: 20px;
-      padding: 28px 20px 22px;
-      border: 1px solid #dbeafe;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .phone-carousel {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .phone-frame {
-      width: 100%;
-      max-width: 230px;
-      background: #0f172a;
-      padding: 8px;
-      border-radius: 30px;
-      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
-      position: relative;
-    }
-
-    .phone-screen {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #1e293b;
-      cursor: zoom-in;
-      min-height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .phone-screen img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 450px;
-      object-fit: cover;
-      transition: opacity 0.22s ease, transform 0.25s ease;
-    }
-
-    .phone-screen:hover img {
-      transform: scale(1.015);
-    }
-
-    .screen-fallback {
-      display: none;
-      padding: 24px 16px;
-      text-align: center;
-      color: #94a3b8;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    .slide-nav-btn {
-      display: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.92);
-      color: #1e293b;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-      transition: all 0.15s ease;
-    }
-
-    .slide-nav-btn:hover {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: var(--primary);
-      transform: scale(1.05);
-    }
-
-    .slide-nav-btn.visible {
-      display: inline-flex;
-    }
-
-    .slide-dots {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 16px;
-    }
-
-    .slide-dots.visible {
-      display: flex;
-    }
-
-    .slide-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      border: none;
-      background: #94a3b8;
-      opacity: 0.45;
-      cursor: pointer;
-      padding: 0;
-      transition: all 0.2s ease;
-    }
-
-    .slide-dot.active {
-      width: 20px;
-      background: var(--primary);
-      opacity: 1;
-    }
-
-    .zoom-hint {
-      margin-top: 12px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* 스크린샷 확대 모달 */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-inner {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      max-width: 92vw;
-      max-height: 90vh;
-    }
-
-    .lightbox-img {
-      max-width: 82vw;
-      max-height: 86vh;
-      border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      display: block;
-    }
-
-    .lightbox-close {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(15, 23, 42, 0.7);
-      color: #ffffff;
-      font-size: 22px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease;
-    }
-
-    .lightbox-close:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    /* 섹션 공통 헤더 */
-    .section-head {
-      margin-bottom: 24px;
-    }
-
-    .section-eyebrow {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    /* 소개 3열 그리드 */
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 56px;
-    }
-
-    .value-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .value-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .value-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: #eff6ff;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
-    .value-card h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .value-card p {
-      font-size: 14px;
-      color: var(--text-sub);
-    }
-
-    /* 다음 앱 예고 슬림 배너 */
-    .upcoming-banner {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
-    }
-
-    .upcoming-banner h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .upcoming-banner p {
-      font-size: 14px;
-      color: #94a3b8;
-    }
-
-    .upcoming-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 6px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* 문의 섹션 */
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .contact-card h2 {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .contact-card p {
-      font-size: 14.5px;
-      color: var(--text-sub);
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* 푸터 */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0 40px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px 18px;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
-
-    /* 반응형 (태블릿/모바일) */
-    @media (max-width: 820px) {
-      .featured-card {
-        grid-template-columns: 1fr;
-        padding: 26px;
-      }
-      .apps-grid {
-        grid-template-columns: 1fr;
-      }
-      .values-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        padding: 64px 0 88px;
-      }
-      .phone-frame {
-        max-width: 215px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .brand-pill {
-        font-size: 12px;
-        padding: 3px 8px;
-      }
-      .brand-eq,
-      .brand-meaning {
-        font-size: 12.5px;
-      }
-      .lang-btn {
-        padding: 0 10px;
-        font-size: 12px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 상단 네비게이션 -->
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand-formula">
-        <span class="brand-pill" data-i18n="brandPill">내쓰만</span>
-        <span class="brand-eq">=</span>
-        <span class="brand-meaning" data-i18n="brandMeaning">내가 쓰려고 만든 앱</span>
-      </a>
-
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="#apps" data-i18n="navApps">앱</a></li>
-          <li><a href="#about" data-i18n="navAbout">소개</a></li>
-          <li><a href="#contact" data-i18n="navContact">문의</a></li>
-        </ul>
-
-        <!-- PC/모바일 공통 국기 이미지 드롭다운 -->
-        <div class="lang-dropdown" id="langDropdown">
-          <button type="button" class="lang-btn" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
-            <img id="currentLangFlag" src="https://flagcdn.com/w40/kr.png" alt="KR">
-            <span id="currentLangLabel">한국어</span>
-            <span class="lang-arrow">▼</span>
-          </button>
-          <div class="lang-menu" id="langMenu" role="listbox"></div>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- 히어로 배너 -->
-  <header class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">INDIE ANDROID APPS</div>
-
-        <h1 data-i18n-html="heroTitle">
-          <span class="hl">내</span>가 <span class="hl">쓰</span>려고 <span class="hl">만</span>들었기에,<br>군더더기 없이 편합니다.
-        </h1>
-
-        <p data-i18n="heroDesc">
-          일상에서 직접 쓰며 느낀 불편함을 하나씩 해결합니다. 꼭 필요한 기능만 담아 누구나 가볍게 쓸 수 있는 안드로이드 앱을 만듭니다.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#apps" class="btn btn-primary" data-i18n="heroExplore">앱 둘러보기</a>
-          <a href="#contact" class="btn btn-ghost-dark" data-i18n="heroContact">문의하기</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- 대표 출시 앱 쇼케이스 -->
-    <section id="apps" class="featured-card">
-      <div>
-        <div class="status-pill" data-i18n="statusReleased">Google Play 정식 출시</div>
-
-        <div class="app-title-row">
-          <div class="app-icon-box">
-            <img src="images/exchange-icon.png" alt="내쓰만 환율계산기">
-          </div>
-          <div>
-            <h2 class="app-name" data-i18n="exchangeName">내쓰만 환율계산기</h2>
-            <div class="app-category" data-i18n="exchangeCat">금융 · 실생활 유틸리티</div>
-          </div>
-        </div>
-
-        <p class="app-desc" data-i18n="exchangeDesc">
-          해외여행, 직구, 일상 속에서 내가 바로 쓰려고 만든 환율 계산기입니다. 필요한 환율 확인과 계산을 가장 빠르고 직관적으로 끝낼 수 있도록 군더더기 없이 설계했습니다.
-        </p>
-
-        <ul class="feature-list">
-          <li>
-            <span class="check-icon">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            <span data-i18n="exchangeFeat1">최대 7개국 실시간 환율 동시 계산</span>
-          </li>
-          <li>
-            <span class="check-icon">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            <span data-i18n="exchangeFeat2">팁·수수료 계산기 및 내 환율 직접 입력 지원</span>
-          </li>
-          <li>
-            <span class="check-icon">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            <span data-i18n="exchangeFeat3">지출을 바로 기록하는 여행가계부 포함</span>
-          </li>
-        </ul>
-
-        <div class="card-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.easy.currencycalc2026" class="btn btn-primary" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm11.24 11.24l2.742 2.742-11.22 6.384 8.478-9.126zm3.74-3.74l2.31 1.314c.84.478.84 1.666 0 2.144l-2.31 1.314-2.99-2.386 2.99-2.386zM6.371 1.82l11.22 6.384-2.742 2.742L6.371 1.82z"/></svg>
-            <span>Google Play</span>
-          </a>
-          <a href="privacy-currency.html" class="btn btn-secondary" data-i18n="privacyBtn">개인정보처리방침</a>
-        </div>
-      </div>
-
-      <!-- 우측 실제 앱 스크린샷 영역 -->
-      <div class="mockup-stage">
-        <div class="phone-carousel">
-          <button type="button" class="slide-nav-btn" id="prevSlideBtn" aria-label="이전 스크린샷">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-
-          <div class="phone-frame">
-            <div class="phone-screen" id="phoneScreen">
-              <img id="screenImg" src="images/exchange-1.png" alt="내쓰만 환율계산기 스크린샷">
-              <div class="screen-fallback" id="screenFallback">
-                <code>images/exchange-1.png</code><br>스크린샷을 업로드해 주세요.
-              </div>
-            </div>
-          </div>
-
-          <button type="button" class="slide-nav-btn" id="nextSlideBtn" aria-label="다음 스크린샷">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-
-        <div class="slide-dots" id="slideDots"></div>
-
-        <div class="zoom-hint" id="zoomHint">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-          <span data-i18n="zoomHint">클릭하여 크게 보기</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 출시 예정 (비공개 테스트 중) -->
-    <section id="upcoming" class="upcoming-section">
-      <div class="section-head">
-        <div class="section-eyebrow">CLOSED TESTING</div>
-        <h2 class="section-title" data-i18n="upcomingTitle">출시 예정</h2>
-      </div>
-
-      <div class="apps-grid">
-        <!-- 내쓰만 단위계산기 -->
-        <article class="app-card">
-          <div class="status-pill testing" data-i18n="statusTesting">비공개 테스트</div>
-
-          <div class="app-title-row">
-            <div class="app-icon-box">
-              <img src="images/unit-icon.png" alt="내쓰만 단위계산기" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="icon-fallback unit" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
-              </div>
-            </div>
-            <div>
-              <h3 class="app-name" data-i18n="unitName">내쓰만 단위계산기</h3>
-              <div class="app-category" data-i18n="unitCat">도구 · 실생활 유틸리티</div>
-            </div>
-          </div>
-
-          <p class="app-desc" data-i18n="unitDesc">
-            길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 계산기입니다.
-          </p>
-
-          <ul class="feature-list">
-            <li>
-              <span class="check-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span data-i18n="unitFeat1">자주 쓰는 생활·업무 단위 실시간 동시 변환</span>
-            </li>
-            <li>
-              <span class="check-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span data-i18n="unitFeat2">카테고리별 입력값 유지 및 간편 초기화 지원</span>
-            </li>
-            <li>
-              <span class="check-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span data-i18n="unitFeat3">켜자마자 바로 계산하는 가볍고 직관적인 화면</span>
-            </li>
-          </ul>
-
-          <div class="mini-preview-wrap" id="unitPreviewWrap">
-            <div class="mini-preview-label" data-i18n="miniPreviewLabel">미리보기 (클릭하여 확대)</div>
-            <div class="mini-thumbs" id="unitThumbs"></div>
-          </div>
-
-          <div class="card-actions">
-            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%8B%A8%EC%9C%84%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
-            <a href="privacy-unit.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
-          </div>
-        </article>
-
-        <!-- 내쓰만 미니게임 -->
-        <article class="app-card">
-          <div class="status-pill testing" data-i18n="statusTesting">비공개 테스트</div>
-
-          <div class="app-title-row">
-            <div class="app-icon-box">
-              <img src="images/minigame-icon.png" alt="내쓰만 미니게임" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="icon-fallback minigame" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
-              </div>
-            </div>
-            <div>
-              <h3 class="app-name" data-i18n="minigameName">내쓰만 미니게임</h3>
-              <div class="app-category" data-i18n="minigameCat">캐주얼 · 미니게임 모음</div>
-            </div>
-          </div>
-
-          <p class="app-desc" data-i18n="minigameDesc">
-            잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다.
-          </p>
-
-          <ul class="feature-list">
-            <li>
-              <span class="check-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span data-i18n="minigameFeat1">오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록</span>
-            </li>
-            <li>
-              <span class="check-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span data-i18n="minigameFeat2">복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이</span>
-            </li>
-            <li>
-              <span class="check-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span data-i18n="minigameFeat3">직관적인 규칙과 손에 익는 쾌적한 조작감</span>
-            </li>
-          </ul>
-
-          <div class="mini-preview-wrap" id="minigamePreviewWrap">
-            <div class="mini-preview-label" data-i18n="miniPreviewLabel">미리보기 (클릭하여 확대)</div>
-            <div class="mini-thumbs" id="minigameThumbs"></div>
-          </div>
-
-          <div class="card-actions">
-            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
-            <a href="privacy-minigame.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 소개 섹션 -->
-    <section id="about">
-      <div class="section-head">
-        <div class="section-eyebrow">ABOUT</div>
-        <h2 class="section-title" data-i18n="aboutTitle">군더더기 없이, 딱 필요한 만큼만</h2>
-      </div>
-
-      <div class="values-grid">
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3 data-i18n="val1Title">열자마자 바로 쓰는 빠른 실행</h3>
-          <p data-i18n="val1Desc">
-            복잡한 회원가입이나 불필요한 로딩은 넣지 않습니다. 앱을 열자마자 원하는 기능을 바로 쓸 수 있게 만듭니다.
-          </p>
-        </div>
-
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          </div>
-          <h3 data-i18n="val2Title">불필요한 메뉴를 뺀 깔끔한 화면</h3>
-          <p data-i18n="val2Desc">
-            직접 사용하면서 불편했던 버튼 위치와 불필요한 메뉴를 과감히 덜어내고, 꼭 필요한 정보만 보기 좋게 정돈합니다.
-          </p>
-        </div>
-
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3 data-i18n="val3Title">직접 쓰며 계속 다듬는 완성도</h3>
-          <p data-i18n="val3Desc">
-            만들어 두고 끝내지 않습니다. 직접 쓰며 발견한 개선점과 사용자 피드백을 꾸준히 반영해 완성도를 높입니다.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 차기작 슬림 배너 -->
-    <div class="upcoming-banner">
-      <div>
-        <h3 data-i18n="upcomingBannerTitle">새로운 '내쓰만' 앱도 준비하고 있습니다</h3>
-        <p data-i18n="upcomingBannerDesc">
-          출시 예정 앱들의 정식 공개와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 선보일 예정입니다.
-        </p>
-      </div>
-      <span class="upcoming-tag">IN DEVELOPMENT</span>
-    </div>
-
-    <!-- 문의 섹션 -->
-    <section id="contact" class="contact-card">
-      <div>
-        <h2 data-i18n="contactTitle">문의 및 지원</h2>
-        <p data-i18n="contactDesc">
-          앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요.
-        </p>
-      </div>
-      <div class="contact-actions">
-        <a href="mailto:seongseok1111@gmail.com" class="btn btn-primary" data-i18n="sendEmailBtn">이메일 보내기</a>
-        <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-i18n="copyEmailBtn">주소 복사</button>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 내쓰만 · SEONGSEOK. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="privacy-currency.html" data-i18n="footerCurrencyPrivacy">환율계산기 방침</a>
-        <a href="privacy-unit.html" data-i18n="footerUnitPrivacy">단위계산기 방침</a>
-        <a href="privacy-minigame.html" data-i18n="footerMinigamePrivacy">미니게임 방침</a>
-        <a href="mailto:seongseok1111@gmail.com">seongseok1111@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 스크린샷 확대 보기 모달 -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">&times;</button>
-    <div class="lightbox-inner">
-      <button type="button" class="slide-nav-btn" id="lbPrevBtn" aria-label="이전 스크린샷">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <img src="" alt="앱 스크린샷 확대" class="lightbox-img" id="lightboxImg">
-      <button type="button" class="slide-nav-btn" id="lbNextBtn" aria-label="다음 스크린샷">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- 11개 언어 데이터 (반드시 메인 스크립트보다 먼저 로드) -->
-  <script src="lang.js?v=2"></script>
-
-  <script>
-    // ==================== [11개 언어 전환 & 국기 커스텀 드롭다운] ====================
-    const SITE_LANGS = window.SITE_LANGS || [
-      { code: "ko", flag: "kr", label: "한국어" },
-      { code: "en", flag: "us", label: "English" }
-    ];
-    const SITE_I18N = window.SITE_I18N || {};
-
-    const langDropdown = document.getElementById("langDropdown");
-    const langDropdownBtn = document.getElementById("langDropdownBtn");
-    const langMenu = document.getElementById("langMenu");
-    const currentLangFlag = document.getElementById("currentLangFlag");
-    const currentLangLabel = document.getElementById("currentLangLabel");
-
-    let currentLang = "ko";
-
-    function flagFallbackSvg(code) {
-      const label = String(code || "??").slice(0, 2).toUpperCase();
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="4" fill="#334155"/><text x="18" y="17" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function detectInitialLang() {
-      try {
-        const saved = localStorage.getItem("site_lang");
-        if (saved && SITE_I18N[saved]) return saved;
-      } catch (e) {}
-
-      const nav = (navigator.language || "ko").toLowerCase();
-      if (nav.includes("zh-tw") || nav.includes("zh-hk") || nav.includes("zh-mo") || nav.includes("zh-hant")) {
-        return SITE_I18N["zh-TW"] ? "zh-TW" : "ko";
-      }
-      const shortCode = nav.split("-")[0];
-      if (shortCode === "in" && SITE_I18N.id) return "id";
-      if (SITE_I18N[shortCode]) return shortCode;
-      return SITE_I18N.en ? "en" : "ko";
-    }
-
-    function renderLangMenu() {
-      langMenu.innerHTML = "";
-      SITE_LANGS.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lang-option" + (item.code === currentLang ? " selected" : "");
-        btn.setAttribute("role", "option");
-        btn.setAttribute("aria-selected", item.code === currentLang ? "true" : "false");
-
-        const img = document.createElement("img");
-        img.src = `https://flagcdn.com/w40/${item.flag}.png`;
-        img.alt = item.flag.toUpperCase();
-        img.onerror = function () {
-          this.onerror = null;
-          this.src = flagFallbackSvg(item.flag);
-        };
-
-        const span = document.createElement("span");
-        span.textContent = item.label;
-
-        btn.appendChild(img);
-        btn.appendChild(span);
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          applyLanguage(item.code);
-          closeLangMenu();
-        });
-        langMenu.appendChild(btn);
-      });
-
-      const activeItem = SITE_LANGS.find((l) => l.code === currentLang) || SITE_LANGS[0];
-      currentLangFlag.onerror = function () {
-        this.onerror = null;
-        this.src = flagFallbackSvg(activeItem.flag);
-      };
-      currentLangFlag.src = `https://flagcdn.com/w40/${activeItem.flag}.png`;
-      currentLangFlag.alt = activeItem.flag.toUpperCase();
-      currentLangLabel.textContent = activeItem.label;
-    }
-
-    function applyLanguage(lang) {
-      const dict = SITE_I18N[lang] || SITE_I18N.ko;
-      if (!dict) return;
-
-      currentLang = SITE_I18N[lang] ? lang : "ko";
-      document.documentElement.lang = currentLang;
-      if (dict.pageTitle) document.title = dict.pageTitle;
-
-      try {
-        localStorage.setItem("site_lang", currentLang);
-      } catch (e) {}
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) el.textContent = dict[key];
-      });
-
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-html");
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
-      });
-
-      renderLangMenu();
-    }
-
-    function closeLangMenu() {
-      langDropdown.classList.remove("open");
-      langDropdownBtn.setAttribute("aria-expanded", "false");
-    }
-
-    langDropdownBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = langDropdown.classList.toggle("open");
-      langDropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-
-    document.addEventListener("click", closeLangMenu);
-
-    // ==================== [이메일 원클릭 복사] ====================
-    const copyBtn = document.getElementById("copyEmailBtn");
-    copyBtn.addEventListener("click", async () => {
-      const dict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
-      try {
-        await navigator.clipboard.writeText("seongseok1111@gmail.com");
-        copyBtn.textContent = dict.copiedText || "복사 완료!";
-        setTimeout(() => {
-          const latestDict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
-          copyBtn.textContent = latestDict.copyEmailBtn || "주소 복사";
-        }, 1800);
-      } catch (e) {
-        window.location.href = "mailto:seongseok1111@gmail.com";
-      }
-    });
-
-    // ==================== [이미지 존재 여부 확인 & 공용 라이트박스] ====================
-    function checkImage(src) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(src);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxClose = document.getElementById("lightboxClose");
-    const lbPrevBtn = document.getElementById("lbPrevBtn");
-    const lbNextBtn = document.getElementById("lbNextBtn");
-
-    let lbSlides = [];
-    let lbIndex = 0;
-
-    function openLightbox(slideList, startIndex) {
-      if (!slideList || !slideList.length) return;
-      lbSlides = slideList;
-      lbIndex = startIndex || 0;
-      lightboxImg.src = lbSlides[lbIndex];
-
-      const hasMulti = lbSlides.length > 1;
-      lbPrevBtn.classList.toggle("visible", hasMulti);
-      lbNextBtn.classList.toggle("visible", hasMulti);
-
-      lightbox.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function moveLightbox(delta) {
-      if (lbSlides.length <= 1) return;
-      lbIndex = (lbIndex + delta + lbSlides.length) % lbSlides.length;
-      lightboxImg.src = lbSlides[lbIndex];
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    lbPrevBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      moveLightbox(-1);
-    });
-    lbNextBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      moveLightbox(1);
-    });
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeLangMenu();
-        if (lightbox.classList.contains("open")) closeLightbox();
-      }
-      if (!lightbox.classList.contains("open")) return;
-      if (e.key === "ArrowLeft") moveLightbox(-1);
-      if (e.key === "ArrowRight") moveLightbox(1);
-    });
-
-    // ==================== [대표 앱 스크린샷 갤러리] ====================
-    const exchangeCandidates = [
-      "images/exchange-1.png",
-      "images/exchange-2.png",
-      "images/exchange-3.png",
-      "images/exchange-4.png",
-      "images/exchange-5.png"
-    ];
-
-    const screenImg = document.getElementById("screenImg");
-    const screenFallback = document.getElementById("screenFallback");
-    const phoneScreen = document.getElementById("phoneScreen");
-    const prevBtn = document.getElementById("prevSlideBtn");
-    const nextBtn = document.getElementById("nextSlideBtn");
-    const dotsWrap = document.getElementById("slideDots");
-    const zoomHint = document.getElementById("zoomHint");
-
-    let exchangeSlides = [];
-    let currentIndex = 0;
-
-    function updateSlide(index) {
-      if (!exchangeSlides.length) return;
-      currentIndex = (index + exchangeSlides.length) % exchangeSlides.length;
-      screenImg.style.opacity = "0.35";
-      setTimeout(() => {
-        screenImg.src = exchangeSlides[currentIndex];
-        screenImg.style.opacity = "1";
-      }, 90);
-
-      dotsWrap.querySelectorAll(".slide-dot").forEach((dot, idx) => {
-        dot.classList.toggle("active", idx === currentIndex);
-      });
-    }
-
-    async function initExchangeGallery() {
-      const results = await Promise.all(exchangeCandidates.map(checkImage));
-      exchangeSlides = results.filter(Boolean);
-
-      if (exchangeSlides.length === 0) {
-        screenImg.style.display = "none";
-        screenFallback.style.display = "block";
-        zoomHint.style.display = "none";
-        phoneScreen.style.cursor = "default";
-        return;
-      }
-
-      screenImg.src = exchangeSlides[0];
-      screenImg.style.display = "block";
-      screenFallback.style.display = "none";
-
-      if (exchangeSlides.length > 1) {
-        prevBtn.classList.add("visible");
-        nextBtn.classList.add("visible");
-        dotsWrap.classList.add("visible");
-
-        dotsWrap.innerHTML = "";
-        exchangeSlides.forEach((_, idx) => {
-          const dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "slide-dot" + (idx === 0 ? " active" : "");
-          dot.setAttribute("aria-label", `${idx + 1}번 스크린샷`);
-          dot.addEventListener("click", () => updateSlide(idx));
-          dotsWrap.appendChild(dot);
-        });
-      }
-    }
-
-    prevBtn.addEventListener("click", () => updateSlide(currentIndex - 1));
-    nextBtn.addEventListener("click", () => updateSlide(currentIndex + 1));
-
-    phoneScreen.addEventListener("click", () => {
-      openLightbox(exchangeSlides, currentIndex);
-    });
-
-    let touchStartX = 0;
-    phoneScreen.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    phoneScreen.addEventListener("touchend", (e) => {
-      if (exchangeSlides.length <= 1) return;
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        updateSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
-      }
-    }, { passive: true });
-
-    // ==================== [출시 예정 앱 미니 스크린샷 자동 감지] ====================
-    async function initMiniGallery(prefix, thumbsId, wrapId, altText) {
-      const candidates = [1, 2, 3, 4, 5].map((n) => `images/${prefix}-${n}.png`);
-      const found = (await Promise.all(candidates.map(checkImage))).filter(Boolean);
-      if (!found.length) return;
-
-      const wrap = document.getElementById(wrapId);
-      const thumbs = document.getElementById(thumbsId);
-      thumbs.innerHTML = "";
-
-      found.forEach((src, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "mini-thumb-btn";
-        btn.setAttribute("aria-label", `${altText} ${idx + 1}`);
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = `${altText} ${idx + 1}`;
-        btn.appendChild(img);
-        btn.addEventListener("click", () => openLightbox(found, idx));
-        thumbs.appendChild(btn);
-      });
-
-      wrap.classList.add("visible");
-    }
-
-    // 초기화 실행
-    applyLanguage(detectInitialLang());
-    initExchangeGallery();
-    initMiniGallery("unit", "unitThumbs", "unitPreviewWrap", "내쓰만 단위계산기 스크린샷");
-    initMiniGallery("minigame", "minigameThumbs", "minigamePreviewWrap", "내쓰만 미니게임 스크린샷");
-  </script>
-
-</body>
-</html>
+window.SITE_LANGS = [
+  { code: "ko", flag: "kr", label: "한국어" },
+  { code: "en", flag: "us", label: "English" },
+  { code: "id", flag: "id", label: "Indonesia" },
+  { code: "ja", flag: "jp", label: "日本語" },
+  { code: "zh", flag: "cn", label: "中文" },
+  { code: "zh-TW", flag: "tw", label: "繁體中文" },
+  { code: "vi", flag: "vn", label: "Tiếng Việt" },
+  { code: "es", flag: "es", label: "Español" },
+  { code: "th", flag: "th", label: "ไทย" },
+  { code: "fr", flag: "fr", label: "Français" },
+  { code: "de", flag: "de", label: "Deutsch" }
+];
+
+window.SITE_I18N = {
+  ko: {
+    pageTitle: "내쓰만 — 내가 쓰려고 만든 앱",
+    brandPill: "내쓰만",
+    brandMeaning: "내가 쓰려고 만든 앱",
+    navApps: "앱",
+    navAbout: "소개",
+    navContact: "문의",
+    heroTitle: "<span class='hl'>내</span>가 <span class='hl'>쓰</span>려고 <span class='hl'>만</span>들었기에,<br>군더더기 없이 편합니다.",
+    heroDesc: "일상에서 직접 쓰며 느낀 불편함을 하나씩 해결합니다. 꼭 필요한 기능만 담아 누구나 가볍게 쓸 수 있는 안드로이드 앱을 만듭니다.",
+    heroExplore: "앱 둘러보기",
+    heroContact: "문의하기",
+    statusReleased: "Google Play 정식 출시",
+    exchangeName: "내쓰만 환율계산기",
+    exchangeCat: "금융 · 실생활 유틸리티",
+    exchangeDesc: "해외여행, 직구, 일상 속에서 내가 바로 쓰려고 만든 환율 계산기입니다. 필요한 환율 확인과 계산을 가장 빠르고 직관적으로 끝낼 수 있도록 군더더기 없이 설계했습니다.",
+    exchangeFeat1: "최대 7개국 실시간 환율 동시 계산",
+    exchangeFeat2: "팁·수수료 계산기 및 내 환율 직접 입력 지원",
+    exchangeFeat3: "지출을 바로 기록하는 여행가계부 포함",
+    privacyBtn: "개인정보처리방침",
+    zoomHint: "클릭하여 크게 보기",
+    upcomingTitle: "출시 예정",
+    statusTesting: "비공개 테스트",
+    unitName: "내쓰만 단위계산기",
+    unitCat: "도구 · 실생활 유틸리티",
+    unitDesc: "길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 계산기입니다.",
+    unitFeat1: "자주 쓰는 생활·업무 단위 실시간 동시 변환",
+    unitFeat2: "카테고리별 입력값 유지 및 간편 초기화 지원",
+    unitFeat3: "켜자마자 바로 계산하는 가볍고 직관적인 화면",
+    miniPreviewLabel: "미리보기 (클릭하여 확대)",
+    joinTestBtn: "테스터 참여 문의",
+    minigameName: "내쓰만 미니게임",
+    minigameCat: "캐주얼 · 미니게임 모음",
+    minigameDesc: "잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다.",
+    minigameFeat1: "오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록",
+    minigameFeat2: "복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이",
+    minigameFeat3: "직관적인 규칙과 손에 익는 쾌적한 조작감",
+    aboutTitle: "군더더기 없이, 딱 필요한 만큼만",
+    val1Title: "열자마자 바로 쓰는 빠른 실행",
+    val1Desc: "복잡한 회원가입이나 불필요한 로딩은 넣지 않습니다. 앱을 열자마자 원하는 기능을 바로 쓸 수 있게 만듭니다.",
+    val2Title: "불필요한 메뉴를 뺀 깔끔한 화면",
+    val2Desc: "직접 사용하면서 불편했던 버튼 위치와 불필요한 메뉴를 과감히 덜어내고, 꼭 필요한 정보만 보기 좋게 정돈합니다.",
+    val3Title: "직접 쓰며 계속 다듬는 완성도",
+    val3Desc: "만들어 두고 끝내지 않습니다. 직접 쓰며 발견한 개선점과 사용자 피드백을 꾸준히 반영해 완성도를 높입니다.",
+    upcomingBannerTitle: "새로운 '내쓰만' 앱도 준비하고 있습니다",
+    upcomingBannerDesc: "출시 예정 앱들의 정식 공개와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 선보일 예정입니다.",
+    contactTitle: "문의 및 지원",
+    contactDesc: "앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요.",
+    sendEmailBtn: "이메일 보내기",
+    copyEmailBtn: "주소 복사",
+    copiedText: "복사 완료!",
+    footerCurrencyPrivacy: "환율계산기 방침",
+    footerUnitPrivacy: "단위계산기 방침",
+    footerMinigamePrivacy: "미니게임 방침"
+  },
+  en: {
+    pageTitle: "MyOwn — Apps I Built for Myself",
+    brandPill: "MyOwn",
+    brandMeaning: "Made for Myself",
+    navApps: "Apps",
+    navAbout: "About",
+    navContact: "Contact",
+    heroTitle: "Built for <span class='hl'>my own daily use</span>,<br>simple and clutter-free.",
+    heroDesc: "Solving real everyday frustrations one by one—packing only essential features into lightweight Android apps anyone can use effortlessly.",
+    heroExplore: "Explore Apps",
+    heroContact: "Contact",
+    statusReleased: "Available on Google Play",
+    exchangeName: "MyOwn Currency Converter",
+    exchangeCat: "Finance · Utility",
+    exchangeDesc: "A currency converter I originally built for my own travel, online shopping, and daily use—designed for fast, intuitive calculations with zero clutter.",
+    exchangeFeat1: "Simultaneous live exchange rates for up to 7 currencies",
+    exchangeFeat2: "Built-in tip & fee calculator with custom exchange rate support",
+    exchangeFeat3: "Includes a travel expense tracker to log spending on the spot",
+    privacyBtn: "Privacy Policy",
+    zoomHint: "Click to enlarge",
+    upcomingTitle: "Coming Soon",
+    statusTesting: "Closed Testing",
+    unitName: "MyOwn Unit Converter",
+    unitCat: "Tools · Utility",
+    unitDesc: "A fast, clean unit converter for everyday length, weight, area, temperature, and more—without unnecessary clutter.",
+    unitFeat1: "Instant multi-unit conversion across everyday categories",
+    unitFeat2: "Preserves per-category inputs with one-tap reset",
+    unitFeat3: "Lightweight, intuitive layout ready right on launch",
+    miniPreviewLabel: "Preview (Click to enlarge)",
+    joinTestBtn: "Join Closed Test",
+    minigameName: "MyOwn Mini Games",
+    minigameCat: "Casual · Mini-Game Collection",
+    minigameDesc: "A lightweight collection of quick, pick-up-and-play casual mini-games designed for short breaks anytime.",
+    minigameFeat1: "Includes Omok, Potion Sort, Tower Stack, and more",
+    minigameFeat2: "Jump straight into any game with zero heavy loading",
+    minigameFeat3: "Simple rules with crisp, responsive controls",
+    aboutTitle: "Clutter-Free, Just What You Need",
+    val1Title: "Instant Launch, Ready to Use",
+    val1Desc: "No tedious sign-ups or heavy loading. Open the app and get straight to what you need.",
+    val2Title: "Clean UI Without Distractions",
+    val2Desc: "Every button and layout is tested in real use, stripping away distractions so anyone can use it effortlessly.",
+    val3Title: "Continuously Refined in Daily Use",
+    val3Desc: "Apps aren't abandoned after launch—real daily use and user feedback drive continuous updates.",
+    upcomingBannerTitle: "More MyOwn Apps on the Way",
+    upcomingBannerDesc: "Alongside upcoming public releases, new practical everyday utilities are continuously in development.",
+    contactTitle: "Contact & Support",
+    contactDesc: "Have feedback, bug reports, or want to join a closed test? Feel free to reach out anytime.",
+    sendEmailBtn: "Send Email",
+    copyEmailBtn: "Copy Email",
+    copiedText: "Copied!",
+    footerCurrencyPrivacy: "Currency Privacy",
+    footerUnitPrivacy: "Unit Privacy",
+    footerMinigamePrivacy: "Mini Games Privacy"
+  },
+  id: {
+    pageTitle: "MyOwn — Dibuat untuk Dipakai Sendiri",
+    brandPill: "MyOwn",
+    brandMeaning: "Dibuat untuk Dipakai Sendiri",
+    navApps: "Aplikasi",
+    navAbout: "Tentang",
+    navContact: "Kontak",
+    heroTitle: "Dibuat untuk <span class='hl'>dipakai sendiri</span>,<br>ringan dan tanpa ribet.",
+    heroDesc: "Menyelesaikan kendala sehari-hari satu per satu—hanya berisi fitur penting dalam aplikasi Android ringan yang mudah dipakai siapa saja.",
+    heroExplore: "Lihat Aplikasi",
+    heroContact: "Hubungi",
+    statusReleased: "Tersedia di Google Play",
+    exchangeName: "MyOwn Kalkulator Kurs",
+    exchangeCat: "Keuangan · Utilitas",
+    exchangeDesc: "Kalkulator kurs yang kubuat sendiri untuk perjalanan, belanja online, dan kebutuhan harian—cepat, intuitif, dan bebas gangguan.",
+    exchangeFeat1: "Hitung kurs real-time hingga 7 mata uang sekaligus",
+    exchangeFeat2: "Kalkulator tip & biaya serta input kurs sendiri",
+    exchangeFeat3: "Dilengkapi catatan pengeluaran perjalanan langsung di aplikasi",
+    privacyBtn: "Kebijakan Privasi",
+    zoomHint: "Klik untuk memperbesar",
+    upcomingTitle: "Segera Hadir",
+    statusTesting: "Uji Coba Tertutup",
+    unitName: "MyOwn Konverter Satuan",
+    unitCat: "Alat · Utilitas",
+    unitDesc: "Konverter satuan yang cepat dan rapi untuk panjang, berat, luas, suhu, dan lainnya dalam kegiatan sehari-hari.",
+    unitFeat1: "Konversi berbagai satuan secara langsung sekaligus",
+    unitFeat2: "Menyimpan nilai per kategori dengan reset sekali ketuk",
+    unitFeat3: "Tampilan ringan dan siap hitung begitu dibuka",
+    miniPreviewLabel: "Pratinjau (Klik untuk perbesar)",
+    joinTestBtn: "Daftar Uji Coba",
+    minigameName: "MyOwn Mini Game",
+    minigameCat: "Kasual · Koleksi Mini-Game",
+    minigameDesc: "Kumpulan mini-game kasual ringan yang siap dimainkan kapan saja di waktu senggang dalam satu aplikasi.",
+    minigameFeat1: "Berisi Omok, Potion Sort, Tower Stack, dan lainnya",
+    minigameFeat2: "Langsung pilih dan mainkan tanpa loading berat",
+    minigameFeat3: "Aturan sederhana dengan kontrol yang responsif",
+    aboutTitle: "Tanpa Ribet, Hanya yang Diperlukan",
+    val1Title: "Langsung Pakai Saat Dibuka",
+    val1Desc: "Tanpa pendaftaran rumit atau loading berat. Buka aplikasi dan langsung gunakan fitur yang dibutuhkan.",
+    val2Title: "Tampilan Rapi Tanpa Menu Berlebih",
+    val2Desc: "Tata letak dan tombol disusun dari pengalaman pakai langsung, membuang hal yang tidak perlu.",
+    val3Title: "Terus Disempurnakan Lewat Pemakaian Nyata",
+    val3Desc: "Tidak berhenti setelah rilis—masukan pengguna dan pemakaian harian terus meningkatkan kualitas aplikasi.",
+    upcomingBannerTitle: "Aplikasi MyOwn Baru Sedang Disiapkan",
+    upcomingBannerDesc: "Bersama rilis publik berikutnya, utilitas praktis baru untuk kebutuhan harian juga terus dikembangkan.",
+    contactTitle: "Kontak & Dukungan",
+    contactDesc: "Punya saran, laporan bug, atau ingin ikut uji coba tertutup? Kirim email kapan saja.",
+    sendEmailBtn: "Kirim Email",
+    copyEmailBtn: "Salin Email",
+    copiedText: "Tersalin!",
+    footerCurrencyPrivacy: "Privasi Kalkulator Kurs",
+    footerUnitPrivacy: "Privasi Konverter Satuan",
+    footerMinigamePrivacy: "Privasi Mini Game"
+  },
+  ja: {
+    pageTitle: "MyOwn — 自分が使うために作ったアプリ",
+    brandPill: "MyOwn",
+    brandMeaning: "自分が使うために作ったアプリ",
+    navApps: "アプリ",
+    navAbout: "紹介",
+    navContact: "お問い合わせ",
+    heroTitle: "<span class='hl'>自分</span>が使うために作ったから、<br>ムダがなく快適です。",
+    heroDesc: "日常で感じた小さな不便をひとつずつ解決します。必要な機能だけを詰め込み、誰でも軽快に使えるAndroidアプリを作っています。",
+    heroExplore: "アプリを見る",
+    heroContact: "お問い合わせ",
+    statusReleased: "Google Play 公開中",
+    exchangeName: "MyOwn 為替電卓",
+    exchangeCat: "ファイナンス · 実用ツール",
+    exchangeDesc: "海外旅行やネットショッピング、日常ですぐ使うために作った為替電卓です。必要なレート確認と計算を直感的に素早く行えます。",
+    exchangeFeat1: "最大7ヶ国のリアルタイム為替レートを同時計算",
+    exchangeFeat2: "チップ・手数料計算とマイレート直接入力に対応",
+    exchangeFeat3: "支出をその場で記録できる旅行家計簿を搭載",
+    privacyBtn: "プライバシーポリシー",
+    zoomHint: "クリックして拡大",
+    upcomingTitle: "リリース予定",
+    statusTesting: "クローズドテスト中",
+    unitName: "MyOwn 単位換算",
+    unitCat: "ツール · 実用ユーティリティ",
+    unitDesc: "長さ・重さ・面積・温度など、日常や仕事でよく使う単位を検索なしで素早くすっきり変換できる単位換算アプリです。",
+    unitFeat1: "よく使う生活・業務単位をリアルタイム同時変換",
+    unitFeat2: "カテゴリごとの入力保持とワンタップリセット対応",
+    unitFeat3: "起動してすぐ計算できる軽量で直感的な画面",
+    miniPreviewLabel: "プレビュー（クリックで拡大）",
+    joinTestBtn: "テスト参加のお問い合わせ",
+    minigameName: "MyOwn ミニゲーム",
+    minigameCat: "カジュアル · ミニゲーム集",
+    minigameDesc: "ちょっとしたスキマ時間に気軽に楽しめるカジュアルミニゲームを、ひとつの軽いアプリにまとめました。",
+    minigameFeat1: "五目並べ、ポーション仕分け、タワー積みなど多彩に収録",
+    minigameFeat2: "重い読み込みなしですぐ選んでプレイ可能",
+    minigameFeat3: "分かりやすいルールと快適な操作感",
+    aboutTitle: "ムダを省き、必要な分だけ",
+    val1Title: "開いてすぐ使える高速起動",
+    val1Desc: "面倒な会員登録や長い読み込みはありません。アプリを開いた瞬間に目的の操作を始められます。",
+    val2Title: "不要なメニューを省いたシンプルな画面",
+    val2Desc: "自分で使いながら気になったボタン配置や不要なメニューを削ぎ落とし、見やすく整理しています。",
+    val3Title: "使い続けながら磨く完成度",
+    val3Desc: "作って終わりではありません。日々の利用で見つけた改善点やフィードバックを継続的に反映します。",
+    upcomingBannerTitle: "新しい MyOwn アプリも準備中です",
+    upcomingBannerDesc: "公開予定アプリのリリースとともに、日常に役立つ実用ツールを順次お届けしていきます。",
+    contactTitle: "お問い合わせ・サポート",
+    contactDesc: "不具合の報告や改善アイデア、テスト参加のご希望などがあればいつでもメールでお知らせください。",
+    sendEmailBtn: "メールを送る",
+    copyEmailBtn: "アドレスをコピー",
+    copiedText: "コピー完了！",
+    footerCurrencyPrivacy: "為替電卓 ポリシー",
+    footerUnitPrivacy: "単位換算 ポリシー",
+    footerMinigamePrivacy: "ミニゲーム ポリシー"
+  },
+  zh: {
+    pageTitle: "MyOwn — 为自己而做的实用应用",
+    brandPill: "MyOwn",
+    brandMeaning: "为自己而做的实用应用",
+    navApps: "应用",
+    navAbout: "介绍",
+    navContact: "联系",
+    heroTitle: "因为是<span class='hl'>为自己使用</span>而做，<br>所以简洁顺手无冗余。",
+    heroDesc: "逐一解决日常使用中遇到的不便。只保留真正需要的功能，打造人人都能轻松上手的轻量级安卓应用。",
+    heroExplore: "浏览应用",
+    heroContact: "联系我们",
+    statusReleased: "已上架 Google Play",
+    exchangeName: "MyOwn 汇率计算器",
+    exchangeCat: "金融 · 实用工具",
+    exchangeDesc: "为出国旅行、海淘与日常换算亲手打造的汇率计算器。界面清爽无干扰，快速直觉完成查汇与计算。",
+    exchangeFeat1: "最多支持 7 种货币实时汇率同时换算",
+    exchangeFeat2: "内置小费·手续费计算及自定义汇率输入",
+    exchangeFeat3: "附带旅行账本，随时记录当地消费",
+    privacyBtn: "隐私政策",
+    zoomHint: "点击查看大图",
+    upcomingTitle: "即将上线",
+    statusTesting: "封闭测试中",
+    unitName: "MyOwn 单位换算器",
+    unitCat: "工具 · 日常实用",
+    unitDesc: "长度、重量、面积、温度等生活与工作常用单位，无需繁琐搜索即可快速清晰换算。",
+    unitFeat1: "常用生活与工作单位实时同步换算",
+    unitFeat2: "按分类保留输入数值并支持一键重置",
+    unitFeat3: "打开即用的轻快直观界面",
+    miniPreviewLabel: "预览（点击放大）",
+    joinTestBtn: "申请参与测试",
+    minigameName: "MyOwn 迷你游戏",
+    minigameCat: "休闲 · 迷你游戏合集",
+    minigameDesc: "将多款轻松耐玩的休闲小游戏集成在一个轻量应用中，随时随地利用碎片时间畅玩。",
+    minigameFeat1: "收录五子棋、药水分类、堆塔等多款小游戏",
+    minigameFeat2: "无需漫长加载，打开即可随心选择开玩",
+    minigameFeat3: "规则简单直观，操作顺滑爽快",
+    aboutTitle: "化繁为简，恰到好处",
+    val1Title: "打开即用的极速体验",
+    val1Desc: "没有繁琐注册和多余加载，打开应用就能立刻使用核心功能。",
+    val2Title: "去除冗余菜单的清爽界面",
+    val2Desc: "根据亲身使用体验精简不必要菜单与按钮布局，只把关键信息清晰呈现。",
+    val3Title: "在日常使用中持续打磨",
+    val3Desc: "上线不是终点。不断结合日常使用发现的细节与用户反馈持续优化。",
+    upcomingBannerTitle: "更多 MyOwn 实用应用正在筹备中",
+    upcomingBannerDesc: "伴随测试应用陆续正式发布，更多贴近日常的实用小工具也在持续开发中。",
+    contactTitle: "联系与支持",
+    contactDesc: "如有使用问题反馈、改进建议或想参与封闭测试，欢迎随时发送邮件联系。",
+    sendEmailBtn: "发送邮件",
+    copyEmailBtn: "复制邮箱",
+    copiedText: "已复制！",
+    footerCurrencyPrivacy: "汇率计算器隐私政策",
+    footerUnitPrivacy: "单位换算器隐私政策",
+    footerMinigamePrivacy: "迷你游戏隐私政策"
+  },
+  "zh-TW": {
+    pageTitle: "MyOwn — 為自己而做的實用應用",
+    brandPill: "MyOwn",
+    brandMeaning: "為自己而做的實用應用",
+    navApps: "應用程式",
+    navAbout: "介紹",
+    navContact: "聯絡",
+    heroTitle: "因為是<span class='hl'>為自己使用</span>而做，<br>所以俐落順手無多餘負擔。",
+    heroDesc: "逐一解決日常生活中遇到的不便。只保留真正需要的功能，打造人人都能輕鬆使用的輕量 Android 應用程式。",
+    heroExplore: "瀏覽應用程式",
+    heroContact: "聯絡我們",
+    statusReleased: "已於 Google Play 上架",
+    exchangeName: "MyOwn 匯率計算機",
+    exchangeCat: "財經 · 實用工具",
+    exchangeDesc: "專為出國旅遊、網購與日常換算打造的匯率計算機。沒有多餘干擾，快速直覺完成查詢與換算。",
+    exchangeFeat1: "最多 7 國即時匯率同時換算",
+    exchangeFeat2: "內建小費・手續費計算與自訂匯率功能",
+    exchangeFeat3: "包含旅行記帳本，即時記錄每筆支出",
+    privacyBtn: "隱私權政策",
+    zoomHint: "點擊放大檢視",
+    upcomingTitle: "即將推出",
+    statusTesting: "封閉測試中",
+    unitName: "MyOwn 單位換算器",
+    unitCat: "工具 · 生活實用",
+    unitDesc: "長度、重量、面積、溫度等日常與工作常用單位，免去繁雜搜尋即可快速精準換算。",
+    unitFeat1: "常用生活與工作單位即時同步換算",
+    unitFeat2: "依分類保留輸入數值並支援一鍵重設",
+    unitFeat3: "開啟即可計算的輕巧直覺介面",
+    miniPreviewLabel: "預覽（點擊放大）",
+    joinTestBtn: "詢問參與測試",
+    minigameName: "MyOwn 迷你遊戲",
+    minigameCat: "休閒 · 小遊戲合輯",
+    minigameDesc: "將多款輕鬆耐玩的休閒小遊戲集結在一個輕巧應用程式中，隨時隨地享受片刻樂趣。",
+    minigameFeat1: "收錄五子棋、藥水分類、疊塔等多款小遊戲",
+    minigameFeat2: "免去冗長載入，開啟即可任選開玩",
+    minigameFeat3: "直覺規則搭配流暢順手的操作體驗",
+    aboutTitle: "化繁為簡，恰如其分",
+    val1Title: "一開即用的快速啟動",
+    val1Desc: "沒有繁瑣註冊與漫長等待，打開應用程式就能立即使用核心功能。",
+    val2Title: "去除多餘選單的清爽畫面",
+    val2Desc: "從親身使用出發，精簡多餘按鈕與選單，只將重要資訊整齊呈現。",
+    val3Title: "在日常使用中持續精進",
+    val3Desc: "上架並非終點，透過日常實測與使用者回饋不斷微調提升完成度。",
+    upcomingBannerTitle: "更多 MyOwn 實用應用正在籌備中",
+    upcomingBannerDesc: "隨著測試應用程式陸續正式公開，更多日常必備的實用工具也將陸續登場。",
+    contactTitle: "聯絡與支援",
+    contactDesc: "若有任何錯誤回報、改進想法或想參與封閉測試，歡迎隨時來信。",
+    sendEmailBtn: "寄送電子郵件",
+    copyEmailBtn: "複製信箱",
+    copiedText: "已複製！",
+    footerCurrencyPrivacy: "匯率計算機政策",
+    footerUnitPrivacy: "單位換算器政策",
+    footerMinigamePrivacy: "迷你遊戲政策"
+  },
+  vi: {
+    pageTitle: "MyOwn — Ứng dụng tự làm cho mình",
+    brandPill: "MyOwn",
+    brandMeaning: "Ứng dụng tự làm cho mình",
+    navApps: "Ứng dụng",
+    navAbout: "Giới thiệu",
+    navContact: "Liên hệ",
+    heroTitle: "Làm ra để <span class='hl'>tự mình sử dụng</span>,<br>gọn nhẹ và cực kỳ tiện lợi.",
+    heroDesc: "Giải quyết từng bất tiện nhỏ trong đời sống hằng ngày—chỉ giữ lại tính năng thiết yếu trong những ứng dụng Android nhẹ nhàng, dễ dùng.",
+    heroExplore: "Khám phá ứng dụng",
+    heroContact: "Liên hệ",
+    statusReleased: "Đã có trên Google Play",
+    exchangeName: "MyOwn Đổi Tỷ Giá",
+    exchangeCat: "Tài chính · Tiện ích",
+    exchangeDesc: "Ứng dụng đổi tiền tôi tự làm cho du lịch, mua sắm quốc tế và dùng hằng ngày—nhanh gọn, trực quan và không rườm rà.",
+    exchangeFeat1: "Quy đổi tỷ giá trực tiếp tối đa 7 quốc gia cùng lúc",
+    exchangeFeat2: "Hỗ trợ tính tiền tip, phí và nhập tỷ giá riêng",
+    exchangeFeat3: "Tích hợp sổ chi tiêu du lịch ghi chép ngay tại chỗ",
+    privacyBtn: "Chính sách bảo mật",
+    zoomHint: "Nhấn để phóng to",
+    upcomingTitle: "Sắp ra mắt",
+    statusTesting: "Đang thử nghiệm kín",
+    unitName: "MyOwn Đổi Đơn Vị",
+    unitCat: "Công cụ · Tiện ích",
+    unitDesc: "Công cụ đổi đơn vị độ dài, khối lượng, diện tích, nhiệt độ nhanh gọn, sạch sẽ mà không cần tìm kiếm rắc rối.",
+    unitFeat1: "Quy đổi đồng thời các đơn vị thông dụng theo thời gian thực",
+    unitFeat2: "Giữ lại giá trị theo từng danh mục và đặt lại một chạm",
+    unitFeat3: "Giao diện nhẹ, trực quan, mở lên là tính ngay",
+    miniPreviewLabel: "Xem trước (Nhấn để phóng to)",
+    joinTestBtn: "Đăng ký thử nghiệm",
+    minigameName: "MyOwn Mini Game",
+    minigameCat: "Giải trí · Tuyển tập Mini-Game",
+    minigameDesc: "Tuyển tập nhiều mini-game nhẹ nhàng trong cùng một ứng dụng, mở lên chơi ngay trong những phút nghỉ ngắn.",
+    minigameFeat1: "Gồm Cờ Caro (Omok), Phân loại thuốc, Xếp tháp và nhiều game khác",
+    minigameFeat2: "Chọn game chơi ngay không cần chờ tải nặng",
+    minigameFeat3: "Luật chơi đơn giản cùng thao tác mượt mà",
+    aboutTitle: "Gọn gàng, chỉ đúng những gì bạn cần",
+    val1Title: "Mở nhanh, dùng ngay lập tức",
+    val1Desc: "Không đăng ký rườm rà hay chờ đợi lâu. Mở ứng dụng là dùng được ngay tính năng bạn cần.",
+    val2Title: "Giao diện sạch, bỏ mọi menu thừa",
+    val2Desc: "Từng nút bấm được tinh chỉnh từ trải nghiệm thực tế, lược bỏ chi tiết thừa để ai cũng dễ dùng.",
+    val3Title: "Liên tục hoàn thiện qua sử dụng thực tế",
+    val3Desc: "Không bỏ quên sau khi phát hành—trải nghiệm hằng ngày và góp ý người dùng giúp ứng dụng tốt hơn mỗi ngày.",
+    upcomingBannerTitle: "Nhiều ứng dụng MyOwn mới đang được chuẩn bị",
+    upcomingBannerDesc: "Cùng với việc ra mắt chính thức các ứng dụng đang thử nghiệm, nhiều tiện ích thiết thực khác cũng đang được phát triển.",
+    contactTitle: "Liên hệ & Hỗ trợ",
+    contactDesc: "Nếu có góp ý, báo lỗi hoặc muốn tham gia thử nghiệm kín, hãy gửi email cho tôi bất cứ lúc nào.",
+    sendEmailBtn: "Gửi Email",
+    copyEmailBtn: "Sao chép Email",
+    copiedText: "Đã sao chép!",
+    footerCurrencyPrivacy: "Bảo mật Đổi Tỷ Giá",
+    footerUnitPrivacy: "Bảo mật Đổi Đơn Vị",
+    footerMinigamePrivacy: "Bảo mật Mini Game"
+  },
+  es: {
+    pageTitle: "MyOwn — Hecho para mi propio uso",
+    brandPill: "MyOwn",
+    brandMeaning: "Hecho para mi propio uso",
+    navApps: "Apps",
+    navAbout: "Acerca de",
+    navContact: "Contacto",
+    heroTitle: "Creadas para <span class='hl'>mi propio uso diario</span>,<br>simples y sin adornos.",
+    heroDesc: "Resolviendo una a una las molestias cotidianas: solo funciones esenciales en apps Android ligeras que cualquiera puede usar sin esfuerzo.",
+    heroExplore: "Explorar Apps",
+    heroContact: "Contacto",
+    statusReleased: "Disponible en Google Play",
+    exchangeName: "MyOwn Conversor de Divisas",
+    exchangeCat: "Finanzas · Utilidad",
+    exchangeDesc: "Un conversor de divisas creado para mis viajes, compras en línea y uso diario: rápido, intuitivo y libre de distracciones.",
+    exchangeFeat1: "Cálculo simultáneo en vivo de hasta 7 divisas",
+    exchangeFeat2: "Calculadora de propinas y comisiones con tasa personalizada",
+    exchangeFeat3: "Incluye libro de gastos de viaje para anotar al instante",
+    privacyBtn: "Política de privacidad",
+    zoomHint: "Clic para ampliar",
+    upcomingTitle: "Próximamente",
+    statusTesting: "Prueba cerrada",
+    unitName: "MyOwn Conversor de Unidades",
+    unitCat: "Herramientas · Utilidad",
+    unitDesc: "Un conversor rápido y limpio para longitud, peso, área, temperatura y más, sin menús innecesarios.",
+    unitFeat1: "Conversión simultánea al instante en categorías cotidianas",
+    unitFeat2: "Conserva valores por categoría con reinicio en un toque",
+    unitFeat3: "Diseño ligero e intuitivo listo nada más abrir",
+    miniPreviewLabel: "Vista previa (Clic para ampliar)",
+    joinTestBtn: "Unirse a la prueba",
+    minigameName: "MyOwn Minijuegos",
+    minigameCat: "Casual · Colección de Minijuegos",
+    minigameDesc: "Una colección ligera de minijuegos casuales rápidos pensados para disfrutar en cualquier pausa breve.",
+    minigameFeat1: "Incluye Omok, Clasificar Pociones, Apilar Torres y más",
+    minigameFeat2: "Entra directo a cualquier juego sin cargas pesadas",
+    minigameFeat3: "Reglas sencillas con controles precisos y cómodos",
+    aboutTitle: "Sin relleno, solo lo que necesitas",
+    val1Title: "Inicio rápido, listo para usar",
+    val1Desc: "Sin registros tediosos ni cargas largas. Abre la app y ve directo a lo que necesitas.",
+    val2Title: "Interfaz limpia sin distracciones",
+    val2Desc: "Cada botón y pantalla se pule con uso real, quitando menús innecesarios para que todo sea claro.",
+    val3Title: "Mejora continua en el uso diario",
+    val3Desc: "Las apps no se abandonan tras lanzarse: el uso real y tus comentarios impulsan cada actualización.",
+    upcomingBannerTitle: "Más apps de MyOwn en camino",
+    upcomingBannerDesc: "Junto a los próximos lanzamientos públicos, seguimos creando nuevas utilidades prácticas para el día a día.",
+    contactTitle: "Contacto y soporte",
+    contactDesc: "¿Tienes sugerencias, reportes de errores o quieres unirte a una prueba cerrada? Escríbeme cuando quieras.",
+    sendEmailBtn: "Enviar correo",
+    copyEmailBtn: "Copiar correo",
+    copiedText: "¡Copiado!",
+    footerCurrencyPrivacy: "Privacidad Divisas",
+    footerUnitPrivacy: "Privacidad Unidades",
+    footerMinigamePrivacy: "Privacidad Minijuegos"
+  },
+  th: {
+    pageTitle: "MyOwn — แอปที่ทำไว้ใช้เอง",
+    brandPill: "MyOwn",
+    brandMeaning: "แอปที่ทำไว้ใช้เอง",
+    navApps: "แอป",
+    navAbout: "เกี่ยวกับ",
+    navContact: "ติดต่อ",
+    heroTitle: "สร้างขึ้นเพื่อ<span class='hl'>ใช้งานเองจริง</span><br>เรียบง่าย ไม่รกตา ใช้งานสะดวก",
+    heroDesc: "แก้ปัญหาเล็กๆ ในชีวิตประจำวันทีละจุด รวมเฉพาะฟังก์ชันที่จำเป็นไว้ในแอป Android ที่เบาและใช้งานง่ายสำหรับทุกคน",
+    heroExplore: "ดูแอปทั้งหมด",
+    heroContact: "ติดต่อ",
+    statusReleased: "เปิดให้โหลดบน Google Play",
+    exchangeName: "MyOwn แปลงค่าเงิน",
+    exchangeCat: "การเงิน · ยูทิลิตี้",
+    exchangeDesc: "แอปคำนวณอัตราแลกเปลี่ยนที่สร้างไว้ใช้เองทั้งตอนเที่ยว ช้อปปิ้ง และใช้ประจำวัน รวดเร็ว เข้าใจง่าย ไม่ยุ่งยาก",
+    exchangeFeat1: "คำนวณอัตราแลกเปลี่ยนสดพร้อมกันสูงสุด 7 สกุลเงิน",
+    exchangeFeat2: "รองรับการคำนวณทิป ค่าธรรมเนียม และกรอกเรทเอง",
+    exchangeFeat3: "มีสมุดบัญชีทริปสำหรับจดค่าใช้จ่ายได้ทันที",
+    privacyBtn: "นโยบายความเป็นส่วนตัว",
+    zoomHint: "คลิกเพื่อขยายดู",
+    upcomingTitle: "เร็วๆ นี้",
+    statusTesting: "กำลังทดสอบแบบปิด",
+    unitName: "MyOwn แปลงหน่วย",
+    unitCat: "เครื่องมือ · ยูทิลิตี้",
+    unitDesc: "แอปแปลงหน่วยความยาว น้ำหนัก พื้นที่ อุณหภูมิ และอื่นๆ ได้อย่างรวดเร็วและสะอาดตาโดยไม่ต้องเสียเวลาค้นหา",
+    unitFeat1: "แปลงหน่วยที่ใช้บ่อยพร้อมกันแบบเรียลไทม์",
+    unitFeat2: "จดจำค่าที่กรอกแยกตามหมวด พร้อมปุ่มรีเซ็ตในแตะเดียว",
+    unitFeat3: "เปิดแอปแล้วคำนวณได้ทันที หน้าจอเบาและเข้าใจง่าย",
+    miniPreviewLabel: "ตัวอย่างหน้าจอ (คลิกเพื่อขยาย)",
+    joinTestBtn: "สอบถามเข้าร่วมทดสอบ",
+    minigameName: "MyOwn มินิเกม",
+    minigameCat: "แคชชวล · รวมมินิเกม",
+    minigameDesc: "รวมมินิเกมแคชชวลเล่นเพลินไว้ในแอปเดียวที่เบาและเปิดเล่นได้ทันทีในเวลาว่างสั้นๆ",
+    minigameFeat1: "รวมเกมโอโมะกุ แยกขวดยา เรียงหอคอย และอีกมากมาย",
+    minigameFeat2: "เลือกเล่นได้ทันทีโดยไม่ต้องรอโหลดนาน",
+    minigameFeat3: "กติกาเข้าใจง่าย ควบคุมลื่นไหลถนัดมือ",
+    aboutTitle: "ไม่ซับซ้อน ครบเท่าที่จำเป็น",
+    val1Title: "เปิดปุ๊บ ใช้ได้ปั๊บ",
+    val1Desc: "ไม่ต้องสมัครสมาชิกให้ยุ่งยากและไม่โหลดนาน เปิดแอปแล้วใช้งานสิ่งที่ต้องการได้ทันที",
+    val2Title: "หน้าจอสะอาด ตัดเมนูที่ไม่จำเป็นออก",
+    val2Desc: "จัดวางปุ่มและหน้าจอจากการใช้งานจริง ตัดส่วนเกินออกเพื่อให้ทุกคนใช้งานได้สบายตา",
+    val3Title: "พัฒนาต่อยอดจากการใช้งานจริงเสมอ",
+    val3Desc: "ไม่ปล่อยทิ้งหลังเปิดตัว ปรับปรุงต่อเนื่องจากประสบการณ์ใช้งานจริงและคำแนะนำของผู้ใช้",
+    upcomingBannerTitle: "กำลังเตรียมแอป MyOwn ใหม่เพิ่มเติม",
+    upcomingBannerDesc: "ควบคู่กับการเปิดตัวแอปที่กำลังทดสอบ เรายังพัฒนาเครื่องมือที่ใช้งานได้จริงในชีวิตประจำวันอย่างต่อเนื่อง",
+    contactTitle: "ติดต่อและช่วยเหลือ",
+    contactDesc: "หากพบปัญหา มีไอเดียปรับปรุง หรือสนใจร่วมทดสอบแบบปิด สามารถส่งอีเมลมาได้ทุกเมื่อ",
+    sendEmailBtn: "ส่งอีเมล",
+    copyEmailBtn: "คัดลอกอีเมล",
+    copiedText: "คัดลอกแล้ว!",
+    footerCurrencyPrivacy: "นโยบายแอปแปลงค่าเงิน",
+    footerUnitPrivacy: "นโยบายแอปแปลงหน่วย",
+    footerMinigamePrivacy: "นโยบายมินิเกม"
+  },
+  fr: {
+    pageTitle: "MyOwn — Conçu pour mon usage quotidien",
+    brandPill: "MyOwn",
+    brandMeaning: "Conçu pour mon usage quotidien",
+    navApps: "Apps",
+    navAbout: "À propos",
+    navContact: "Contact",
+    heroTitle: "Créées pour <span class='hl'>mon usage quotidien</span>,<br>simples et sans superflu.",
+    heroDesc: "Résoudre un à un les petits tracas du quotidien avec des applications Android légères, centrées uniquement sur l'essentiel.",
+    heroExplore: "Découvrir les apps",
+    heroContact: "Contact",
+    statusReleased: "Disponible sur Google Play",
+    exchangeName: "MyOwn Convertisseur Devises",
+    exchangeCat: "Finance · Utilitaire",
+    exchangeDesc: "Un convertisseur de devises conçu pour mes voyages, mes achats en ligne et mon quotidien : rapide, intuitif et épuré.",
+    exchangeFeat1: "Conversion simultanée en direct jusqu'à 7 devises",
+    exchangeFeat2: "Calculateur de pourboire et frais avec taux personnalisé",
+    exchangeFeat3: "Carnet de voyage intégré pour noter vos dépenses sur place",
+    privacyBtn: "Confidentialité",
+    zoomHint: "Cliquer pour agrandir",
+    upcomingTitle: "Bientôt disponible",
+    statusTesting: "Test fermé",
+    unitName: "MyOwn Convertisseur Unités",
+    unitCat: "Outils · Utilitaire",
+    unitDesc: "Un convertisseur rapide et clair pour longueurs, poids, surfaces, températures et plus encore, sans menu inutile.",
+    unitFeat1: "Conversion instantanée simultanée des unités courantes",
+    unitFeat2: "Mémorisation par catégorie et réinitialisation en un geste",
+    unitFeat3: "Interface légère et intuitive prête dès l'ouverture",
+    miniPreviewLabel: "Aperçu (Cliquer pour agrandir)",
+    joinTestBtn: "Participer au test",
+    minigameName: "MyOwn Mini-Jeux",
+    minigameCat: "Casual · Collection de Mini-Jeux",
+    minigameDesc: "Une collection légère de mini-jeux rapides pensée pour se détendre quelques minutes à tout moment.",
+    minigameFeat1: "Inclut Omok, Tri de Potions, Empilement de Tour et plus",
+    minigameFeat2: "Lancez n'importe quel jeu sans temps de chargement lourd",
+    minigameFeat3: "Règles simples et commandes fluides et réactives",
+    aboutTitle: "Sans superflu, juste l'essentiel",
+    val1Title: "Lancement instantané, prêt à l'emploi",
+    val1Desc: "Aucune inscription pénible ni chargement inutile. Ouvrez l'application et passez directement à l'action.",
+    val2Title: "Interface épurée sans distraction",
+    val2Desc: "Chaque bouton est testé au quotidien afin d'éliminer les menus superflus et garder l'écran lisible.",
+    val3Title: "Affiné en continu par l'usage réel",
+    val3Desc: "Les applications évoluent après leur sortie grâce à mon usage quotidien et aux retours des utilisateurs.",
+    upcomingBannerTitle: "D'autres applications MyOwn arrivent",
+    upcomingBannerDesc: "En plus des sorties publiques à venir, de nouveaux utilitaires du quotidien sont en préparation.",
+    contactTitle: "Contact & Support",
+    contactDesc: "Une suggestion, un bug à signaler ou envie de rejoindre un test fermé ? Écrivez-moi à tout moment.",
+    sendEmailBtn: "Envoyer un e-mail",
+    copyEmailBtn: "Copier l'adresse",
+    copiedText: "Copié !",
+    footerCurrencyPrivacy: "Confidentialité Devises",
+    footerUnitPrivacy: "Confidentialité Unités",
+    footerMinigamePrivacy: "Confidentialité Mini-Jeux"
+  },
+  de: {
+    pageTitle: "MyOwn — Für den eigenen Alltag gemacht",
+    brandPill: "MyOwn",
+    brandMeaning: "Für den eigenen Alltag gemacht",
+    navApps: "Apps",
+    navAbout: "Über",
+    navContact: "Kontakt",
+    heroTitle: "Für <span class='hl'>meinen eigenen Alltag</span> gebaut,<br>schlank und ohne Ballast.",
+    heroDesc: "Alltägliche Kleinigkeiten Schritt für Schritt lösen – mit schlanken Android-Apps, die nur das Wesentliche enthalten.",
+    heroExplore: "Apps ansehen",
+    heroContact: "Kontakt",
+    statusReleased: "Bei Google Play verfügbar",
+    exchangeName: "MyOwn Währungsrechner",
+    exchangeCat: "Finanzen · Dienstprogramm",
+    exchangeDesc: "Ein Währungsrechner, ursprünglich für meine eigenen Reisen, Online-Einkäufe und den Alltag entwickelt – schnell, klar und übersichtlich.",
+    exchangeFeat1: "Live-Umrechnung für bis zu 7 Währungen gleichzeitig",
+    exchangeFeat2: "Trinkgeld- & Gebührenrechner sowie eigener Wechselkurs",
+    exchangeFeat3: "Inklusive Reisebuch zum direkten Erfassen von Ausgaben",
+    privacyBtn: "Datenschutz",
+    zoomHint: "Zum Vergrößern klicken",
+    upcomingTitle: "Demnächst",
+    statusTesting: "Geschlossener Test",
+    unitName: "MyOwn Einheitenrechner",
+    unitCat: "Tools · Dienstprogramm",
+    unitDesc: "Ein schneller, aufgeräumter Umrechner für Länge, Gewicht, Fläche, Temperatur und mehr – ganz ohne Schnickschnack.",
+    unitFeat1: "Sofortige Mehrfach-Umrechnung gängiger Alltagseinheiten",
+    unitFeat2: "Speichert Werte pro Kategorie mit Ein-Tipp-Reset",
+    unitFeat3: "Schlanke, intuitive Oberfläche direkt nach dem Start",
+    miniPreviewLabel: "Vorschau (Zum Vergrößern klicken)",
+    joinTestBtn: "Am Test teilnehmen",
+    minigameName: "MyOwn Minispiele",
+    minigameCat: "Casual · Minispiel-Sammlung",
+    minigameDesc: "Eine leichte Sammlung schneller Casual-Minispiele für kurze Pausen zwischendurch in einer einzigen App.",
+    minigameFeat1: "Enthält Omok, Trank-Sortieren, Turmbau und mehr",
+    minigameFeat2: "Direkt auswählen und spielen ohne lange Ladezeiten",
+    minigameFeat3: "Einfache Regeln und direkte, angenehme Steuerung",
+    aboutTitle: "Ohne Ballast, genau das Nötige",
+    val1Title: "Sofort startklar",
+    val1Desc: "Keine lästige Registrierung und kein schweres Laden. App öffnen und sofort loslegen.",
+    val2Title: "Aufgeräumtes Design ohne Ablenkung",
+    val2Desc: "Jeder Button wird im Alltag getestet – unnötige Menüs fliegen raus, Wichtiges bleibt klar im Blick.",
+    val3Title: "Im täglichen Einsatz weiterentwickelt",
+    val3Desc: "Nach dem Start ist nicht Schluss: Eigene Nutzung und Nutzerfeedback fließen laufend in Updates ein.",
+    upcomingBannerTitle: "Weitere MyOwn-Apps sind in Arbeit",
+    upcomingBannerDesc: "Neben den kommenden Veröffentlichungen entstehen laufend neue praktische Werkzeuge für den Alltag.",
+    contactTitle: "Kontakt & Support",
+    contactDesc: "Feedback, Fehlerhinweise oder Interesse an einem geschlossenen Test? Schreib mir jederzeit eine E-Mail.",
+    sendEmailBtn: "E-Mail senden",
+    copyEmailBtn: "Adresse kopieren",
+    copiedText: "Kopiert!",
+    footerCurrencyPrivacy: "Datenschutz Währung",
+    footerUnitPrivacy: "Datenschutz Einheiten",
+    footerMinigamePrivacy: "Datenschutz Minispiele"
+  }
+};
