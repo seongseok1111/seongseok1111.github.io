@@ -100,6 +100,8 @@
       font-weight: 600;
       letter-spacing: -0.02em;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-right {
@@ -127,21 +129,102 @@
       color: #ffffff;
     }
 
+    /* 국기 이미지 포함 커스텀 언어 드롭다운 (PC/모바일 공통 국기 표시) */
+    .lang-dropdown {
+      position: relative;
+      flex-shrink: 0;
+    }
+
     .lang-btn {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e2e8f0;
-      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      padding: 0 12px;
+      height: 34px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
+      font-family: inherit;
     }
 
     .lang-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.28);
       color: #ffffff;
+    }
+
+    .lang-btn img,
+    .lang-option img {
+      width: 18px;
+      height: 13px;
+      border-radius: 2px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    .lang-arrow {
+      font-size: 9px;
+      color: #94a3b8;
+      margin-left: 1px;
+      transition: transform 0.15s ease;
+    }
+
+    .lang-dropdown.open .lang-arrow {
+      transform: rotate(180deg);
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 154px;
+      background: #131c31;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      z-index: 120;
+    }
+
+    .lang-dropdown.open .lang-menu {
+      display: block;
+    }
+
+    .lang-option {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .lang-option.selected {
+      background: rgba(37, 99, 235, 0.32);
+      color: #93c5fd;
+      font-weight: 700;
     }
 
     /* 히어로 섹션 */
@@ -468,7 +551,7 @@
       padding-top: 6px;
     }
 
-    /* 출시 예정 앱 스크린샷 미니 썸네일 스트립 (파일 업로드 시 자동 표시) */
+    /* 출시 예정 앱 스크린샷 미니 썸네일 스트립 */
     .mini-preview-wrap {
       display: none;
       margin-bottom: 20px;
@@ -649,11 +732,11 @@
       gap: 5px;
     }
 
-    /* 스크린샷 확대 모달 (라이트박스) */
+    /* 스크린샷 확대 모달 */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 150;
       background: rgba(11, 17, 32, 0.88);
       backdrop-filter: blur(8px);
       display: none;
@@ -899,6 +982,10 @@
       .brand-meaning {
         font-size: 12.5px;
       }
+      .lang-btn {
+        padding: 0 10px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -908,18 +995,27 @@
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand-formula">
-        <span class="brand-pill" data-ko="내쓰만" data-en="NAESSEUMAN">내쓰만</span>
+        <span class="brand-pill" data-i18n="brandPill">내쓰만</span>
         <span class="brand-eq">=</span>
-        <span class="brand-meaning" data-ko="내가 쓰려고 만든 앱" data-en="Apps I Built for Myself">내가 쓰려고 만든 앱</span>
+        <span class="brand-meaning" data-i18n="brandMeaning">내가 쓰려고 만든 앱</span>
       </a>
 
       <div class="nav-right">
         <ul class="nav-links">
-          <li><a href="#apps" data-ko="앱" data-en="Apps">앱</a></li>
-          <li><a href="#about" data-ko="소개" data-en="About">소개</a></li>
-          <li><a href="#contact" data-ko="문의" data-en="Contact">문의</a></li>
+          <li><a href="#apps" data-i18n="navApps">앱</a></li>
+          <li><a href="#about" data-i18n="navAbout">소개</a></li>
+          <li><a href="#contact" data-i18n="navContact">문의</a></li>
         </ul>
-        <button type="button" class="lang-btn" id="langToggle">EN</button>
+
+        <!-- PC/모바일 공통 국기 이미지 드롭다운 -->
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-btn" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
+            <img id="currentLangFlag" src="https://flagcdn.com/w40/kr.png" alt="KR">
+            <span id="currentLangLabel">한국어</span>
+            <span class="lang-arrow">▼</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox"></div>
+        </div>
       </div>
     </div>
   </nav>
@@ -930,23 +1026,17 @@
       <div class="hero-content">
         <div class="hero-badge">INDIE ANDROID APPS</div>
 
-        <h1
-          data-ko="<span class='hl'>내</span>가 <span class='hl'>쓰</span>려고 <span class='hl'>만</span>들었기에,<br>군더더기 없이 편합니다."
-          data-en="Built for <span class='hl'>my own daily use</span>,<br>simple and clutter-free."
-        >
-          <span class="hl">내</span>가 <span class="hl">쓰</span>려고 <span class='hl'>만</span>들었기에,<br>군더더기 없이 편합니다.
+        <h1 data-i18n-html="heroTitle">
+          <span class="hl">내</span>가 <span class="hl">쓰</span>려고 <span class="hl">만</span>들었기에,<br>군더더기 없이 편합니다.
         </h1>
 
-        <p
-          data-ko="일상에서 직접 쓰며 느낀 불편함을 하나씩 해결합니다. 꼭 필요한 기능만 담아 누구나 가볍게 쓸 수 있는 안드로이드 앱을 만듭니다."
-          data-en="Solving real everyday frustrations one by one—packing only essential features into lightweight Android apps anyone can use effortlessly."
-        >
+        <p data-i18n="heroDesc">
           일상에서 직접 쓰며 느낀 불편함을 하나씩 해결합니다. 꼭 필요한 기능만 담아 누구나 가볍게 쓸 수 있는 안드로이드 앱을 만듭니다.
         </p>
 
         <div class="hero-actions">
-          <a href="#apps" class="btn btn-primary" data-ko="앱 둘러보기" data-en="Explore Apps">앱 둘러보기</a>
-          <a href="#contact" class="btn btn-ghost-dark" data-ko="문의하기" data-en="Contact">문의하기</a>
+          <a href="#apps" class="btn btn-primary" data-i18n="heroExplore">앱 둘러보기</a>
+          <a href="#contact" class="btn btn-ghost-dark" data-i18n="heroContact">문의하기</a>
         </div>
       </div>
     </div>
@@ -956,23 +1046,19 @@
     <!-- 대표 출시 앱 쇼케이스 -->
     <section id="apps" class="featured-card">
       <div>
-        <div class="status-pill" data-ko="Google Play 정식 출시" data-en="Available on Google Play">Google Play 정식 출시</div>
+        <div class="status-pill" data-i18n="statusReleased">Google Play 정식 출시</div>
 
         <div class="app-title-row">
           <div class="app-icon-box">
             <img src="images/exchange-icon.png" alt="내쓰만 환율계산기">
           </div>
           <div>
-            <h2 class="app-name" data-ko="내쓰만 환율계산기" data-en="Easy Currency Calculator">내쓰만 환율계산기</h2>
-            <div class="app-category" data-ko="금융 · 실생활 유틸리티" data-en="Finance · Utility">금융 · 실생활 유틸리티</div>
+            <h2 class="app-name" data-i18n="exchangeName">내쓰만 환율계산기</h2>
+            <div class="app-category" data-i18n="exchangeCat">금융 · 실생활 유틸리티</div>
           </div>
         </div>
 
-        <p
-          class="app-desc"
-          data-ko="해외여행, 직구, 일상 속에서 내가 바로 쓰려고 만든 환율 계산기입니다. 필요한 환율 확인과 계산을 가장 빠르고 직관적으로 끝낼 수 있도록 군더더기 없이 설계했습니다."
-          data-en="A currency converter I originally built for my own travel, online shopping, and daily use—designed for fast, intuitive calculations with zero clutter."
-        >
+        <p class="app-desc" data-i18n="exchangeDesc">
           해외여행, 직구, 일상 속에서 내가 바로 쓰려고 만든 환율 계산기입니다. 필요한 환율 확인과 계산을 가장 빠르고 직관적으로 끝낼 수 있도록 군더더기 없이 설계했습니다.
         </p>
 
@@ -981,19 +1067,19 @@
             <span class="check-icon">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
-            <span data-ko="최대 7개국 실시간 환율 동시 계산" data-en="Simultaneous live exchange rates for up to 7 currencies">최대 7개국 실시간 환율 동시 계산</span>
+            <span data-i18n="exchangeFeat1">최대 7개국 실시간 환율 동시 계산</span>
           </li>
           <li>
             <span class="check-icon">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
-            <span data-ko="팁·수수료 계산기 및 내 환율 직접 입력 지원" data-en="Built-in tip &amp; fee calculator with custom exchange rate support">팁·수수료 계산기 및 내 환율 직접 입력 지원</span>
+            <span data-i18n="exchangeFeat2">팁·수수료 계산기 및 내 환율 직접 입력 지원</span>
           </li>
           <li>
             <span class="check-icon">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
-            <span data-ko="지출을 바로 기록하는 여행가계부 포함" data-en="Includes a travel expense tracker to log spending on the spot">지출을 바로 기록하는 여행가계부 포함</span>
+            <span data-i18n="exchangeFeat3">지출을 바로 기록하는 여행가계부 포함</span>
           </li>
         </ul>
 
@@ -1002,7 +1088,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm11.24 11.24l2.742 2.742-11.22 6.384 8.478-9.126zm3.74-3.74l2.31 1.314c.84.478.84 1.666 0 2.144l-2.31 1.314-2.99-2.386 2.99-2.386zM6.371 1.82l11.22 6.384-2.742 2.742L6.371 1.82z"/></svg>
             <span>Google Play</span>
           </a>
-          <a href="privacy-currency.html" class="btn btn-secondary" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="privacy-currency.html" class="btn btn-secondary" data-i18n="privacyBtn">개인정보처리방침</a>
         </div>
       </div>
 
@@ -1031,7 +1117,7 @@
 
         <div class="zoom-hint" id="zoomHint">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-          <span data-ko="클릭하여 크게 보기" data-en="Click to enlarge">클릭하여 크게 보기</span>
+          <span data-i18n="zoomHint">클릭하여 크게 보기</span>
         </div>
       </div>
     </section>
@@ -1040,13 +1126,13 @@
     <section id="upcoming" class="upcoming-section">
       <div class="section-head">
         <div class="section-eyebrow">CLOSED TESTING</div>
-        <h2 class="section-title" data-ko="출시 예정" data-en="Coming Soon">출시 예정</h2>
+        <h2 class="section-title" data-i18n="upcomingTitle">출시 예정</h2>
       </div>
 
       <div class="apps-grid">
         <!-- 내쓰만 단위계산기 -->
         <article class="app-card">
-          <div class="status-pill testing" data-ko="비공개 테스트" data-en="Closed Testing">비공개 테스트</div>
+          <div class="status-pill testing" data-i18n="statusTesting">비공개 테스트</div>
 
           <div class="app-title-row">
             <div class="app-icon-box">
@@ -1056,16 +1142,12 @@
               </div>
             </div>
             <div>
-              <h3 class="app-name" data-ko="내쓰만 단위계산기" data-en="Easy Unit Converter">내쓰만 단위계산기</h3>
-              <div class="app-category" data-ko="도구 · 실생활 유틸리티" data-en="Tools · Utility">도구 · 실생활 유틸리티</div>
+              <h3 class="app-name" data-i18n="unitName">내쓰만 단위계산기</h3>
+              <div class="app-category" data-i18n="unitCat">도구 · 실생활 유틸리티</div>
             </div>
           </div>
 
-          <p
-            class="app-desc"
-            data-ko="길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 계산기입니다."
-            data-en="A fast, clean unit converter for everyday length, weight, area, temperature, and more—without unnecessary clutter."
-          >
+          <p class="app-desc" data-i18n="unitDesc">
             길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 계산기입니다.
           </p>
 
@@ -1074,37 +1156,36 @@
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-ko="자주 쓰는 생활·업무 단위 실시간 동시 변환" data-en="Instant multi-unit conversion across everyday categories">자주 쓰는 생활·업무 단위 실시간 동시 변환</span>
+              <span data-i18n="unitFeat1">자주 쓰는 생활·업무 단위 실시간 동시 변환</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-ko="카테고리별 입력값 유지 및 간편 초기화 지원" data-en="Preserves per-category inputs with one-tap reset">카테고리별 입력값 유지 및 간편 초기화 지원</span>
+              <span data-i18n="unitFeat2">카테고리별 입력값 유지 및 간편 초기화 지원</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-ko="켜자마자 바로 계산하는 가볍고 직관적인 화면" data-en="Lightweight, intuitive layout ready right on launch">켜자마자 바로 계산하는 가볍고 직관적인 화면</span>
+              <span data-i18n="unitFeat3">켜자마자 바로 계산하는 가볍고 직관적인 화면</span>
             </li>
           </ul>
 
-          <!-- images/unit-1.png ~ unit-5.png 업로드 시 자동 표시 -->
           <div class="mini-preview-wrap" id="unitPreviewWrap">
-            <div class="mini-preview-label" data-ko="미리보기 (클릭하여 확대)" data-en="Preview (Click to enlarge)">미리보기 (클릭하여 확대)</div>
+            <div class="mini-preview-label" data-i18n="miniPreviewLabel">미리보기 (클릭하여 확대)</div>
             <div class="mini-thumbs" id="unitThumbs"></div>
           </div>
 
           <div class="card-actions">
-            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%8B%A8%EC%9C%84%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-ko="테스터 참여 문의" data-en="Join Closed Test">테스터 참여 문의</a>
-            <a href="privacy-unit.html" class="btn btn-secondary btn-sm" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%8B%A8%EC%9C%84%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
+            <a href="privacy-unit.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
           </div>
         </article>
 
         <!-- 내쓰만 미니게임 -->
         <article class="app-card">
-          <div class="status-pill testing" data-ko="비공개 테스트" data-en="Closed Testing">비공개 테스트</div>
+          <div class="status-pill testing" data-i18n="statusTesting">비공개 테스트</div>
 
           <div class="app-title-row">
             <div class="app-icon-box">
@@ -1114,16 +1195,12 @@
               </div>
             </div>
             <div>
-              <h3 class="app-name" data-ko="내쓰만 미니게임" data-en="MyMiniGames">내쓰만 미니게임</h3>
-              <div class="app-category" data-ko="캐주얼 · 미니게임 모음" data-en="Casual · Mini-Game Collection">캐주얼 · 미니게임 모음</div>
+              <h3 class="app-name" data-i18n="minigameName">내쓰만 미니게임</h3>
+              <div class="app-category" data-i18n="minigameCat">캐주얼 · 미니게임 모음</div>
             </div>
           </div>
 
-          <p
-            class="app-desc"
-            data-ko="잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다."
-            data-en="A lightweight collection of quick, pick-up-and-play casual mini-games designed for short breaks anytime."
-          >
+          <p class="app-desc" data-i18n="minigameDesc">
             잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다.
           </p>
 
@@ -1132,31 +1209,30 @@
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-ko="오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록" data-en="Includes Omok, Potion Sort, Tower Stack, and more">오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록</span>
+              <span data-i18n="minigameFeat1">오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-ko="복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이" data-en="Jump straight into any game with zero heavy loading">복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이</span>
+              <span data-i18n="minigameFeat2">복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-ko="직관적인 규칙과 손에 익는 쾌적한 조작감" data-en="Simple rules with crisp, responsive controls">직관적인 규칙과 손에 익는 쾌적한 조작감</span>
+              <span data-i18n="minigameFeat3">직관적인 규칙과 손에 익는 쾌적한 조작감</span>
             </li>
           </ul>
 
-          <!-- images/minigame-1.png ~ minigame-5.png 업로드 시 자동 표시 -->
           <div class="mini-preview-wrap" id="minigamePreviewWrap">
-            <div class="mini-preview-label" data-ko="미리보기 (클릭하여 확대)" data-en="Preview (Click to enlarge)">미리보기 (클릭하여 확대)</div>
+            <div class="mini-preview-label" data-i18n="miniPreviewLabel">미리보기 (클릭하여 확대)</div>
             <div class="mini-thumbs" id="minigameThumbs"></div>
           </div>
 
           <div class="card-actions">
-            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-ko="테스터 참여 문의" data-en="Join Closed Test">테스터 참여 문의</a>
-            <a href="privacy-minigame.html" class="btn btn-secondary btn-sm" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+            <a href="mailto:seongseok1111@gmail.com?subject=%5B%EB%82%B4%EC%93%B0%EB%A7%8C%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
+            <a href="privacy-minigame.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
           </div>
         </article>
       </div>
@@ -1166,7 +1242,7 @@
     <section id="about">
       <div class="section-head">
         <div class="section-eyebrow">ABOUT</div>
-        <h2 class="section-title" data-ko="군더더기 없이, 딱 필요한 만큼만" data-en="Clutter-Free, Just What You Need">군더더기 없이, 딱 필요한 만큼만</h2>
+        <h2 class="section-title" data-i18n="aboutTitle">군더더기 없이, 딱 필요한 만큼만</h2>
       </div>
 
       <div class="values-grid">
@@ -1174,8 +1250,8 @@
           <div class="value-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
-          <h3 data-ko="열자마자 바로 쓰는 빠른 실행" data-en="Instant Launch, Ready to Use">열자마자 바로 쓰는 빠른 실행</h3>
-          <p data-ko="복잡한 회원가입이나 불필요한 로딩은 넣지 않습니다. 앱을 열자마자 원하는 기능을 바로 쓸 수 있게 만듭니다." data-en="No tedious sign-ups or heavy loading. Open the app and get straight to what you need.">
+          <h3 data-i18n="val1Title">열자마자 바로 쓰는 빠른 실행</h3>
+          <p data-i18n="val1Desc">
             복잡한 회원가입이나 불필요한 로딩은 넣지 않습니다. 앱을 열자마자 원하는 기능을 바로 쓸 수 있게 만듭니다.
           </p>
         </div>
@@ -1184,8 +1260,8 @@
           <div class="value-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
           </div>
-          <h3 data-ko="불필요한 메뉴를 뺀 깔끔한 화면" data-en="Clean UI Without Distractions">불필요한 메뉴를 뺀 깔끔한 화면</h3>
-          <p data-ko="직접 사용하면서 불편했던 버튼 위치와 불필요한 메뉴를 과감히 덜어내고, 꼭 필요한 정보만 보기 좋게 정돈합니다." data-en="Every button and layout is tested in real use, stripping away distractions so anyone can use it effortlessly.">
+          <h3 data-i18n="val2Title">불필요한 메뉴를 뺀 깔끔한 화면</h3>
+          <p data-i18n="val2Desc">
             직접 사용하면서 불편했던 버튼 위치와 불필요한 메뉴를 과감히 덜어내고, 꼭 필요한 정보만 보기 좋게 정돈합니다.
           </p>
         </div>
@@ -1194,8 +1270,8 @@
           <div class="value-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h3 data-ko="직접 쓰며 계속 다듬는 완성도" data-en="Continuously Refined in Daily Use">직접 쓰며 계속 다듬는 완성도</h3>
-          <p data-ko="만들어 두고 끝내지 않습니다. 직접 쓰며 발견한 개선점과 사용자 피드백을 꾸준히 반영해 완성도를 높입니다." data-en="Apps aren't abandoned after launch—real daily use and user feedback drive continuous updates.">
+          <h3 data-i18n="val3Title">직접 쓰며 계속 다듬는 완성도</h3>
+          <p data-i18n="val3Desc">
             만들어 두고 끝내지 않습니다. 직접 쓰며 발견한 개선점과 사용자 피드백을 꾸준히 반영해 완성도를 높입니다.
           </p>
         </div>
@@ -1205,8 +1281,8 @@
     <!-- 차기작 슬림 배너 -->
     <div class="upcoming-banner">
       <div>
-        <h3 data-ko="새로운 '내쓰만' 앱도 준비하고 있습니다" data-en="More Everyday Apps on the Way">새로운 '내쓰만' 앱도 준비하고 있습니다</h3>
-        <p data-ko="출시 예정 앱들의 정식 공개와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 선보일 예정입니다." data-en="Alongside upcoming public releases, new practical everyday utilities are continuously in development.">
+        <h3 data-i18n="upcomingBannerTitle">새로운 '내쓰만' 앱도 준비하고 있습니다</h3>
+        <p data-i18n="upcomingBannerDesc">
           출시 예정 앱들의 정식 공개와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 선보일 예정입니다.
         </p>
       </div>
@@ -1216,14 +1292,14 @@
     <!-- 문의 섹션 -->
     <section id="contact" class="contact-card">
       <div>
-        <h2 data-ko="문의 및 지원" data-en="Contact &amp; Support">문의 및 지원</h2>
-        <p data-ko="앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요." data-en="Have feedback, bug reports, or want to join a closed test? Feel free to reach out anytime.">
+        <h2 data-i18n="contactTitle">문의 및 지원</h2>
+        <p data-i18n="contactDesc">
           앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요.
         </p>
       </div>
       <div class="contact-actions">
-        <a href="mailto:seongseok1111@gmail.com" class="btn btn-primary" data-ko="이메일 보내기" data-en="Send Email">이메일 보내기</a>
-        <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-ko="주소 복사" data-en="Copy Email">주소 복사</button>
+        <a href="mailto:seongseok1111@gmail.com" class="btn btn-primary" data-i18n="sendEmailBtn">이메일 보내기</a>
+        <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-i18n="copyEmailBtn">주소 복사</button>
       </div>
     </section>
   </main>
@@ -1232,9 +1308,9 @@
     <div class="container footer-inner">
       <div>&copy; 2026 내쓰만 · SEONGSEOK. All rights reserved.</div>
       <div class="footer-links">
-        <a href="privacy-currency.html" data-ko="환율계산기 방침" data-en="Currency Privacy">환율계산기 방침</a>
-        <a href="privacy-unit.html" data-ko="단위계산기 방침" data-en="Unit Privacy">단위계산기 방침</a>
-        <a href="privacy-minigame.html" data-ko="미니게임 방침" data-en="MiniGames Privacy">미니게임 방침</a>
+        <a href="privacy-currency.html" data-i18n="footerCurrencyPrivacy">환율계산기 방침</a>
+        <a href="privacy-unit.html" data-i18n="footerUnitPrivacy">단위계산기 방침</a>
+        <a href="privacy-minigame.html" data-i18n="footerMinigamePrivacy">미니게임 방침</a>
         <a href="mailto:seongseok1111@gmail.com">seongseok1111@gmail.com</a>
       </div>
     </div>
@@ -1254,37 +1330,142 @@
     </div>
   </div>
 
+  <!-- 11개 언어 데이터 (반드시 메인 스크립트보다 먼저 로드) -->
+  <script src="lang.js?v=2"></script>
+
   <script>
-    // 한/영 언어 전환
-    const langBtn = document.getElementById('langToggle');
-    let currentLang = 'ko';
+    // ==================== [11개 언어 전환 & 국기 커스텀 드롭다운] ====================
+    const SITE_LANGS = window.SITE_LANGS || [
+      { code: "ko", flag: "kr", label: "한국어" },
+      { code: "en", flag: "us", label: "English" }
+    ];
+    const SITE_I18N = window.SITE_I18N || {};
 
-    langBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'ko' ? 'en' : 'ko';
-      document.documentElement.lang = currentLang;
-      langBtn.textContent = currentLang === 'ko' ? 'EN' : 'KR';
+    const langDropdown = document.getElementById("langDropdown");
+    const langDropdownBtn = document.getElementById("langDropdownBtn");
+    const langMenu = document.getElementById("langMenu");
+    const currentLangFlag = document.getElementById("currentLangFlag");
+    const currentLangLabel = document.getElementById("currentLangLabel");
 
-      document.querySelectorAll('[data-ko]').forEach((el) => {
-        el.innerHTML = el.getAttribute(`data-${currentLang}`);
+    let currentLang = "ko";
+
+    function flagFallbackSvg(code) {
+      const label = String(code || "??").slice(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="4" fill="#334155"/><text x="18" y="17" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem("site_lang");
+        if (saved && SITE_I18N[saved]) return saved;
+      } catch (e) {}
+
+      const nav = (navigator.language || "ko").toLowerCase();
+      if (nav.includes("zh-tw") || nav.includes("zh-hk") || nav.includes("zh-mo") || nav.includes("zh-hant")) {
+        return SITE_I18N["zh-TW"] ? "zh-TW" : "ko";
+      }
+      const shortCode = nav.split("-")[0];
+      if (shortCode === "in" && SITE_I18N.id) return "id";
+      if (SITE_I18N[shortCode]) return shortCode;
+      return SITE_I18N.en ? "en" : "ko";
+    }
+
+    function renderLangMenu() {
+      langMenu.innerHTML = "";
+      SITE_LANGS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-option" + (item.code === currentLang ? " selected" : "");
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", item.code === currentLang ? "true" : "false");
+
+        const img = document.createElement("img");
+        img.src = `https://flagcdn.com/w40/${item.flag}.png`;
+        img.alt = item.flag.toUpperCase();
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = flagFallbackSvg(item.flag);
+        };
+
+        const span = document.createElement("span");
+        span.textContent = item.label;
+
+        btn.appendChild(img);
+        btn.appendChild(span);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          applyLanguage(item.code);
+          closeLangMenu();
+        });
+        langMenu.appendChild(btn);
       });
+
+      const activeItem = SITE_LANGS.find((l) => l.code === currentLang) || SITE_LANGS[0];
+      currentLangFlag.onerror = function () {
+        this.onerror = null;
+        this.src = flagFallbackSvg(activeItem.flag);
+      };
+      currentLangFlag.src = `https://flagcdn.com/w40/${activeItem.flag}.png`;
+      currentLangFlag.alt = activeItem.flag.toUpperCase();
+      currentLangLabel.textContent = activeItem.label;
+    }
+
+    function applyLanguage(lang) {
+      const dict = SITE_I18N[lang] || SITE_I18N.ko;
+      if (!dict) return;
+
+      currentLang = SITE_I18N[lang] ? lang : "ko";
+      document.documentElement.lang = currentLang;
+      if (dict.pageTitle) document.title = dict.pageTitle;
+
+      try {
+        localStorage.setItem("site_lang", currentLang);
+      } catch (e) {}
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      renderLangMenu();
+    }
+
+    function closeLangMenu() {
+      langDropdown.classList.remove("open");
+      langDropdownBtn.setAttribute("aria-expanded", "false");
+    }
+
+    langDropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdown.classList.toggle("open");
+      langDropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
 
-    // 이메일 원클릭 복사
-    const copyBtn = document.getElementById('copyEmailBtn');
-    copyBtn.addEventListener('click', async () => {
+    document.addEventListener("click", closeLangMenu);
+
+    // ==================== [이메일 원클릭 복사] ====================
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      const dict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
       try {
-        await navigator.clipboard.writeText('seongseok1111@gmail.com');
-        const originalText = copyBtn.getAttribute(`data-${currentLang}`);
-        copyBtn.textContent = currentLang === 'ko' ? '복사 완료!' : 'Copied!';
+        await navigator.clipboard.writeText("seongseok1111@gmail.com");
+        copyBtn.textContent = dict.copiedText || "복사 완료!";
         setTimeout(() => {
-          copyBtn.textContent = originalText;
+          const latestDict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
+          copyBtn.textContent = latestDict.copyEmailBtn || "주소 복사";
         }, 1800);
       } catch (e) {
-        window.location.href = 'mailto:seongseok1111@gmail.com';
+        window.location.href = "mailto:seongseok1111@gmail.com";
       }
     });
 
-    // 이미지 존재 여부 확인 유틸
+    // ==================== [이미지 존재 여부 확인 & 공용 라이트박스] ====================
     function checkImage(src) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1294,12 +1475,11 @@
       });
     }
 
-    // 공용 라이트박스 (환율계산기 + 출시 예정 앱 모두 지원)
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lbPrevBtn = document.getElementById('lbPrevBtn');
-    const lbNextBtn = document.getElementById('lbNextBtn');
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lbPrevBtn = document.getElementById("lbPrevBtn");
+    const lbNextBtn = document.getElementById("lbNextBtn");
 
     let lbSlides = [];
     let lbIndex = 0;
@@ -1311,11 +1491,11 @@
       lightboxImg.src = lbSlides[lbIndex];
 
       const hasMulti = lbSlides.length > 1;
-      lbPrevBtn.classList.toggle('visible', hasMulti);
-      lbNextBtn.classList.toggle('visible', hasMulti);
+      lbPrevBtn.classList.toggle("visible", hasMulti);
+      lbNextBtn.classList.toggle("visible", hasMulti);
 
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
     }
 
     function moveLightbox(delta) {
@@ -1325,46 +1505,49 @@
     }
 
     function closeLightbox() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
     }
 
-    lbPrevBtn.addEventListener('click', (e) => {
+    lbPrevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       moveLightbox(-1);
     });
-    lbNextBtn.addEventListener('click', (e) => {
+    lbNextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       moveLightbox(1);
     });
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') moveLightbox(-1);
-      if (e.key === 'ArrowRight') moveLightbox(1);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLangMenu();
+        if (lightbox.classList.contains("open")) closeLightbox();
+      }
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") moveLightbox(-1);
+      if (e.key === "ArrowRight") moveLightbox(1);
     });
 
-    // 대표 앱(내쓰만 환율계산기) 스크린샷 갤러리
+    // ==================== [대표 앱 스크린샷 갤러리] ====================
     const exchangeCandidates = [
-      'images/exchange-1.png',
-      'images/exchange-2.png',
-      'images/exchange-3.png',
-      'images/exchange-4.png',
-      'images/exchange-5.png'
+      "images/exchange-1.png",
+      "images/exchange-2.png",
+      "images/exchange-3.png",
+      "images/exchange-4.png",
+      "images/exchange-5.png"
     ];
 
-    const screenImg = document.getElementById('screenImg');
-    const screenFallback = document.getElementById('screenFallback');
-    const phoneScreen = document.getElementById('phoneScreen');
-    const prevBtn = document.getElementById('prevSlideBtn');
-    const nextBtn = document.getElementById('nextSlideBtn');
-    const dotsWrap = document.getElementById('slideDots');
-    const zoomHint = document.getElementById('zoomHint');
+    const screenImg = document.getElementById("screenImg");
+    const screenFallback = document.getElementById("screenFallback");
+    const phoneScreen = document.getElementById("phoneScreen");
+    const prevBtn = document.getElementById("prevSlideBtn");
+    const nextBtn = document.getElementById("nextSlideBtn");
+    const dotsWrap = document.getElementById("slideDots");
+    const zoomHint = document.getElementById("zoomHint");
 
     let exchangeSlides = [];
     let currentIndex = 0;
@@ -1372,14 +1555,14 @@
     function updateSlide(index) {
       if (!exchangeSlides.length) return;
       currentIndex = (index + exchangeSlides.length) % exchangeSlides.length;
-      screenImg.style.opacity = '0.35';
+      screenImg.style.opacity = "0.35";
       setTimeout(() => {
         screenImg.src = exchangeSlides[currentIndex];
-        screenImg.style.opacity = '1';
+        screenImg.style.opacity = "1";
       }, 90);
 
-      dotsWrap.querySelectorAll('.slide-dot').forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === currentIndex);
+      dotsWrap.querySelectorAll(".slide-dot").forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentIndex);
       });
     }
 
@@ -1388,47 +1571,46 @@
       exchangeSlides = results.filter(Boolean);
 
       if (exchangeSlides.length === 0) {
-        screenImg.style.display = 'none';
-        screenFallback.style.display = 'block';
-        zoomHint.style.display = 'none';
-        phoneScreen.style.cursor = 'default';
+        screenImg.style.display = "none";
+        screenFallback.style.display = "block";
+        zoomHint.style.display = "none";
+        phoneScreen.style.cursor = "default";
         return;
       }
 
       screenImg.src = exchangeSlides[0];
-      screenImg.style.display = 'block';
-      screenFallback.style.display = 'none';
+      screenImg.style.display = "block";
+      screenFallback.style.display = "none";
 
       if (exchangeSlides.length > 1) {
-        prevBtn.classList.add('visible');
-        nextBtn.classList.add('visible');
-        dotsWrap.classList.add('visible');
+        prevBtn.classList.add("visible");
+        nextBtn.classList.add("visible");
+        dotsWrap.classList.add("visible");
 
-        dotsWrap.innerHTML = '';
+        dotsWrap.innerHTML = "";
         exchangeSlides.forEach((_, idx) => {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
-          dot.setAttribute('aria-label', `${idx + 1}번 스크린샷`);
-          dot.addEventListener('click', () => updateSlide(idx));
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "slide-dot" + (idx === 0 ? " active" : "");
+          dot.setAttribute("aria-label", `${idx + 1}번 스크린샷`);
+          dot.addEventListener("click", () => updateSlide(idx));
           dotsWrap.appendChild(dot);
         });
       }
     }
 
-    prevBtn.addEventListener('click', () => updateSlide(currentIndex - 1));
-    nextBtn.addEventListener('click', () => updateSlide(currentIndex + 1));
+    prevBtn.addEventListener("click", () => updateSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => updateSlide(currentIndex + 1));
 
-    phoneScreen.addEventListener('click', () => {
+    phoneScreen.addEventListener("click", () => {
       openLightbox(exchangeSlides, currentIndex);
     });
 
-    // 모바일 스와이프 지원 (환율계산기 프레임)
     let touchStartX = 0;
-    phoneScreen.addEventListener('touchstart', (e) => {
+    phoneScreen.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
-    phoneScreen.addEventListener('touchend', (e) => {
+    phoneScreen.addEventListener("touchend", (e) => {
       if (exchangeSlides.length <= 1) return;
       const diff = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(diff) > 40) {
@@ -1436,7 +1618,7 @@
       }
     }, { passive: true });
 
-    // 출시 예정 앱 미니 스크린샷 자동 감지 (prefix-1.png ~ prefix-5.png)
+    // ==================== [출시 예정 앱 미니 스크린샷 자동 감지] ====================
     async function initMiniGallery(prefix, thumbsId, wrapId, altText) {
       const candidates = [1, 2, 3, 4, 5].map((n) => `images/${prefix}-${n}.png`);
       const found = (await Promise.all(candidates.map(checkImage))).filter(Boolean);
@@ -1444,27 +1626,29 @@
 
       const wrap = document.getElementById(wrapId);
       const thumbs = document.getElementById(thumbsId);
-      thumbs.innerHTML = '';
+      thumbs.innerHTML = "";
 
       found.forEach((src, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mini-thumb-btn';
-        btn.setAttribute('aria-label', `${altText} ${idx + 1}`);
-        const img = document.createElement('img');
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-thumb-btn";
+        btn.setAttribute("aria-label", `${altText} ${idx + 1}`);
+        const img = document.createElement("img");
         img.src = src;
         img.alt = `${altText} ${idx + 1}`;
         btn.appendChild(img);
-        btn.addEventListener('click', () => openLightbox(found, idx));
+        btn.addEventListener("click", () => openLightbox(found, idx));
         thumbs.appendChild(btn);
       });
 
-      wrap.classList.add('visible');
+      wrap.classList.add("visible");
     }
 
+    // 초기화 실행
+    applyLanguage(detectInitialLang());
     initExchangeGallery();
-    initMiniGallery('unit', 'unitThumbs', 'unitPreviewWrap', '내쓰만 단위계산기 스크린샷');
-    initMiniGallery('minigame', 'minigameThumbs', 'minigamePreviewWrap', '내쓰만 미니게임 스크린샷');
+    initMiniGallery("unit", "unitThumbs", "unitPreviewWrap", "내쓰만 단위계산기 스크린샷");
+    initMiniGallery("minigame", "minigameThumbs", "minigamePreviewWrap", "내쓰만 미니게임 스크린샷");
   </script>
 
 </body>
