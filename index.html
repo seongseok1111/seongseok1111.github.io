@@ -185,6 +185,8 @@
       top: calc(100% + 8px);
       right: 0;
       min-width: 154px;
+      max-height: 70vh;
+      overflow-y: auto;
       background: #131c31;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
@@ -1308,9 +1310,9 @@
     <div class="container footer-inner">
       <div>&copy; 2026 MyOwn KSS. All rights reserved.</div>
       <div class="footer-links">
-        <a href="privacy-currency.html" data-i19n="footerCurrencyPrivacy">환율계산기 개인정보처리방침</a>
-        <a href="privacy-unit.html" data-i19n="footerUnitPrivacy">단위계산기 개인정보처리방침</a>
-        <a href="privacy-minigame.html" data-i19n="footerMinigamePrivacy">미니게임 개인정보처리방침</a>
+        <a href="privacy-currency.html" data-i18n="footerCurrencyPrivacy">환율계산기 개인정보처리방침</a>
+        <a href="privacy-unit.html" data-i18n="footerUnitPrivacy">단위계산기 개인정보처리방침</a>
+        <a href="privacy-minigame.html" data-i18n="footerMinigamePrivacy">미니게임 개인정보처리방침</a>
         <a href="mailto:seongseok1111@gmail.com">seongseok1111@gmail.com</a>
       </div>
     </div>
@@ -1330,11 +1332,11 @@
     </div>
   </div>
 
-  <!-- 11개 언어 데이터 (MyOwn 통일 버전, 캐시 방지를 위해 v=5 적용) -->
-  <script src="lang.js?v=5"></script>
+  <!-- 12개 언어 데이터 (MyOwn 통일 버전, 캐시 방지를 위해 v=6 적용) -->
+  <script src="lang.js?v=6"></script>
 
   <script>
-    // ==================== [11개 언어 전환 & 국기 커스텀 드롭다운] ====================
+    // ==================== [12개 언어 전환 & 국기 커스텀 드롭다운] ====================
     const SITE_LANGS = window.SITE_LANGS || [
       { code: "ko", flag: "kr", label: "한국어" },
       { code: "en", flag: "us", label: "English" }
