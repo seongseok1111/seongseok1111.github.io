@@ -48,6 +48,29 @@
       padding: 0 24px;
     }
 
+    /* 내장 이모지 국기 배지 (외부 PNG 이미지 로딩 제거) */
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    }
+
+    .lang-btn .flag-badge {
+      font-size: 16px;
+      width: 20px;
+      height: 16px;
+    }
+
+    .lang-option .flag-badge {
+      font-size: 18px;
+      width: 22px;
+      height: 18px;
+    }
+
     /* 상단 네비게이션 */
     .navbar {
       position: sticky;
@@ -129,7 +152,7 @@
       color: #ffffff;
     }
 
-    /* PC/모바일 공통 국기 이미지 커스텀 언어 드롭다운 */
+    /* 언어 선택 버튼 */
     .lang-dropdown {
       position: relative;
       flex-shrink: 0;
@@ -158,75 +181,169 @@
       color: #ffffff;
     }
 
-    .lang-btn img,
-    .lang-option img {
-      width: 18px;
-      height: 13px;
-      border-radius: 2px;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-    }
-
     .lang-arrow {
       font-size: 9px;
       color: #94a3b8;
       margin-left: 1px;
-      transition: transform 0.15s ease;
     }
 
-    .lang-dropdown.open .lang-arrow {
-      transform: rotate(180deg);
-    }
-
-    .lang-menu {
+    /* 2열 언어 선택 팝업 모달 (18개 언어 지원 + 검색) */
+    .lang-modal-overlay {
       display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 154px;
-      max-height: 70vh;
-      overflow-y: auto;
-      background: #131c31;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      z-index: 120;
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
-    .lang-dropdown.open .lang-menu {
-      display: block;
+    .lang-modal-overlay.open {
+      display: flex;
+      animation: modalFadeIn 0.16s ease-out;
+    }
+
+    .lang-modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 84vh;
+    }
+
+    .lang-modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .lang-modal-close {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .lang-modal-close:hover {
+      background: #e2e8f0;
+    }
+
+    .lang-search-wrap {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lang-search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .lang-grid-wrap {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
     }
 
     .lang-option {
       width: 100%;
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: 9px;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-      transition: background 0.12s ease, color 0.12s ease;
+      text-align: start;
+      min-width: 0;
+      transition: all 0.14s ease;
     }
 
     .lang-option:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
     }
 
     .lang-option.selected {
-      background: rgba(37, 99, 235, 0.32);
-      color: #93c5fd;
-      font-weight: 700;
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .lang-option-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lang-check {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .lang-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* 히어로 섹션 */
@@ -621,6 +738,7 @@
       justify-content: center;
       gap: 12px;
       width: 100%;
+      direction: ltr;
     }
 
     .phone-frame {
@@ -700,6 +818,7 @@
       justify-content: center;
       gap: 7px;
       margin-top: 16px;
+      direction: ltr;
     }
 
     .slide-dots.visible {
@@ -759,6 +878,7 @@
       gap: 16px;
       max-width: 92vw;
       max-height: 90vh;
+      direction: ltr;
     }
 
     .lightbox-img {
@@ -988,6 +1108,13 @@
         padding: 0 10px;
         font-size: 12px;
       }
+      .lang-grid {
+        gap: 7px;
+      }
+      .lang-option {
+        padding: 9px 9px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -1009,14 +1136,13 @@
           <li><a href="#contact" data-i18n="navContact">문의</a></li>
         </ul>
 
-        <!-- PC/모바일 공통 국기 이미지 드롭다운 -->
+        <!-- 언어 선택 버튼 (클릭 시 18개 언어 2열 팝업 모달 오픈) -->
         <div class="lang-dropdown" id="langDropdown">
-          <button type="button" class="lang-btn" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
-            <img id="currentLangFlag" src="https://flagcdn.com/w40/kr.png" alt="KR">
+          <button type="button" class="lang-btn" id="langDropdownBtn" aria-haspopup="dialog" aria-expanded="false">
+            <span id="currentLangFlag" class="flag-badge" aria-hidden="true">🇰🇷</span>
             <span id="currentLangLabel">한국어</span>
             <span class="lang-arrow">▼</span>
           </button>
-          <div class="lang-menu" id="langMenu" role="listbox"></div>
         </div>
       </div>
     </div>
@@ -1318,6 +1444,22 @@
     </div>
   </footer>
 
+  <!-- 18개 언어 선택 2열 팝업 모달 -->
+  <div class="lang-modal-overlay" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+    <div class="lang-modal-box" id="langModalBox">
+      <div class="lang-modal-header">
+        <span id="langModalTitle" data-i18n="langModalTitle">언어 선택</span>
+        <button type="button" class="lang-modal-close" id="langModalClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="lang-search-wrap">
+        <input type="text" id="langSearchInput" class="lang-search-input" placeholder="언어 이름 또는 코드 검색...">
+      </div>
+      <div class="lang-grid-wrap" id="langGridWrap">
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- 스크린샷 확대 보기 모달 -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">&times;</button>
@@ -1332,29 +1474,48 @@
     </div>
   </div>
 
-  <!-- 12개 언어 데이터 (MyOwn 통일 버전, 캐시 방지를 위해 v=6 적용) -->
-  <script src="lang.js?v=6"></script>
+  <!-- 18개 언어 데이터 (캐시 방지를 위해 v=7 적용) -->
+  <script src="lang.js?v=7"></script>
 
   <script>
-    // ==================== [12개 언어 전환 & 국기 커스텀 드롭다운] ====================
+    // ==================== [18개 언어 전환 & 2열 팝업 모달 + 검색] ====================
     const SITE_LANGS = window.SITE_LANGS || [
-      { code: "ko", flag: "kr", label: "한국어" },
-      { code: "en", flag: "us", label: "English" }
+      { code: "ko", flag: "kr", label: "한국어", keywords: "korean korea 한국어" },
+      { code: "en", flag: "us", label: "English", keywords: "english usa uk 영어" }
     ];
     const SITE_I18N = window.SITE_I18N || {};
 
-    const langDropdown = document.getElementById("langDropdown");
     const langDropdownBtn = document.getElementById("langDropdownBtn");
-    const langMenu = document.getElementById("langMenu");
+    const langModal = document.getElementById("langModal");
+    const langModalClose = document.getElementById("langModalClose");
+    const langSearchInput = document.getElementById("langSearchInput");
+    const langGridWrap = document.getElementById("langGridWrap");
+    const langGrid = document.getElementById("langGrid");
     const currentLangFlag = document.getElementById("currentLangFlag");
     const currentLangLabel = document.getElementById("currentLangLabel");
 
     let currentLang = "ko";
 
-    function flagFallbackSvg(code) {
-      const label = String(code || "??").slice(0, 2).toUpperCase();
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="4" fill="#334155"/><text x="18" y="17" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    function flagCodeToEmoji(flagCode) {
+      if (!flagCode) return "🌐";
+      const cc = String(flagCode).trim().toUpperCase();
+      if (cc === "UN") return "🇺🇳";
+      if (cc === "EU") return "🇪🇺";
+      if (!/^[A-Z]{2}$/.test(cc)) return "🌐";
+      return String.fromCodePoint(
+        0x1F1E6 + (cc.charCodeAt(0) - 65),
+        0x1F1E6 + (cc.charCodeAt(1) - 65)
+      );
+    }
+
+    function getLocalizedLangName(code) {
+      try {
+        if (typeof Intl !== "undefined" && Intl.DisplayNames) {
+          const dn = new Intl.DisplayNames([currentLang, "en"], { type: "language" });
+          return dn.of(code) || "";
+        }
+      } catch (e) {}
+      return "";
     }
 
     function detectInitialLang() {
@@ -1367,61 +1528,98 @@
       if (nav.includes("zh-tw") || nav.includes("zh-hk") || nav.includes("zh-mo") || nav.includes("zh-hant")) {
         return SITE_I18N["zh-TW"] ? "zh-TW" : "ko";
       }
+      if (nav === "pt-pt" || nav.startsWith("pt-pt")) {
+        return SITE_I18N["pt-PT"] ? "pt-PT" : (SITE_I18N.pt ? "pt" : "ko");
+      }
       const shortCode = nav.split("-")[0];
       if (shortCode === "in" && SITE_I18N.id) return "id";
       if (SITE_I18N[shortCode]) return shortCode;
       return SITE_I18N.en ? "en" : "ko";
     }
 
-    function renderLangMenu() {
-      langMenu.innerHTML = "";
-      SITE_LANGS.forEach((item) => {
+    function renderLangGrid(items) {
+      const dict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
+      langGrid.innerHTML = "";
+
+      if (!items || items.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "lang-empty";
+        empty.textContent = dict.langNoResult || "검색 결과가 없습니다.";
+        langGrid.appendChild(empty);
+        return;
+      }
+
+      items.forEach((item) => {
+        const isSel = item.code === currentLang;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "lang-option" + (item.code === currentLang ? " selected" : "");
-        btn.setAttribute("role", "option");
-        btn.setAttribute("aria-selected", item.code === currentLang ? "true" : "false");
+        btn.className = "lang-option" + (isSel ? " selected" : "");
+        btn.setAttribute("aria-pressed", isSel ? "true" : "false");
 
-        const img = document.createElement("img");
-        img.src = `https://flagcdn.com/w40/${item.flag}.png`;
-        img.alt = item.flag.toUpperCase();
-        img.onerror = function () {
-          this.onerror = null;
-          this.src = flagFallbackSvg(item.flag);
-        };
+        const badge = document.createElement("span");
+        badge.className = "flag-badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = flagCodeToEmoji(item.flag);
 
-        const span = document.createElement("span");
-        span.textContent = item.label;
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "lang-option-label";
+        labelSpan.textContent = item.label;
 
-        btn.appendChild(img);
-        btn.appendChild(span);
+        btn.appendChild(badge);
+        btn.appendChild(labelSpan);
+
+        if (isSel) {
+          const check = document.createElement("span");
+          check.className = "lang-check";
+          check.textContent = "✓";
+          btn.appendChild(check);
+        }
+
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           applyLanguage(item.code);
-          closeLangMenu();
+          closeLangModal();
         });
-        langMenu.appendChild(btn);
-      });
 
+        langGrid.appendChild(btn);
+      });
+    }
+
+    function filterLangList() {
+      const keyword = (langSearchInput.value || "").toLowerCase().trim();
+      if (!keyword) {
+        renderLangGrid(SITE_LANGS);
+        return;
+      }
+      const filtered = SITE_LANGS.filter((item) => {
+        const localized = getLocalizedLangName(item.code).toLowerCase();
+        return (
+          item.label.toLowerCase().includes(keyword) ||
+          item.code.toLowerCase().includes(keyword) ||
+          (item.keywords && item.keywords.toLowerCase().includes(keyword)) ||
+          (localized && localized.includes(keyword))
+        );
+      });
+      renderLangGrid(filtered);
+    }
+
+    function updateHeaderLangBtn() {
       const activeItem = SITE_LANGS.find((l) => l.code === currentLang) || SITE_LANGS[0];
-      currentLangFlag.onerror = function () {
-        this.onerror = null;
-        this.src = flagFallbackSvg(activeItem.flag);
-      };
-      currentLangFlag.src = `https://flagcdn.com/w40/${activeItem.flag}.png`;
-      currentLangFlag.alt = activeItem.flag.toUpperCase();
+      currentLangFlag.textContent = flagCodeToEmoji(activeItem.flag);
       currentLangLabel.textContent = activeItem.label;
     }
 
     function applyLanguage(lang) {
       const dict = SITE_I18N[lang] || SITE_I18N.ko;
       if (!dict) {
-        renderLangMenu();
+        updateHeaderLangBtn();
+        renderLangGrid(SITE_LANGS);
         return;
       }
 
       currentLang = SITE_I18N[lang] ? lang : "ko";
       document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ur" ? "rtl" : "ltr";
       if (dict.pageTitle) document.title = dict.pageTitle;
 
       try {
@@ -1438,21 +1636,45 @@
         if (dict[key] !== undefined) el.innerHTML = dict[key];
       });
 
-      renderLangMenu();
+      if (dict.langModalSearch) {
+        langSearchInput.placeholder = dict.langModalSearch;
+      }
+
+      updateHeaderLangBtn();
+      if (langSearchInput.value.trim()) {
+        filterLangList();
+      } else {
+        renderLangGrid(SITE_LANGS);
+      }
     }
 
-    function closeLangMenu() {
-      langDropdown.classList.remove("open");
+    function openLangModal() {
+      langSearchInput.value = "";
+      renderLangGrid(SITE_LANGS);
+      langGridWrap.scrollTop = 0;
+      langModal.classList.add("open");
+      langDropdownBtn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLangModal() {
+      langModal.classList.remove("open");
       langDropdownBtn.setAttribute("aria-expanded", "false");
+      if (!lightbox.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
     }
 
     langDropdownBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const isOpen = langDropdown.classList.toggle("open");
-      langDropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      openLangModal();
     });
 
-    document.addEventListener("click", closeLangMenu);
+    langModalClose.addEventListener("click", closeLangModal);
+    langModal.addEventListener("click", (e) => {
+      if (e.target === langModal) closeLangModal();
+    });
+    langSearchInput.addEventListener("input", filterLangList);
 
     // ==================== [이메일 원클릭 복사] ====================
     const copyBtn = document.getElementById("copyEmailBtn");
@@ -1511,7 +1733,9 @@
 
     function closeLightbox() {
       lightbox.classList.remove("open");
-      document.body.style.overflow = "";
+      if (!langModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
     }
 
     lbPrevBtn.addEventListener("click", (e) => {
@@ -1529,7 +1753,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeLangMenu();
+        if (langModal.classList.contains("open")) closeLangModal();
         if (lightbox.classList.contains("open")) closeLightbox();
       }
       if (!lightbox.classList.contains("open")) return;
