@@ -48,27 +48,16 @@
       padding: 0 24px;
     }
 
-    /* 내장 이모지 국기 배지 (외부 PNG 이미지 로딩 제거) */
-    .flag-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      flex-shrink: 0;
-      user-select: none;
-      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-    }
-
-    .lang-btn .flag-badge {
-      font-size: 16px;
+    /* PC/모바일 공통 고해상도 국기 이미지 스타일 */
+    .lang-btn img,
+    .lang-option img {
       width: 20px;
-      height: 16px;
-    }
-
-    .lang-option .flag-badge {
-      font-size: 18px;
-      width: 22px;
-      height: 18px;
+      height: 14px;
+      border-radius: 2.5px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.22);
     }
 
     /* 상단 네비게이션 */
@@ -1139,7 +1128,7 @@
         <!-- 언어 선택 버튼 (클릭 시 18개 언어 2열 팝업 모달 오픈) -->
         <div class="lang-dropdown" id="langDropdown">
           <button type="button" class="lang-btn" id="langDropdownBtn" aria-haspopup="dialog" aria-expanded="false">
-            <span id="currentLangFlag" class="flag-badge" aria-hidden="true">🇰🇷</span>
+            <img id="currentLangFlag" src="https://flagcdn.com/w40/kr.png" alt="KR">
             <span id="currentLangLabel">한국어</span>
             <span class="lang-arrow">▼</span>
           </button>
@@ -1496,16 +1485,15 @@
 
     let currentLang = "ko";
 
-    function flagCodeToEmoji(flagCode) {
-      if (!flagCode) return "🌐";
-      const cc = String(flagCode).trim().toUpperCase();
-      if (cc === "UN") return "🇺🇳";
-      if (cc === "EU") return "🇪🇺";
-      if (!/^[A-Z]{2}$/.test(cc)) return "🌐";
-      return String.fromCodePoint(
-        0x1F1E6 + (cc.charCodeAt(0) - 65),
-        0x1F1E6 + (cc.charCodeAt(1) - 65)
-      );
+    function flagFallbackSvg(code) {
+      const label = String(code || "??").slice(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" viewBox="0 0 40 28"><rect width="40" height="28" rx="4" fill="#334155"/><text x="20" y="18" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function getFlagImgUrl(flagCode) {
+      const cc = String(flagCode || "un").trim().toLowerCase();
+      return `https://flagcdn.com/w40/${cc}.png`;
     }
 
     function getLocalizedLangName(code) {
@@ -1556,10 +1544,14 @@
         btn.className = "lang-option" + (isSel ? " selected" : "");
         btn.setAttribute("aria-pressed", isSel ? "true" : "false");
 
-        const badge = document.createElement("span");
-        badge.className = "flag-badge";
-        badge.setAttribute("aria-hidden", "true");
-        badge.textContent = flagCodeToEmoji(item.flag);
+        const badge = document.createElement("img");
+        badge.src = getFlagImgUrl(item.flag);
+        badge.alt = item.flag.toUpperCase();
+        badge.loading = "lazy";
+        badge.onerror = function () {
+          this.onerror = null;
+          this.src = flagFallbackSvg(item.flag);
+        };
 
         const labelSpan = document.createElement("span");
         labelSpan.className = "lang-option-label";
@@ -1605,7 +1597,12 @@
 
     function updateHeaderLangBtn() {
       const activeItem = SITE_LANGS.find((l) => l.code === currentLang) || SITE_LANGS[0];
-      currentLangFlag.textContent = flagCodeToEmoji(activeItem.flag);
+      currentLangFlag.onerror = function () {
+        this.onerror = null;
+        this.src = flagFallbackSvg(activeItem.flag);
+      };
+      currentLangFlag.src = getFlagImgUrl(activeItem.flag);
+      currentLangFlag.alt = activeItem.flag.toUpperCase();
       currentLangLabel.textContent = activeItem.label;
     }
 
