@@ -1295,7 +1295,7 @@
           </div>
 
           <div class="card-actions">
-            <a href="mailto:seongseok1111@gmail.com?subject=%5BMyOwn%20%EB%8B%A8%EC%9C%84%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
+            <a id="unitTestMailBtn" href="mailto:seongseok1111@gmail.com?subject=%5BMyOwn%20%EB%8B%A8%EC%9C%84%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
             <a href="privacy-unit.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
           </div>
         </article>
@@ -1348,7 +1348,7 @@
           </div>
 
           <div class="card-actions">
-            <a href="mailto:seongseok1111@gmail.com?subject=%5BMyOwn%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
+            <a id="minigameTestMailBtn" href="mailto:seongseok1111@gmail.com?subject=%5BMyOwn%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
             <a href="privacy-minigame.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
           </div>
         </article>
@@ -1415,7 +1415,7 @@
         </p>
       </div>
       <div class="contact-actions">
-        <a href="mailto:seongseok1111@gmail.com" class="btn btn-primary" data-i18n="sendEmailBtn">이메일 보내기</a>
+        <a id="contactMailBtn" href="mailto:seongseok1111@gmail.com" class="btn btn-primary" data-i18n="sendEmailBtn">이메일 보내기</a>
         <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-i18n="copyEmailBtn">주소 복사</button>
       </div>
     </section>
@@ -1463,8 +1463,8 @@
     </div>
   </div>
 
-  <!-- 18개 언어 데이터 (캐시 방지를 위해 v=7 적용) -->
-  <script src="lang.js?v=7"></script>
+  <!-- 18개 언어 데이터 (캐시 방지를 위해 v=8 적용) -->
+  <script src="lang.js?v=8"></script>
 
   <script>
     // ==================== [18개 언어 전환 & 2열 팝업 모달 + 검색] ====================
@@ -1577,14 +1577,38 @@
       });
     }
 
+    const KO_CHOSUNG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    function toChosung(str) {
+      let out = "";
+      for (const ch of String(str || "")) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          out += KO_CHOSUNG[Math.floor((code - 0xAC00) / 588)];
+        } else if (ch !== " ") {
+          out += ch.toLowerCase();
+        }
+      }
+      return out;
+    }
+    function isChosungOnly(str) {
+      return /^[ㄱ-ㅎ\s]+$/.test(str);
+    }
+
     function filterLangList() {
-      const keyword = (langSearchInput.value || "").toLowerCase().trim();
+      const raw = (langSearchInput.value || "").trim();
+      const keyword = raw.toLowerCase();
       if (!keyword) {
         renderLangGrid(SITE_LANGS);
         return;
       }
+      const choQuery = isChosungOnly(raw) ? raw.replace(/\s+/g, "") : "";
       const filtered = SITE_LANGS.filter((item) => {
         const localized = getLocalizedLangName(item.code).toLowerCase();
+        if (choQuery) {
+          return toChosung(item.label).includes(choQuery) ||
+                 toChosung(item.keywords || "").includes(choQuery) ||
+                 toChosung(localized).includes(choQuery);
+        }
         return (
           item.label.toLowerCase().includes(keyword) ||
           item.code.toLowerCase().includes(keyword) ||
@@ -1637,11 +1661,41 @@
         langSearchInput.placeholder = dict.langModalSearch;
       }
 
+      const unitMail = document.getElementById("unitTestMailBtn");
+      const miniMail = document.getElementById("minigameTestMailBtn");
+      const contactMail = document.getElementById("contactMailBtn");
+      if (unitMail && dict.unitTestSubject) {
+        unitMail.href = "mailto:seongseok1111@gmail.com?subject=" + encodeURIComponent(dict.unitTestSubject);
+      }
+      if (miniMail && dict.minigameTestSubject) {
+        miniMail.href = "mailto:seongseok1111@gmail.com?subject=" + encodeURIComponent(dict.minigameTestSubject);
+      }
+      if (contactMail && dict.contactSubject) {
+        contactMail.href = "mailto:seongseok1111@gmail.com?subject=" + encodeURIComponent(dict.contactSubject);
+      }
+
+      if (dict.ariaPrevSlide) {
+        document.getElementById("prevSlideBtn")?.setAttribute("aria-label", dict.ariaPrevSlide);
+        document.getElementById("lbPrevBtn")?.setAttribute("aria-label", dict.ariaPrevSlide);
+      }
+      if (dict.ariaNextSlide) {
+        document.getElementById("nextSlideBtn")?.setAttribute("aria-label", dict.ariaNextSlide);
+        document.getElementById("lbNextBtn")?.setAttribute("aria-label", dict.ariaNextSlide);
+      }
+      if (dict.ariaClose) {
+        langModalClose?.setAttribute("aria-label", dict.ariaClose);
+        document.getElementById("lightboxClose")?.setAttribute("aria-label", dict.ariaClose);
+      }
+
       updateHeaderLangBtn();
       if (langSearchInput.value.trim()) {
         filterLangList();
       } else {
         renderLangGrid(SITE_LANGS);
+      }
+
+      if (typeof initExchangeGallery === "function") {
+        initExchangeGallery(currentLang);
       }
     }
 
@@ -1652,6 +1706,9 @@
       langModal.classList.add("open");
       langDropdownBtn.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        requestAnimationFrame(() => langSearchInput.focus());
+      }
     }
 
     function closeLangModal() {
@@ -1758,18 +1815,7 @@
       if (e.key === "ArrowRight") moveLightbox(1);
     });
 
-    // ==================== [대표 앱 스크린샷 갤러리] ====================
-    const exchangeCandidates = [
-      "images/exchange-1.png",
-      "images/exchange-2.png",
-      "images/exchange-3.png",
-      "images/exchange-4.png",
-      "images/exchange-5.png",
-      "images/exchange-6.png",
-      "images/exchange-7.png",
-      "images/exchange-8.png"
-    ];
-
+    // ==================== [대표 앱 스크린샷 갤러리 (언어별 자동 분기 + 폴백)] ====================
     const screenImg = document.getElementById("screenImg");
     const screenFallback = document.getElementById("screenFallback");
     const phoneScreen = document.getElementById("phoneScreen");
@@ -1780,6 +1826,14 @@
 
     let exchangeSlides = [];
     let currentIndex = 0;
+    let activeGalleryDir = "";
+    let galleryLoadToken = 0;
+
+    function getGalleryFoldersForLang(lang) {
+      if (lang === "ko") return ["images/ko", "images"];
+      if (lang === "en") return ["images/en", "images"];
+      return [`images/${lang}`, "images/en", "images"];
+    }
 
     function updateSlide(index) {
       if (!exchangeSlides.length) return;
@@ -1795,14 +1849,43 @@
       });
     }
 
-    async function initExchangeGallery() {
-      const results = await Promise.all(exchangeCandidates.map(checkImage));
-      exchangeSlides = results.filter(Boolean);
+    async function initExchangeGallery(lang = currentLang) {
+      const token = ++galleryLoadToken;
+      const folders = getGalleryFoldersForLang(lang);
+      let matchedDir = "";
+
+      for (const dir of folders) {
+        const exists = await checkImage(`${dir}/exchange-1.png`);
+        if (token !== galleryLoadToken) return;
+        if (exists) {
+          matchedDir = dir;
+          break;
+        }
+      }
+
+      if (matchedDir && matchedDir === activeGalleryDir && exchangeSlides.length > 0) {
+        return;
+      }
+
+      let found = [];
+      if (matchedDir) {
+        const candidates = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `${matchedDir}/exchange-${n}.png`);
+        const results = await Promise.all(candidates.map(checkImage));
+        if (token !== galleryLoadToken) return;
+        found = results.filter(Boolean);
+      }
+
+      activeGalleryDir = matchedDir;
+      exchangeSlides = found;
+      currentIndex = 0;
 
       if (exchangeSlides.length === 0) {
         screenImg.style.display = "none";
         screenFallback.style.display = "block";
         zoomHint.style.display = "none";
+        prevBtn.classList.remove("visible");
+        nextBtn.classList.remove("visible");
+        dotsWrap.classList.remove("visible");
         phoneScreen.style.cursor = "default";
         return;
       }
@@ -1810,18 +1893,21 @@
       screenImg.src = exchangeSlides[0];
       screenImg.style.display = "block";
       screenFallback.style.display = "none";
+      zoomHint.style.display = "inline-flex";
+      phoneScreen.style.cursor = "zoom-in";
 
-      if (exchangeSlides.length > 1) {
-        prevBtn.classList.add("visible");
-        nextBtn.classList.add("visible");
-        dotsWrap.classList.add("visible");
+      const hasMulti = exchangeSlides.length > 1;
+      prevBtn.classList.toggle("visible", hasMulti);
+      nextBtn.classList.toggle("visible", hasMulti);
+      dotsWrap.classList.toggle("visible", hasMulti);
 
-        dotsWrap.innerHTML = "";
+      dotsWrap.innerHTML = "";
+      if (hasMulti) {
         exchangeSlides.forEach((_, idx) => {
           const dot = document.createElement("button");
           dot.type = "button";
           dot.className = "slide-dot" + (idx === 0 ? " active" : "");
-          dot.setAttribute("aria-label", `${idx + 1}번 스크린샷`);
+          dot.setAttribute("aria-label", `Screenshot ${idx + 1}`);
           dot.addEventListener("click", () => updateSlide(idx));
           dotsWrap.appendChild(dot);
         });
@@ -1875,7 +1961,6 @@
 
     // 초기화 실행
     applyLanguage(detectInitialLang());
-    initExchangeGallery();
     initMiniGallery("unit", "unitThumbs", "unitPreviewWrap", "MyOwn 단위계산기 스크린샷");
     initMiniGallery("minigame", "minigameThumbs", "minigamePreviewWrap", "MyOwn 미니게임 스크린샷");
   </script>

@@ -75,7 +75,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "미니게임 방침",
     langModalTitle: "언어 선택",
     langModalSearch: "언어 이름 또는 코드 검색...",
-    langNoResult: "검색 결과가 없습니다."
+    langNoResult: "검색 결과가 없습니다.",
+    unitTestSubject: "[MyOwn 단위계산기] 비공개 테스트 참여 문의",
+    minigameTestSubject: "[MyOwn 미니게임] 비공개 테스트 참여 문의",
+    contactSubject: "[MyOwn] 앱 문의 및 지원",
+    ariaPrevSlide: "이전 스크린샷",
+    ariaNextSlide: "다음 스크린샷",
+    ariaClose: "닫기"
   },
   en: {
     pageTitle: "MyOwn — Made for Myself",
@@ -132,7 +138,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Mini Games Privacy",
     langModalTitle: "Select Language",
     langModalSearch: "Search language name or code...",
-    langNoResult: "No languages found."
+    langNoResult: "No languages found.",
+    unitTestSubject: "[MyOwn Unit Converter] Closed Test Inquiry",
+    minigameTestSubject: "[MyOwn Mini Games] Closed Test Inquiry",
+    contactSubject: "[MyOwn] App Inquiry & Support",
+    ariaPrevSlide: "Previous screenshot",
+    ariaNextSlide: "Next screenshot",
+    ariaClose: "Close"
   },
   id: {
     pageTitle: "MyOwn — Dibuat untuk Dipakai Sendiri",
@@ -189,7 +201,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Privasi Mini Game",
     langModalTitle: "Pilih Bahasa",
     langModalSearch: "Cari nama atau kode bahasa...",
-    langNoResult: "Bahasa tidak ditemukan."
+    langNoResult: "Bahasa tidak ditemukan.",
+    unitTestSubject: "[MyOwn Konverter Satuan] Pendaftaran Uji Coba Tertutup",
+    minigameTestSubject: "[MyOwn Mini Game] Pendaftaran Uji Coba Tertutup",
+    contactSubject: "[MyOwn] Pertanyaan & Dukungan Aplikasi",
+    ariaPrevSlide: "Tangkapan layar sebelumnya",
+    ariaNextSlide: "Tangkapan layar berikutnya",
+    ariaClose: "Tutup"
   },
   ja: {
     pageTitle: "MyOwn — 自分が使うために作ったアプリ",
@@ -246,7 +264,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "ミニゲーム ポリシー",
     langModalTitle: "言語を選択",
     langModalSearch: "言語名またはコードを検索...",
-    langNoResult: "一致する言語がありません。"
+    langNoResult: "一致する言語がありません。",
+    unitTestSubject: "[MyOwn 単位換算] クローズドテスト参加のお問い合わせ",
+    minigameTestSubject: "[MyOwn ミニゲーム] クローズドテスト参加のお問い合わせ",
+    contactSubject: "[MyOwn] アプリのお問い合わせ・サポート",
+    ariaPrevSlide: "前のスクリーンショット",
+    ariaNextSlide: "次のスクリーンショット",
+    ariaClose: "閉じる"
   },
   zh: {
     pageTitle: "MyOwn — 为自己而做的实用应用",
@@ -303,7 +327,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "迷你游戏隐私政策",
     langModalTitle: "选择语言",
     langModalSearch: "搜索语言名称或代码...",
-    langNoResult: "未找到匹配的语言。"
+    langNoResult: "未找到匹配的语言。",
+    unitTestSubject: "[MyOwn 单位换算器] 封闭测试参与咨询",
+    minigameTestSubject: "[MyOwn 迷你游戏] 封闭测试参与咨询",
+    contactSubject: "[MyOwn] 应用咨询与支持",
+    ariaPrevSlide: "上一张截图",
+    ariaNextSlide: "下一张截图",
+    ariaClose: "关闭"
   },
   "zh-TW": {
     pageTitle: "MyOwn — 為自己而做的實用應用",
@@ -360,7 +390,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "迷你遊戲政策",
     langModalTitle: "選擇語言",
     langModalSearch: "搜尋語言名稱或代碼...",
-    langNoResult: "找不到相符的語言。"
+    langNoResult: "找不到相符的語言。",
+    unitTestSubject: "[MyOwn 單位換算器] 封閉測試參與詢問",
+    minigameTestSubject: "[MyOwn 迷你遊戲] 封閉測試參與詢問",
+    contactSubject: "[MyOwn] 應用程式詢問與支援",
+    ariaPrevSlide: "上一張截圖",
+    ariaNextSlide: "下一張截圖",
+    ariaClose: "關閉"
   },
   vi: {
     pageTitle: "MyOwn — Ứng dụng tự làm cho mình",
@@ -417,7 +453,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Bảo mật Mini Game",
     langModalTitle: "Chọn ngôn ngữ",
     langModalSearch: "Tìm tên hoặc mã ngôn ngữ...",
-    langNoResult: "Không tìm thấy ngôn ngữ."
+    langNoResult: "Không tìm thấy ngôn ngữ.",
+    unitTestSubject: "[MyOwn Đổi Đơn Vị] Đăng ký thử nghiệm kín",
+    minigameTestSubject: "[MyOwn Mini Game] Đăng ký thử nghiệm kín",
+    contactSubject: "[MyOwn] Liên hệ & Hỗ trợ ứng dụng",
+    ariaPrevSlide: "Ảnh chụp trước",
+    ariaNextSlide: "Ảnh chụp tiếp theo",
+    ariaClose: "Đóng"
   },
   es: {
     pageTitle: "MyOwn — Hecho para mi propio uso",
@@ -474,7 +516,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Privacidad Minijuegos",
     langModalTitle: "Seleccionar idioma",
     langModalSearch: "Buscar idioma o código...",
-    langNoResult: "No se encontraron idiomas."
+    langNoResult: "No se encontraron idiomas.",
+    unitTestSubject: "[MyOwn Conversor de Unidades] Solicitud de prueba cerrada",
+    minigameTestSubject: "[MyOwn Minijuegos] Solicitud de prueba cerrada",
+    contactSubject: "[MyOwn] Consulta y soporte de la app",
+    ariaPrevSlide: "Captura anterior",
+    ariaNextSlide: "Captura siguiente",
+    ariaClose: "Cerrar"
   },
   th: {
     pageTitle: "MyOwn — แอปที่ทำไว้ใช้เอง",
@@ -531,7 +579,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "นโยบายมินิเกม",
     langModalTitle: "เลือกภาษา",
     langModalSearch: "ค้นหาชื่อภาษาหรือรหัส...",
-    langNoResult: "ไม่พบภาษาที่ค้นหา"
+    langNoResult: "ไม่พบภาษาที่ค้นหา",
+    unitTestSubject: "[MyOwn แปลงหน่วย] สอบถามเข้าร่วมทดสอบแบบปิด",
+    minigameTestSubject: "[MyOwn มินิเกม] สอบถามเข้าร่วมทดสอบแบบปิด",
+    contactSubject: "[MyOwn] ติดต่อสอบถามและช่วยเหลือ",
+    ariaPrevSlide: "ภาพหน้าจอก่อนหน้า",
+    ariaNextSlide: "ภาพหน้าจอถัดไป",
+    ariaClose: "ปิด"
   },
   fr: {
     pageTitle: "MyOwn — Conçu pour mon usage quotidien",
@@ -588,7 +642,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Confidentialité Mini-Jeux",
     langModalTitle: "Choisir la langue",
     langModalSearch: "Rechercher une langue ou un code...",
-    langNoResult: "Aucune langue trouvée."
+    langNoResult: "Aucune langue trouvée.",
+    unitTestSubject: "[MyOwn Convertisseur Unités] Demande de test fermé",
+    minigameTestSubject: "[MyOwn Mini-Jeux] Demande de test fermé",
+    contactSubject: "[MyOwn] Contact et support application",
+    ariaPrevSlide: "Capture précédente",
+    ariaNextSlide: "Capture suivante",
+    ariaClose: "Fermer"
   },
   de: {
     pageTitle: "MyOwn — Für den eigenen Alltag gemacht",
@@ -645,7 +705,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Datenschutz Minispiele",
     langModalTitle: "Sprache wählen",
     langModalSearch: "Sprache oder Code suchen...",
-    langNoResult: "Keine Sprache gefunden."
+    langNoResult: "Keine Sprache gefunden.",
+    unitTestSubject: "[MyOwn Einheitenrechner] Anfrage zum geschlossenen Test",
+    minigameTestSubject: "[MyOwn Minispiele] Anfrage zum geschlossenen Test",
+    contactSubject: "[MyOwn] App-Anfrage & Support",
+    ariaPrevSlide: "Vorheriger Screenshot",
+    ariaNextSlide: "Nächster Screenshot",
+    ariaClose: "Schließen"
   },
   hi: {
     pageTitle: "MyOwn — अपने उपयोग के लिए बनाए गए ऐप",
@@ -702,7 +768,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "मिनी गेम्स नीति",
     langModalTitle: "भाषा चुनें",
     langModalSearch: "भाषा का नाम या कोड खोजें...",
-    langNoResult: "कोई भाषा नहीं मिली।"
+    langNoResult: "कोई भाषा नहीं मिली।",
+    unitTestSubject: "[MyOwn यूनिट कन्वर्टर] बंद परीक्षण में शामिल होने का अनुरोध",
+    minigameTestSubject: "[MyOwn मिनी गेम्स] बंद परीक्षण में शामिल होने का अनुरोध",
+    contactSubject: "[MyOwn] ऐप सहायता और संपर्क",
+    ariaPrevSlide: "पिछला स्क्रीनशॉट",
+    ariaNextSlide: "अगला स्क्रीनशॉट",
+    ariaClose: "बंद करें"
   },
   ur: {
     pageTitle: "MyOwn — ذاتی استعمال کے لیے بنائی گئی ایپس",
@@ -759,7 +831,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "منی گیمز پالیسی",
     langModalTitle: "زبان منتخب کریں",
     langModalSearch: "زبان کا نام یا کوڈ تلاش کریں...",
-    langNoResult: "کوئی زبان نہیں ملی۔"
+    langNoResult: "کوئی زبان نہیں ملی۔",
+    unitTestSubject: "[MyOwn یونٹ کنورٹر] کلوزڈ ٹیسٹ میں شمولیت کا رابطہ",
+    minigameTestSubject: "[MyOwn منی گیمز] کلوزڈ ٹیسٹ میں شمولیت کا رابطہ",
+    contactSubject: "[MyOwn] ایپ رابطہ اور سپورٹ",
+    ariaPrevSlide: "پچھلا اسکرین شاٹ",
+    ariaNextSlide: "اگلا اسکرین شاٹ",
+    ariaClose: "بند کریں"
   },
   pt: {
     pageTitle: "MyOwn — Feito para o meu próprio uso",
@@ -816,7 +894,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Privacidade Minijogos",
     langModalTitle: "Selecionar idioma",
     langModalSearch: "Buscar idioma ou código...",
-    langNoResult: "Nenhum idioma encontrado."
+    langNoResult: "Nenhum idioma encontrado.",
+    unitTestSubject: "[MyOwn Conversor de Unidades] Interesse no teste fechado",
+    minigameTestSubject: "[MyOwn Minijogos] Interesse no teste fechado",
+    contactSubject: "[MyOwn] Contato e suporte do app",
+    ariaPrevSlide: "Captura anterior",
+    ariaNextSlide: "Próxima captura",
+    ariaClose: "Fechar"
   },
   "pt-PT": {
     pageTitle: "MyOwn — Criado para a minha própria utilização",
@@ -873,7 +957,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Privacidade Minijogos",
     langModalTitle: "Selecionar idioma",
     langModalSearch: "Pesquisar idioma ou código...",
-    langNoResult: "Nenhum idioma encontrado."
+    langNoResult: "Nenhum idioma encontrado.",
+    unitTestSubject: "[MyOwn Conversor de Unidades] Pedido de teste fechado",
+    minigameTestSubject: "[MyOwn Minijogos] Pedido de teste fechado",
+    contactSubject: "[MyOwn] Contacto e suporte da app",
+    ariaPrevSlide: "Captura anterior",
+    ariaNextSlide: "Captura seguinte",
+    ariaClose: "Fechar"
   },
   bn: {
     pageTitle: "MyOwn — নিজের ব্যবহারের জন্য তৈরি অ্যাপ",
@@ -930,7 +1020,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "মিনি গেমস নীতি",
     langModalTitle: "ভাষা নির্বাচন করুন",
     langModalSearch: "ভাষার নাম বা কোড খুঁজুন...",
-    langNoResult: "কোনো ভাষা পাওয়া যায়নি।"
+    langNoResult: "কোনো ভাষা পাওয়া যায়নি।",
+    unitTestSubject: "[MyOwn ইউনিট কনভার্টার] ক্লোজড টেস্টে অংশগ্রহণের অনুরোধ",
+    minigameTestSubject: "[MyOwn মিনি গেমস] ক্লোজড টেস্টে অংশগ্রহণের অনুরোধ",
+    contactSubject: "[MyOwn] অ্যাপ যোগাযোগ ও সহায়তা",
+    ariaPrevSlide: "আগের স্ক্রিনশট",
+    ariaNextSlide: "পরের স্ক্রিনশট",
+    ariaClose: "বন্ধ করুন"
   },
   ru: {
     pageTitle: "MyOwn — Приложения, созданные для себя",
@@ -987,7 +1083,13 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "Политика: Мини-игры",
     langModalTitle: "Выбор языка",
     langModalSearch: "Поиск языка или кода...",
-    langNoResult: "Язык не найден."
+    langNoResult: "Язык не найден.",
+    unitTestSubject: "[MyOwn Конвертер величин] Заявка на закрытый тест",
+    minigameTestSubject: "[MyOwn Мини-игры] Заявка на закрытый тест",
+    contactSubject: "[MyOwn] Поддержка и обратная связь",
+    ariaPrevSlide: "Предыдущий скриншот",
+    ariaNextSlide: "Следующий скриншот",
+    ariaClose: "Закрыть"
   },
   am: {
     pageTitle: "MyOwn — ለራሴ እንዲሆን የተሰሩ መተግበሪያዎች",
@@ -1044,6 +1146,12 @@ window.SITE_I18N = {
     footerMinigamePrivacy: "የሚኒ ጨዋታዎች ፖሊሲ",
     langModalTitle: "ቋንቋ ይምረጡ",
     langModalSearch: "የቋንቋ ስም ወይም ኮድ ይፈልጉ...",
-    langNoResult: "ምንም ቋንቋ አልተገኘም።"
+    langNoResult: "ምንም ቋንቋ አልተገኘም።",
+    unitTestSubject: "[MyOwn የመለኪያ መቀየሪያ] የዝግ ሙከራ ተሳትፎ ጥያቄ",
+    minigameTestSubject: "[MyOwn ሚኒ ጨዋታዎች] የዝግ ሙከራ ተሳትፎ ጥያቄ",
+    contactSubject: "[MyOwn] የመተግበሪያ ድጋፍ እና ጥያቄ",
+    ariaPrevSlide: "ቀዳሚ ቅጽበታዊ ገጽ እይታ",
+    ariaNextSlide: "ቀጣይ ቅጽበታዊ ገጽ እይታ",
+    ariaClose: "ዝጋ"
   }
 };
