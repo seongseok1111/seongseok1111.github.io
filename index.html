@@ -500,16 +500,6 @@
       background: #10b981;
     }
 
-    .status-pill.testing {
-      color: #b45309;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-    }
-
-    .status-pill.testing::before {
-      background: #f59e0b;
-    }
-
     .app-title-row {
       display: flex;
       align-items: center;
@@ -627,8 +617,8 @@
       flex-wrap: wrap;
     }
 
-    /* 출시 예정 앱 2열 그리드 */
-    .upcoming-section {
+    /* 정식 앱 라인업 2열 그리드 */
+    .lineup-section {
       margin-bottom: 56px;
     }
 
@@ -659,7 +649,7 @@
       padding-top: 6px;
     }
 
-    /* 출시 예정 앱 스크린샷 미니 썸네일 스트립 */
+    /* 스크린샷 미니 썸네일 스트립 */
     .mini-preview-wrap {
       display: none;
       margin-bottom: 20px;
@@ -1239,17 +1229,17 @@
       </div>
     </section>
 
-    <!-- 출시 예정 (비공개 테스트 중) -->
-    <section id="upcoming" class="upcoming-section">
+    <!-- 정식 앱 라인업 -->
+    <section id="lineup" class="lineup-section">
       <div class="section-head">
-        <div class="section-eyebrow">CLOSED TESTING</div>
-        <h2 class="section-title" data-i18n="upcomingTitle">출시 예정</h2>
+        <div class="section-eyebrow">AVAILABLE ON GOOGLE PLAY</div>
+        <h2 class="section-title" data-i18n="lineupTitle">정식 앱 라인업</h2>
       </div>
 
       <div class="apps-grid">
         <!-- MyOwn 단위변환기 -->
         <article class="app-card">
-          <div class="status-pill testing" data-i18n="statusTesting">비공개 테스트</div>
+          <div class="status-pill" data-i18n="statusReleased">Google Play 정식 출시</div>
 
           <div class="app-title-row">
             <div class="app-icon-box">
@@ -1260,12 +1250,12 @@
             </div>
             <div>
               <h3 class="app-name" data-i18n="unitName">MyOwn 단위변환기</h3>
-              <div class="app-category" data-i18n="unitCat">도구 · 실생활 유틸리티</div>
+              <div class="app-category" data-i18n="unitCat">도구 · 18개 언어 지원</div>
             </div>
           </div>
 
           <p class="app-desc" data-i18n="unitDesc">
-            길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 번거로운 검색 없이 빠르고 깔끔하게 변환할 수 있는 단위 변환기입니다.
+            길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 18개 언어와 커스텀 키패드로 빠르고 깔끔하게 변환하는 정식 앱입니다.
           </p>
 
           <ul class="feature-list">
@@ -1273,52 +1263,55 @@
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="unitFeat1">자주 쓰는 생활·업무 단위 실시간 동시 변환</span>
+              <span data-i18n="unitFeat1">스크롤 부담을 줄인 카테고리별 실시간 동시 변환</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="unitFeat2">카테고리별 입력값 유지 및 간편 초기화 지원</span>
+              <span data-i18n="unitFeat2">카테고리별 초기화·복사 및 의류·신발 치수 지원</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="unitFeat3">켜자마자 바로 계산하는 가볍고 직관적인 화면</span>
+              <span data-i18n="unitFeat3">커스텀 키패드와 자동 다크 모드 지원</span>
             </li>
           </ul>
 
-          <div class="mini-preview-wrap" id="unitPreviewWrap">
-            <div class="mini-preview-label" data-i18n="miniPreviewLabel">미리보기 (클릭하여 확대)</div>
-            <div class="mini-thumbs" id="unitThumbs"></div>
+          <div class="mini-preview-wrap" id="unitMiniPreview">
+            <div class="mini-preview-label" data-i18n="previewLabel">미리보기</div>
+            <div class="mini-thumbs" id="unitMiniThumbs"></div>
           </div>
 
           <div class="card-actions">
-            <a id="unitTestMailBtn" href="mailto:seongseok1111@gmail.com?subject=%5BMyOwn%20%EB%8B%A8%EC%9C%84%EB%B3%80%ED%99%98%EA%B8%B0%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
+            <a href="https://play.google.com/store/apps/details?id=com.sungs.unitconverter" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+              <span data-i18n="storeBtn">Google Play</span>
+            </a>
+            <button type="button" class="btn btn-soft btn-sm" id="unitPreviewBtn" data-i18n="previewBtn">화면 보기</button>
             <a href="privacy-unit.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
           </div>
         </article>
 
         <!-- MyOwn 미니게임 -->
         <article class="app-card">
-          <div class="status-pill testing" data-i18n="statusTesting">비공개 테스트</div>
+          <div class="status-pill" data-i18n="statusReleased">Google Play 정식 출시</div>
 
           <div class="app-title-row">
             <div class="app-icon-box">
               <img src="images/minigame-icon.png" alt="MyOwn 미니게임" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="icon-fallback minigame" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
               </div>
             </div>
             <div>
               <h3 class="app-name" data-i18n="minigameName">MyOwn 미니게임</h3>
-              <div class="app-category" data-i18n="minigameCat">캐주얼 · 미니게임 모음</div>
+              <div class="app-category" data-i18n="minigameCat">게임 · 다국어 캐주얼 모음</div>
             </div>
           </div>
 
           <p class="app-desc" data-i18n="minigameDesc">
-            잠깐의 틈새 시간에 부담 없이 꺼내 즐길 수 있도록 여러 가지 캐주얼 미니게임을 하나의 가벼운 앱에 모았습니다.
+            핵심 보드·퍼즐 미니게임 위주로 정돈하고, 다국어 지원과 하단 레이아웃을 개선한 정식 캐주얼 컬렉션입니다.
           </p>
 
           <ul class="feature-list">
@@ -1326,29 +1319,32 @@
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="minigameFeat1">오목, 포션 분류, 첨탑 쌓기 등 다양한 미니게임 수록</span>
+              <span data-i18n="minigameFeat1">알까기·스도쿠·트리플 타일 등 정돈된 라인업</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="minigameFeat2">복잡한 로딩 없이 한 앱에서 바로 골라 즐기는 플레이</span>
+              <span data-i18n="minigameFeat2">언어 선택기 및 다국어 인터페이스 확장</span>
             </li>
             <li>
               <span class="check-icon">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <span data-i18n="minigameFeat3">직관적인 규칙과 손에 익는 쾌적한 조작감</span>
+              <span data-i18n="minigameFeat3">터치 동선과 광고 정책 준수를 반영한 안정화</span>
             </li>
           </ul>
 
-          <div class="mini-preview-wrap" id="minigamePreviewWrap">
-            <div class="mini-preview-label" data-i18n="miniPreviewLabel">미리보기 (클릭하여 확대)</div>
-            <div class="mini-thumbs" id="minigameThumbs"></div>
+          <div class="mini-preview-wrap" id="minigameMiniPreview">
+            <div class="mini-preview-label" data-i18n="previewLabel">미리보기</div>
+            <div class="mini-thumbs" id="minigameMiniThumbs"></div>
           </div>
 
           <div class="card-actions">
-            <a id="minigameTestMailBtn" href="mailto:seongseok1111@gmail.com?subject=%5BMyOwn%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B0%B8%EC%97%AC%20%EB%AC%B8%EC%9D%98" class="btn btn-soft btn-sm" data-i18n="joinTestBtn">테스터 참여 문의</a>
+            <a href="https://play.google.com/store/apps/details?id=com.justmadeit.minigames" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+              <span data-i18n="storeBtn">Google Play</span>
+            </a>
+            <button type="button" class="btn btn-soft btn-sm" id="minigamePreviewBtn" data-i18n="previewBtn">화면 보기</button>
             <a href="privacy-minigame.html" class="btn btn-secondary btn-sm" data-i18n="privacyBtn">개인정보처리방침</a>
           </div>
         </article>
@@ -1358,612 +1354,515 @@
     <!-- 소개 섹션 -->
     <section id="about">
       <div class="section-head">
-        <div class="section-eyebrow">ABOUT</div>
-        <h2 class="section-title" data-i18n="aboutTitle">군더더기 없이, 딱 필요한 만큼만</h2>
+        <div class="section-eyebrow">PHILOSOPHY</div>
+        <h2 class="section-title" data-i18n="aboutTitle">MyOwn이 만드는 방식</h2>
       </div>
 
       <div class="values-grid">
-        <div class="value-card">
+        <article class="value-card">
+          <div class="value-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3 data-i18n="val1Title">직접 쓰는 기준</h3>
+          <p data-i18n="val1Desc">아이디어보다 실제 사용 빈도를 먼저 봅니다. 내가 매일 쓰기 싫은 화면은 과감히 덜어냅니다.</p>
+        </article>
+
+        <article class="value-card">
           <div class="value-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
-          <h3 data-i18n="val1Title">열자마자 바로 쓰는 빠른 실행</h3>
-          <p data-i18n="val1Desc">
-            복잡한 회원가입이나 불필요한 로딩은 넣지 않습니다. 앱을 열자마자 원하는 기능을 바로 쓸 수 있게 만듭니다.
-          </p>
-        </div>
+          <h3 data-i18n="val2Title">가볍고 빠른 실행</h3>
+          <p data-i18n="val2Desc">복잡한 메뉴와 무거운 연출 대신, 앱을 켜자마자 원하는 결과에 닿는 속도와 구조를 지킵니다.</p>
+        </article>
 
-        <div class="value-card">
-          <div class="value-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          </div>
-          <h3 data-i18n="val2Title">불필요한 메뉴를 뺀 깔끔한 화면</h3>
-          <p data-i18n="val2Desc">
-            직접 사용하면서 불편했던 버튼 위치와 불필요한 메뉴를 과감히 덜어내고, 꼭 필요한 정보만 보기 좋게 정돈합니다.
-          </p>
-        </div>
-
-        <div class="value-card">
+        <article class="value-card">
           <div class="value-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h3 data-i18n="val3Title">직접 쓰며 계속 다듬는 완성도</h3>
-          <p data-i18n="val3Desc">
-            만들어 두고 끝내지 않습니다. 직접 쓰며 발견한 개선점과 사용자 피드백을 꾸준히 반영해 완성도를 높입니다.
-          </p>
-        </div>
+          <h3 data-i18n="val3Title">투명한 운영</h3>
+          <p data-i18n="val3Desc">필요한 권한만 요청하고, 앱별 개인정보처리방침과 업데이트 내역을 명확하게 안내합니다.</p>
+        </article>
       </div>
     </section>
 
-    <!-- 차기작 슬림 배너 -->
-    <div class="upcoming-banner">
+    <!-- 다음 앱 예고 슬림 배너 -->
+    <section class="upcoming-banner">
       <div>
-        <h3 data-i18n="upcomingBannerTitle">새로운 MyOwn 앱도 준비하고 있습니다</h3>
-        <p data-i18n="upcomingBannerDesc">
-          출시 예정 앱들의 정식 공개와 함께, 일상에 꼭 필요한 새 유틸리티도 순차적으로 선보일 예정입니다.
-        </p>
+        <h3 data-i18n="nextAppTitle">다음 앱도 준비 중입니다</h3>
+        <p data-i18n="nextAppDesc">일상의 루틴을 가볍게 이어주는 다음 유틸리티 앱을 구상하고 있습니다.</p>
       </div>
-      <span class="upcoming-tag">IN DEVELOPMENT</span>
-    </div>
+      <span class="upcoming-tag" data-i18n="nextAppTag">NEXT APP · PLANNING</span>
+    </section>
 
     <!-- 문의 섹션 -->
     <section id="contact" class="contact-card">
       <div>
-        <h2 data-i18n="contactTitle">문의 및 지원</h2>
-        <p data-i18n="contactDesc">
-          앱 사용 중 오류 제보나 개선 아이디어, 테스트 참여 문의가 있다면 언제든 메일로 보내주세요.
-        </p>
+        <h2 data-i18n="contactTitle">문의 및 피드백</h2>
+        <p data-i18n="contactDesc">버그 제보, 개선 의견, 협업 문의는 이메일로 편하게 보내주세요.</p>
       </div>
       <div class="contact-actions">
-        <a id="contactMailBtn" href="mailto:seongseok1111@gmail.com" class="btn btn-primary" data-i18n="sendEmailBtn">이메일 보내기</a>
-        <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-i18n="copyEmailBtn">주소 복사</button>
+        <a href="mailto:sungs.dev.contact@gmail.com" class="btn btn-primary" data-i18n="emailBtn">이메일 보내기</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
       </div>
     </section>
   </main>
 
+  <!-- 푸터 -->
   <footer>
     <div class="container footer-inner">
-      <div>&copy; 2026 MyOwn KSS. All rights reserved.</div>
+      <div>© 2026 MyOwn. All rights reserved.</div>
       <div class="footer-links">
-        <a href="privacy-currency.html" data-i18n="footerCurrencyPrivacy">환율계산기 개인정보처리방침</a>
-        <a href="privacy-unit.html" data-i18n="footerUnitPrivacy">단위변환기 개인정보처리방침</a>
-        <a href="privacy-minigame.html" data-i18n="footerMinigamePrivacy">미니게임 개인정보처리방침</a>
-        <a href="mailto:seongseok1111@gmail.com">seongseok1111@gmail.com</a>
+        <a href="privacy-currency.html" data-i18n="footerPrivacyCurrency">환율계산기 개인정보처리방침</a>
+        <a href="privacy-unit.html" data-i18n="footerPrivacyUnit">단위변환기 개인정보처리방침</a>
+        <a href="privacy-minigame.html" data-i18n="footerPrivacyMinigame">미니게임 개인정보처리방침</a>
+        <a href="mailto:sungs.dev.contact@gmail.com" data-i18n="footerContact">문의</a>
       </div>
     </div>
   </footer>
 
-  <!-- 18개 언어 선택 2열 팝업 모달 -->
+  <!-- 18개 언어 2열 선택 팝업 모달 -->
   <div class="lang-modal-overlay" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
-    <div class="lang-modal-box" id="langModalBox">
+    <div class="lang-modal-box">
       <div class="lang-modal-header">
-        <span id="langModalTitle" data-i18n="langModalTitle">언어 선택</span>
+        <span id="langModalTitle">언어 선택</span>
         <button type="button" class="lang-modal-close" id="langModalClose" aria-label="닫기">✕</button>
       </div>
       <div class="lang-search-wrap">
-        <input type="text" id="langSearchInput" class="lang-search-input" placeholder="언어 이름 또는 코드 검색...">
+        <input type="search" class="lang-search-input" id="langSearchInput" placeholder="언어 또는 코드 검색..." autocomplete="off">
       </div>
-      <div class="lang-grid-wrap" id="langGridWrap">
+      <div class="lang-grid-wrap">
         <div class="lang-grid" id="langGrid"></div>
       </div>
     </div>
   </div>
 
-  <!-- 스크린샷 확대 보기 모달 -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기">
+  <!-- 스크린샷 확대 모달 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 확대 보기">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">&times;</button>
     <div class="lightbox-inner">
-      <button type="button" class="slide-nav-btn" id="lbPrevBtn" aria-label="이전 스크린샷">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <button type="button" class="slide-nav-btn visible" id="lbPrevBtn" aria-label="이전">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <img src="" alt="앱 스크린샷 확대" class="lightbox-img" id="lightboxImg">
-      <button type="button" class="slide-nav-btn" id="lbNextBtn" aria-label="다음 스크린샷">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="확대된 스크린샷">
+      <button type="button" class="slide-nav-btn visible" id="lbNextBtn" aria-label="다음">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- 18개 언어 데이터 (캐시 방지를 위해 v=9 적용) -->
-  <script src="lang.js?v=9"></script>
-
   <script>
-    // ==================== [18개 언어 전환 & 2열 팝업 모달 + 검색] ====================
-    const SITE_LANGS = window.SITE_LANGS || [
-      { code: "ko", flag: "kr", label: "한국어", keywords: "korean korea 한국어" },
-      { code: "en", flag: "us", label: "English", keywords: "english usa uk 영어" }
-    ];
-    const SITE_I18N = window.SITE_I18N || {};
+    (function () {
+      const EXCHANGE_SCREENS = [
+        "images/exchange-1.png",
+        "images/exchange-2.png",
+        "images/exchange-3.png",
+        "images/exchange-4.png"
+      ];
 
-    const langDropdownBtn = document.getElementById("langDropdownBtn");
-    const langModal = document.getElementById("langModal");
-    const langModalClose = document.getElementById("langModalClose");
-    const langSearchInput = document.getElementById("langSearchInput");
-    const langGridWrap = document.getElementById("langGridWrap");
-    const langGrid = document.getElementById("langGrid");
-    const currentLangFlag = document.getElementById("currentLangFlag");
-    const currentLangLabel = document.getElementById("currentLangLabel");
+      const UNIT_SCREENS = [
+        "images/unit-1.png",
+        "images/unit-2.png",
+        "images/unit-3.png"
+      ];
 
-    let currentLang = "ko";
+      const MINIGAME_SCREENS = [
+        "images/minigame-1.png",
+        "images/minigame-2.png",
+        "images/minigame-3.png"
+      ];
 
-    function flagFallbackSvg(code) {
-      const label = String(code || "??").slice(0, 2).toUpperCase();
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" viewBox="0 0 40 28"><rect width="40" height="28" rx="4" fill="#334155"/><text x="20" y="18" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
+      const LANGUAGES = [
+        { code: "ko", flag: "kr", label: "한국어", dir: "ltr" },
+        { code: "en", flag: "us", label: "English", dir: "ltr" },
+        { code: "id", flag: "id", label: "Indonesia", dir: "ltr" },
+        { code: "ja", flag: "jp", label: "日本語", dir: "ltr" },
+        { code: "zh-CN", flag: "cn", label: "中文", dir: "ltr" },
+        { code: "zh-TW", flag: "tw", label: "繁體中文", dir: "ltr" },
+        { code: "vi", flag: "vn", label: "Tiếng Việt", dir: "ltr" },
+        { code: "es", flag: "es", label: "Español", dir: "ltr" },
+        { code: "th", flag: "th", label: "ไทย", dir: "ltr" },
+        { code: "fr", flag: "fr", label: "Français", dir: "ltr" },
+        { code: "de", flag: "de", label: "Deutsch", dir: "ltr" },
+        { code: "hi", flag: "in", label: "हिन्दी", dir: "ltr" },
+        { code: "ur", flag: "pk", label: "اردو", dir: "rtl" },
+        { code: "pt-BR", flag: "br", label: "Português (BR)", dir: "ltr" },
+        { code: "pt-PT", flag: "pt", label: "Português (PT)", dir: "ltr" },
+        { code: "bn", flag: "bd", label: "বাংলা", dir: "ltr" },
+        { code: "ru", flag: "ru", label: "Русский", dir: "ltr" },
+        { code: "am", flag: "et", label: "አማርኛ", dir: "ltr" }
+      ];
 
-    function getFlagImgUrl(flagCode) {
-      const cc = String(flagCode || "un").trim().toLowerCase();
-      return `https://flagcdn.com/w40/${cc}.png`;
-    }
-
-    function getLocalizedLangName(code) {
-      try {
-        if (typeof Intl !== "undefined" && Intl.DisplayNames) {
-          const dn = new Intl.DisplayNames([currentLang, "en"], { type: "language" });
-          return dn.of(code) || "";
+      const I18N = {
+        ko: {
+          brandPill: "MyOwn",
+          brandMeaning: "내가 쓰려고 만든 앱",
+          navApps: "앱",
+          navAbout: "소개",
+          navContact: "문의",
+          heroTitle: '<span class="hl">내</span>가 <span class="hl">쓰</span>려고 <span class="hl">만</span>들었기에,<br>군더더기 없이 편합니다.',
+          heroDesc: "일상에서 직접 쓰며 느낀 불편함을 하나씩 해결합니다. 꼭 필요한 기능만 담아 누구나 가볍게 쓸 수 있는 안드로이드 앱을 만듭니다.",
+          heroExplore: "앱 둘러보기",
+          heroContact: "문의하기",
+          statusReleased: "Google Play 정식 출시",
+          exchangeName: "MyOwn 환율계산기",
+          exchangeCat: "금융 · 실생활 유틸리티",
+          exchangeDesc: "해외여행, 직구, 일상 속에서 내가 바로 쓰려고 만든 환율 계산기입니다. 필요한 환율 확인과 계산을 가장 빠르고 직관적으로 끝낼 수 있도록 군더더기 없이 설계했습니다.",
+          exchangeFeat1: "최대 7개국 실시간 환율 동시 계산",
+          exchangeFeat2: "팁·수수료 계산기 및 내 환율 직접 입력 지원",
+          exchangeFeat3: "지출을 바로 기록하는 여행가계부 포함",
+          privacyBtn: "개인정보처리방침",
+          storeBtn: "Google Play",
+          zoomHint: "클릭하여 크게 보기",
+          lineupTitle: "정식 앱 라인업",
+          unitName: "MyOwn 단위변환기",
+          unitCat: "도구 · 18개 언어 지원",
+          unitDesc: "길이, 무게, 넓이, 온도 등 일상과 작업에 자주 쓰이는 단위를 18개 언어와 커스텀 키패드로 빠르고 깔끔하게 변환하는 정식 앱입니다.",
+          unitFeat1: "스크롤 부담을 줄인 카테고리별 실시간 동시 변환",
+          unitFeat2: "카테고리별 초기화·복사 및 의류·신발 치수 지원",
+          unitFeat3: "커스텀 키패드와 자동 다크 모드 지원",
+          minigameName: "MyOwn 미니게임",
+          minigameCat: "게임 · 다국어 캐주얼 모음",
+          minigameDesc: "핵심 보드·퍼즐 미니게임 위주로 정돈하고, 다국어 지원과 하단 레이아웃을 개선한 정식 캐주얼 컬렉션입니다.",
+          minigameFeat1: "알까기·스도쿠·트리플 타일 등 정돈된 라인업",
+          minigameFeat2: "언어 선택기 및 다국어 인터페이스 확장",
+          minigameFeat3: "터치 동선과 광고 정책 준수를 반영한 안정화",
+          previewLabel: "미리보기",
+          previewBtn: "화면 보기",
+          aboutTitle: "MyOwn이 만드는 방식",
+          val1Title: "직접 쓰는 기준",
+          val1Desc: "아이디어보다 실제 사용 빈도를 먼저 봅니다. 내가 매일 쓰기 싫은 화면은 과감히 덜어냅니다.",
+          val2Title: "가볍고 빠른 실행",
+          val2Desc: "복잡한 메뉴와 무거운 연출 대신, 앱을 켜자마자 원하는 결과에 닿는 속도와 구조를 지킵니다.",
+          val3Title: "투명한 운영",
+          val3Desc: "필요한 권한만 요청하고, 앱별 개인정보처리방침과 업데이트 내역을 명확하게 안내합니다.",
+          nextAppTitle: "다음 앱도 준비 중입니다",
+          nextAppDesc: "일상의 루틴을 가볍게 이어주는 다음 유틸리티 앱을 구상하고 있습니다.",
+          nextAppTag: "NEXT APP · PLANNING",
+          contactTitle: "문의 및 피드백",
+          contactDesc: "버그 제보, 개선 의견, 협업 문의는 이메일로 편하게 보내주세요.",
+          emailBtn: "이메일 보내기",
+          footerPrivacyCurrency: "환율계산기 개인정보처리방침",
+          footerPrivacyUnit: "단위변환기 개인정보처리방침",
+          footerPrivacyMinigame: "미니게임 개인정보처리방침",
+          footerContact: "문의",
+          langModalTitle: "언어 선택",
+          langSearchPlaceholder: "언어 또는 코드 검색...",
+          langEmpty: "일치하는 언어가 없습니다."
+        },
+        en: {
+          brandPill: "MyOwn",
+          brandMeaning: "Apps I built for myself",
+          navApps: "Apps",
+          navAbout: "About",
+          navContact: "Contact",
+          heroTitle: 'Built for <span class="hl">my own</span> daily use,<br>clean and effortless.',
+          heroDesc: "Solving everyday friction one practical Android app at a time—focused features without bloat.",
+          heroExplore: "Explore Apps",
+          heroContact: "Get in Touch",
+          statusReleased: "Live on Google Play",
+          exchangeName: "MyOwn Currency Converter",
+          exchangeCat: "Finance · Everyday Utility",
+          exchangeDesc: "A fast currency converter built for travel, shopping, and daily checks with zero clutter.",
+          exchangeFeat1: "Compare up to 7 live currencies at once",
+          exchangeFeat2: "Tip/fee calculator and custom exchange rates",
+          exchangeFeat3: "Built-in trip expense ledger",
+          privacyBtn: "Privacy Policy",
+          storeBtn: "Google Play",
+          zoomHint: "Click to enlarge",
+          lineupTitle: "Official App Lineup",
+          unitName: "MyOwn Unit Converter",
+          unitCat: "Tools · 18 Languages",
+          unitDesc: "Convert length, weight, area, temperature, and apparel sizes with 18 languages and a custom keypad.",
+          unitFeat1: "Compact category layouts with live conversion",
+          unitFeat2: "Per-category reset, copy, and shoe/clothing sizing",
+          unitFeat3: "Custom keypad with automatic dark mode",
+          minigameName: "MyOwn Mini Games",
+          minigameCat: "Games · Localized Collection",
+          minigameDesc: "Streamlined board and puzzle mini-games with expanded localization and refined bottom controls.",
+          minigameFeat1: "Curated lineup including Alkkagi, Sudoku & Triple Tile",
+          minigameFeat2: "Language picker and broader localization",
+          minigameFeat3: "Refined touch flow and AdMob policy compliance",
+          previewLabel: "Preview",
+          previewBtn: "View Screens",
+          aboutTitle: "How MyOwn Builds",
+          val1Title: "Used Daily First",
+          val1Desc: "Real frequency comes before novelty—anything I wouldn't use every day gets cut.",
+          val2Title: "Fast & Lightweight",
+          val2Desc: "Direct paths from launch to answer instead of heavy menus or clutter.",
+          val3Title: "Clear Operations",
+          val3Desc: "Minimal permissions, per-app privacy policies, and transparent updates.",
+          nextAppTitle: "More apps in planning",
+          nextAppDesc: "Exploring the next lightweight utility for everyday routines.",
+          nextAppTag: "NEXT APP · PLANNING",
+          contactTitle: "Contact & Feedback",
+          contactDesc: "Questions, bug reports, or collaboration ideas are always welcome by email.",
+          emailBtn: "Send Email",
+          footerPrivacyCurrency: "Currency Privacy",
+          footerPrivacyUnit: "Unit Converter Privacy",
+          footerPrivacyMinigame: "Mini Games Privacy",
+          footerContact: "Contact",
+          langModalTitle: "Select Language",
+          langSearchPlaceholder: "Search language name or code...",
+          langEmpty: "No matching languages."
+        },
+        id: {
+          brandPill: "MyOwn",
+          brandMeaning: "Aplikasi yang kubuat sendiri",
+          navApps: "Aplikasi",
+          navAbout: "Tentang",
+          navContact: "Kontak",
+          heroTitle: 'Dibuat untuk <span class="hl">kebutuhan sendiri</span>,<br>ringkas dan nyaman.',
+          heroDesc: "Mengatasi kerepotan sehari-hari dengan aplikasi Android yang ringan dan tepat guna.",
+          heroExplore: "Lihat Aplikasi",
+          heroContact: "Hubungi Kami",
+          statusReleased: "Rilis di Google Play",
+          exchangeName: "MyOwn Konverter Mata Uang",
+          exchangeCat: "Keuangan · Utilitas Harian",
+          exchangeDesc: "Konverter mata uang cepat untuk perjalanan, belanja, dan cek harian tanpa fitur berlebih.",
+          exchangeFeat1: "Hitung hingga 7 kurs langsung sekaligus",
+          exchangeFeat2: "Kalkulator tip/biaya & kurs kustom",
+          exchangeFeat3: "Catatan pengeluaran perjalanan bawaan",
+          privacyBtn: "Kebijakan Privasi",
+          storeBtn: "Google Play",
+          zoomHint: "Klik untuk memperbesar",
+          lineupTitle: "Daftar Aplikasi Resmi",
+          unitName: "MyOwn Konverter Satuan",
+          unitCat: "Alat · 18 Bahasa",
+          unitDesc: "Konversi panjang, berat, luas, suhu, dan ukuran pakaian dalam 18 bahasa dengan keypad kustom.",
+          unitFeat1: "Tata letak kategori ringkas dengan konversi langsung",
+          unitFeat2: "Reset/salin per kategori serta ukuran baju & sepatu",
+          unitFeat3: "Keypad kustom dan mode gelap otomatis",
+          minigameName: "MyOwn Mini Game",
+          minigameCat: "Game · Koleksi multibahasa",
+          minigameDesc: "Koleksi mini-game papan dan teka-teki yang dirapikan dengan lokalisasi lebih luas.",
+          minigameFeat1: "Pilihan game terkurasi termasuk Alkkagi, Sudoku & Triple Tile",
+          minigameFeat2: "Pemilih bahasa dan antarmuka multibahasa",
+          minigameFeat3: "Alur sentuh lebih rapi dan kepatuhan iklan",
+          previewLabel: "Pratinjau",
+          previewBtn: "Lihat Layar",
+          aboutTitle: "Cara MyOwn Berkarya",
+          val1Title: "Standar Pakai Sendiri",
+          val1Desc: "Frekuensi pemakaian nyata diutamakan daripada fitur hiasan.",
+          val2Title: "Ringan & Cepat",
+          val2Desc: "Langsung ke hasil sejak aplikasi dibuka tanpa menu berbelit.",
+          val3Title: "Pengelolaan Jelas",
+          val3Desc: "Izin minimal, kebijakan privasi per aplikasi, dan pembaruan terbuka.",
+          nextAppTitle: "Aplikasi berikutnya sedang dirancang",
+          nextAppDesc: "Menyiapkan utilitas ringan untuk rutinitas harian.",
+          nextAppTag: "NEXT APP · PLANNING",
+          contactTitle: "Kontak & Masukan",
+          contactDesc: "Laporan bug, saran, atau kerja sama dapat dikirim lewat email.",
+          emailBtn: "Kirim Email",
+          footerPrivacyCurrency: "Privasi Mata Uang",
+          footerPrivacyUnit: "Privasi Satuan",
+          footerPrivacyMinigame: "Privasi Mini Game",
+          footerContact: "Kontak",
+          langModalTitle: "Pilih Bahasa",
+          langSearchPlaceholder: "Cari bahasa atau kode...",
+          langEmpty: "Bahasa tidak ditemukan."
         }
-      } catch (e) {}
-      return "";
-    }
-
-    function detectInitialLang() {
-      try {
-        const saved = localStorage.getItem("site_lang");
-        if (saved && SITE_I18N[saved]) return saved;
-      } catch (e) {}
-
-      const nav = (navigator.language || "ko").toLowerCase();
-      if (nav.includes("zh-tw") || nav.includes("zh-hk") || nav.includes("zh-mo") || nav.includes("zh-hant")) {
-        return SITE_I18N["zh-TW"] ? "zh-TW" : "ko";
-      }
-      if (nav === "pt-pt" || nav.startsWith("pt-pt")) {
-        return SITE_I18N["pt-PT"] ? "pt-PT" : (SITE_I18N.pt ? "pt" : "ko");
-      }
-      const shortCode = nav.split("-")[0];
-      if (shortCode === "in" && SITE_I18N.id) return "id";
-      if (SITE_I18N[shortCode]) return shortCode;
-      return SITE_I18N.en ? "en" : "ko";
-    }
-
-    function renderLangGrid(items) {
-      const dict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
-      langGrid.innerHTML = "";
-
-      if (!items || items.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "lang-empty";
-        empty.textContent = dict.langNoResult || "검색 결과가 없습니다.";
-        langGrid.appendChild(empty);
-        return;
-      }
-
-      items.forEach((item) => {
-        const isSel = item.code === currentLang;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lang-option" + (isSel ? " selected" : "");
-        btn.setAttribute("aria-pressed", isSel ? "true" : "false");
-
-        const badge = document.createElement("img");
-        badge.src = getFlagImgUrl(item.flag);
-        badge.alt = item.flag.toUpperCase();
-        badge.loading = "lazy";
-        badge.onerror = function () {
-          this.onerror = null;
-          this.src = flagFallbackSvg(item.flag);
-        };
-
-        const labelSpan = document.createElement("span");
-        labelSpan.className = "lang-option-label";
-        labelSpan.textContent = item.label;
-
-        btn.appendChild(badge);
-        btn.appendChild(labelSpan);
-
-        if (isSel) {
-          const check = document.createElement("span");
-          check.className = "lang-check";
-          check.textContent = "✓";
-          btn.appendChild(check);
-        }
-
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          applyLanguage(item.code);
-          closeLangModal();
-        });
-
-        langGrid.appendChild(btn);
-      });
-    }
-
-    const KO_CHOSUNG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-    function toChosung(str) {
-      let out = "";
-      for (const ch of String(str || "")) {
-        const code = ch.charCodeAt(0);
-        if (code >= 0xAC00 && code <= 0xD7A3) {
-          out += KO_CHOSUNG[Math.floor((code - 0xAC00) / 588)];
-        } else if (ch !== " ") {
-          out += ch.toLowerCase();
-        }
-      }
-      return out;
-    }
-    function isChosungOnly(str) {
-      return /^[ㄱ-ㅎ\s]+$/.test(str);
-    }
-
-    function filterLangList() {
-      const raw = (langSearchInput.value || "").trim();
-      const keyword = raw.toLowerCase();
-      if (!keyword) {
-        renderLangGrid(SITE_LANGS);
-        return;
-      }
-      const choQuery = isChosungOnly(raw) ? raw.replace(/\s+/g, "") : "";
-      const filtered = SITE_LANGS.filter((item) => {
-        const localized = getLocalizedLangName(item.code).toLowerCase();
-        if (choQuery) {
-          return toChosung(item.label).includes(choQuery) ||
-                 toChosung(item.keywords || "").includes(choQuery) ||
-                 toChosung(localized).includes(choQuery);
-        }
-        return (
-          item.label.toLowerCase().includes(keyword) ||
-          item.code.toLowerCase().includes(keyword) ||
-          (item.keywords && item.keywords.toLowerCase().includes(keyword)) ||
-          (localized && localized.includes(keyword))
-        );
-      });
-      renderLangGrid(filtered);
-    }
-
-    function updateHeaderLangBtn() {
-      const activeItem = SITE_LANGS.find((l) => l.code === currentLang) || SITE_LANGS[0];
-      currentLangFlag.onerror = function () {
-        this.onerror = null;
-        this.src = flagFallbackSvg(activeItem.flag);
       };
-      currentLangFlag.src = getFlagImgUrl(activeItem.flag);
-      currentLangFlag.alt = activeItem.flag.toUpperCase();
-      currentLangLabel.textContent = activeItem.label;
-    }
 
-    function applyLanguage(lang) {
-      const dict = SITE_I18N[lang] || SITE_I18N.ko;
-      if (!dict) {
-        updateHeaderLangBtn();
-        renderLangGrid(SITE_LANGS);
-        return;
-      }
+      let currentLang = "ko";
+      let activeGallery = EXCHANGE_SCREENS;
+      let activeIndex = 0;
 
-      currentLang = SITE_I18N[lang] ? lang : "ko";
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === "ur" ? "rtl" : "ltr";
-      if (dict.pageTitle) document.title = dict.pageTitle;
+      const screenImg = document.getElementById("screenImg");
+      const screenFallback = document.getElementById("screenFallback");
+      const prevSlideBtn = document.getElementById("prevSlideBtn");
+      const nextSlideBtn = document.getElementById("nextSlideBtn");
+      const slideDots = document.getElementById("slideDots");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxClose = document.getElementById("lightboxClose");
+      const lbPrevBtn = document.getElementById("lbPrevBtn");
+      const lbNextBtn = document.getElementById("lbNextBtn");
 
-      try {
-        localStorage.setItem("site_lang", currentLang);
-      } catch (e) {}
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) el.textContent = dict[key];
-      });
-
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-html");
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
-      });
-
-      if (dict.langModalSearch) {
-        langSearchInput.placeholder = dict.langModalSearch;
-      }
-
-      const unitMail = document.getElementById("unitTestMailBtn");
-      const miniMail = document.getElementById("minigameTestMailBtn");
-      const contactMail = document.getElementById("contactMailBtn");
-      if (unitMail && dict.unitTestSubject) {
-        unitMail.href = "mailto:seongseok1111@gmail.com?subject=" + encodeURIComponent(dict.unitTestSubject);
-      }
-      if (miniMail && dict.minigameTestSubject) {
-        miniMail.href = "mailto:seongseok1111@gmail.com?subject=" + encodeURIComponent(dict.minigameTestSubject);
-      }
-      if (contactMail && dict.contactSubject) {
-        contactMail.href = "mailto:seongseok1111@gmail.com?subject=" + encodeURIComponent(dict.contactSubject);
-      }
-
-      if (dict.ariaPrevSlide) {
-        document.getElementById("prevSlideBtn")?.setAttribute("aria-label", dict.ariaPrevSlide);
-        document.getElementById("lbPrevBtn")?.setAttribute("aria-label", dict.ariaPrevSlide);
-      }
-      if (dict.ariaNextSlide) {
-        document.getElementById("nextSlideBtn")?.setAttribute("aria-label", dict.ariaNextSlide);
-        document.getElementById("lbNextBtn")?.setAttribute("aria-label", dict.ariaNextSlide);
-      }
-      if (dict.ariaClose) {
-        langModalClose?.setAttribute("aria-label", dict.ariaClose);
-        document.getElementById("lightboxClose")?.setAttribute("aria-label", dict.ariaClose);
-      }
-
-      updateHeaderLangBtn();
-      if (langSearchInput.value.trim()) {
-        filterLangList();
-      } else {
-        renderLangGrid(SITE_LANGS);
-      }
-
-      if (typeof initExchangeGallery === "function") {
-        initExchangeGallery(currentLang);
-      }
-    }
-
-    function openLangModal() {
-      langSearchInput.value = "";
-      renderLangGrid(SITE_LANGS);
-      langGridWrap.scrollTop = 0;
-      langModal.classList.add("open");
-      langDropdownBtn.setAttribute("aria-expanded", "true");
-      document.body.style.overflow = "hidden";
-      if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        requestAnimationFrame(() => langSearchInput.focus());
-      }
-    }
-
-    function closeLangModal() {
-      langModal.classList.remove("open");
-      langDropdownBtn.setAttribute("aria-expanded", "false");
-      if (!lightbox.classList.contains("open")) {
-        document.body.style.overflow = "";
-      }
-    }
-
-    langDropdownBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openLangModal();
-    });
-
-    langModalClose.addEventListener("click", closeLangModal);
-    langModal.addEventListener("click", (e) => {
-      if (e.target === langModal) closeLangModal();
-    });
-    langSearchInput.addEventListener("input", filterLangList);
-
-    // ==================== [이메일 원클릭 복사] ====================
-    const copyBtn = document.getElementById("copyEmailBtn");
-    copyBtn.addEventListener("click", async () => {
-      const dict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
-      try {
-        await navigator.clipboard.writeText("seongseok1111@gmail.com");
-        copyBtn.textContent = dict.copiedText || "복사 완료!";
-        setTimeout(() => {
-          const latestDict = SITE_I18N[currentLang] || SITE_I18N.ko || {};
-          copyBtn.textContent = latestDict.copyEmailBtn || "주소 복사";
-        }, 1800);
-      } catch (e) {
-        window.location.href = "mailto:seongseok1111@gmail.com";
-      }
-    });
-
-    // ==================== [이미지 존재 여부 확인 & 공용 라이트박스] ====================
-    function checkImage(src) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(src);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxClose = document.getElementById("lightboxClose");
-    const lbPrevBtn = document.getElementById("lbPrevBtn");
-    const lbNextBtn = document.getElementById("lbNextBtn");
-
-    let lbSlides = [];
-    let lbIndex = 0;
-
-    function openLightbox(slideList, startIndex) {
-      if (!slideList || !slideList.length) return;
-      lbSlides = slideList;
-      lbIndex = startIndex || 0;
-      lightboxImg.src = lbSlides[lbIndex];
-
-      const hasMulti = lbSlides.length > 1;
-      lbPrevBtn.classList.toggle("visible", hasMulti);
-      lbNextBtn.classList.toggle("visible", hasMulti);
-
-      lightbox.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function moveLightbox(delta) {
-      if (lbSlides.length <= 1) return;
-      lbIndex = (lbIndex + delta + lbSlides.length) % lbSlides.length;
-      lightboxImg.src = lbSlides[lbIndex];
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      if (!langModal.classList.contains("open")) {
-        document.body.style.overflow = "";
-      }
-    }
-
-    lbPrevBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      moveLightbox(-1);
-    });
-    lbNextBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      moveLightbox(1);
-    });
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (langModal.classList.contains("open")) closeLangModal();
-        if (lightbox.classList.contains("open")) closeLightbox();
-      }
-      if (!lightbox.classList.contains("open")) return;
-      if (e.key === "ArrowLeft") moveLightbox(-1);
-      if (e.key === "ArrowRight") moveLightbox(1);
-    });
-
-    // ==================== [대표 앱 스크린샷 갤러리 (언어별 자동 분기 + 폴백)] ====================
-    const screenImg = document.getElementById("screenImg");
-    const screenFallback = document.getElementById("screenFallback");
-    const phoneScreen = document.getElementById("phoneScreen");
-    const prevBtn = document.getElementById("prevSlideBtn");
-    const nextBtn = document.getElementById("nextSlideBtn");
-    const dotsWrap = document.getElementById("slideDots");
-    const zoomHint = document.getElementById("zoomHint");
-
-    let exchangeSlides = [];
-    let currentIndex = 0;
-    let activeGalleryDir = "";
-    let galleryLoadToken = 0;
-
-    function getGalleryFoldersForLang(lang) {
-      if (lang === "ko") return ["images/ko", "images"];
-      if (lang === "en") return ["images/en", "images"];
-      return [`images/${lang}`, "images/en", "images"];
-    }
-
-    function updateSlide(index) {
-      if (!exchangeSlides.length) return;
-      currentIndex = (index + exchangeSlides.length) % exchangeSlides.length;
-      screenImg.style.opacity = "0.35";
-      setTimeout(() => {
-        screenImg.src = exchangeSlides[currentIndex];
-        screenImg.style.opacity = "1";
-      }, 90);
-
-      dotsWrap.querySelectorAll(".slide-dot").forEach((dot, idx) => {
-        dot.classList.toggle("active", idx === currentIndex);
-      });
-    }
-
-    async function initExchangeGallery(lang = currentLang) {
-      const token = ++galleryLoadToken;
-      const folders = getGalleryFoldersForLang(lang);
-      let matchedDir = "";
-
-      for (const dir of folders) {
-        const exists = await checkImage(`${dir}/exchange-1.png`);
-        if (token !== galleryLoadToken) return;
-        if (exists) {
-          matchedDir = dir;
-          break;
-        }
-      }
-
-      if (matchedDir && matchedDir === activeGalleryDir && exchangeSlides.length > 0) {
-        return;
-      }
-
-      let found = [];
-      if (matchedDir) {
-        const candidates = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `${matchedDir}/exchange-${n}.png`);
-        const results = await Promise.all(candidates.map(checkImage));
-        if (token !== galleryLoadToken) return;
-        found = results.filter(Boolean);
-      }
-
-      activeGalleryDir = matchedDir;
-      exchangeSlides = found;
-      currentIndex = 0;
-
-      if (exchangeSlides.length === 0) {
-        screenImg.style.display = "none";
-        screenFallback.style.display = "block";
-        zoomHint.style.display = "none";
-        prevBtn.classList.remove("visible");
-        nextBtn.classList.remove("visible");
-        dotsWrap.classList.remove("visible");
-        phoneScreen.style.cursor = "default";
-        return;
-      }
-
-      screenImg.src = exchangeSlides[0];
-      screenImg.style.display = "block";
-      screenFallback.style.display = "none";
-      zoomHint.style.display = "inline-flex";
-      phoneScreen.style.cursor = "zoom-in";
-
-      const hasMulti = exchangeSlides.length > 1;
-      prevBtn.classList.toggle("visible", hasMulti);
-      nextBtn.classList.toggle("visible", hasMulti);
-      dotsWrap.classList.toggle("visible", hasMulti);
-
-      dotsWrap.innerHTML = "";
-      if (hasMulti) {
-        exchangeSlides.forEach((_, idx) => {
+      function renderCarouselControls() {
+        const multi = activeGallery.length > 1;
+        prevSlideBtn.classList.toggle("visible", multi);
+        nextSlideBtn.classList.toggle("visible", multi);
+        slideDots.classList.toggle("visible", multi);
+        slideDots.innerHTML = "";
+        activeGallery.forEach((_, idx) => {
           const dot = document.createElement("button");
           dot.type = "button";
-          dot.className = "slide-dot" + (idx === 0 ? " active" : "");
-          dot.setAttribute("aria-label", `Screenshot ${idx + 1}`);
-          dot.addEventListener("click", () => updateSlide(idx));
-          dotsWrap.appendChild(dot);
+          dot.className = "slide-dot" + (idx === activeIndex ? " active" : "");
+          dot.setAttribute("aria-label", `스크린샷 ${idx + 1}`);
+          dot.addEventListener("click", () => setSlide(idx));
+          slideDots.appendChild(dot);
         });
       }
-    }
 
-    prevBtn.addEventListener("click", () => updateSlide(currentIndex - 1));
-    nextBtn.addEventListener("click", () => updateSlide(currentIndex + 1));
-
-    phoneScreen.addEventListener("click", () => {
-      openLightbox(exchangeSlides, currentIndex);
-    });
-
-    let touchStartX = 0;
-    phoneScreen.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    phoneScreen.addEventListener("touchend", (e) => {
-      if (exchangeSlides.length <= 1) return;
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        updateSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+      function setSlide(idx) {
+        activeIndex = (idx + activeGallery.length) % activeGallery.length;
+        const src = activeGallery[activeIndex];
+        screenFallback.style.display = "none";
+        screenImg.style.display = "block";
+        screenImg.src = src;
+        if (lightbox.classList.contains("open")) {
+          lightboxImg.src = src;
+        }
+        renderCarouselControls();
       }
-    }, { passive: true });
 
-    // ==================== [출시 예정 앱 미니 스크린샷 자동 감지] ====================
-    async function initMiniGallery(prefix, thumbsId, wrapId, altText) {
-      const candidates = [1, 2, 3, 4, 5].map((n) => `images/${prefix}-${n}.png`);
-      const found = (await Promise.all(candidates.map(checkImage))).filter(Boolean);
-      if (!found.length) return;
+      function openGallery(list, startIdx = 0) {
+        activeGallery = list;
+        setSlide(startIdx);
+        lightbox.classList.add("open");
+        lightboxImg.src = activeGallery[activeIndex];
+      }
 
-      const wrap = document.getElementById(wrapId);
-      const thumbs = document.getElementById(thumbsId);
-      thumbs.innerHTML = "";
-
-      found.forEach((src, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "mini-thumb-btn";
-        btn.setAttribute("aria-label", `${altText} ${idx + 1}`);
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = `${altText} ${idx + 1}`;
-        btn.appendChild(img);
-        btn.addEventListener("click", () => openLightbox(found, idx));
-        thumbs.appendChild(btn);
+      screenImg.addEventListener("error", () => {
+        screenImg.style.display = "none";
+        screenFallback.innerHTML = `<code>${activeGallery[activeIndex]}</code><br>스크린샷을 업로드해 주세요.`;
+        screenFallback.style.display = "block";
       });
 
-      wrap.classList.add("visible");
-    }
+      document.getElementById("phoneScreen").addEventListener("click", () => {
+        openGallery(activeGallery, activeIndex);
+      });
 
-    // 초기화 실행
-    applyLanguage(detectInitialLang());
-    initMiniGallery("unit", "unitThumbs", "unitPreviewWrap", "MyOwn 단위변환기 스크린샷");
-    initMiniGallery("minigame", "minigameThumbs", "minigamePreviewWrap", "MyOwn 미니게임 스크린샷");
+      prevSlideBtn.addEventListener("click", () => setSlide(activeIndex - 1));
+      nextSlideBtn.addEventListener("click", () => setSlide(activeIndex + 1));
+      lbPrevBtn.addEventListener("click", () => setSlide(activeIndex - 1));
+      lbNextBtn.addEventListener("click", () => setSlide(activeIndex + 1));
+      lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("open");
+      });
+
+      function setupMiniThumbs(wrapId, thumbsId, list) {
+        const wrap = document.getElementById(wrapId);
+        const thumbs = document.getElementById(thumbsId);
+        thumbs.innerHTML = "";
+        list.forEach((src, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mini-thumb-btn";
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = `미리보기 ${i + 1}`;
+          img.onerror = () => { btn.style.display = "none"; };
+          btn.appendChild(img);
+          btn.addEventListener("click", () => openGallery(list, i));
+          thumbs.appendChild(btn);
+        });
+        return wrap;
+      }
+
+      const unitWrap = setupMiniThumbs("unitMiniPreview", "unitMiniThumbs", UNIT_SCREENS);
+      const gameWrap = setupMiniThumbs("minigameMiniPreview", "minigameMiniThumbs", MINIGAME_SCREENS);
+
+      document.getElementById("unitPreviewBtn").addEventListener("click", () => {
+        unitWrap.classList.toggle("visible");
+        if (unitWrap.classList.contains("visible")) {
+          activeGallery = UNIT_SCREENS;
+          setSlide(0);
+        }
+      });
+
+      document.getElementById("minigamePreviewBtn").addEventListener("click", () => {
+        gameWrap.classList.toggle("visible");
+        if (gameWrap.classList.contains("visible")) {
+          activeGallery = MINIGAME_SCREENS;
+          setSlide(0);
+        }
+      });
+
+      /* 언어 모달 */
+      const langModal = document.getElementById("langModal");
+      const langDropdownBtn = document.getElementById("langDropdownBtn");
+      const langModalClose = document.getElementById("langModalClose");
+      const langSearchInput = document.getElementById("langSearchInput");
+      const langGrid = document.getElementById("langGrid");
+
+      function applyLanguage(code) {
+        const dict = I18N[code] || I18N.en;
+        currentLang = I18N[code] ? code : "en";
+        const meta = LANGUAGES.find((l) => l.code === code) || LANGUAGES[1];
+
+        document.documentElement.lang = meta.code;
+        document.documentElement.dir = meta.dir;
+
+        document.getElementById("currentLangFlag").src = `https://flagcdn.com/w40/${meta.flag}.png`;
+        document.getElementById("currentLangFlag").alt = meta.flag.toUpperCase();
+        document.getElementById("currentLangLabel").textContent = meta.label;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const k = el.getAttribute("data-i18n-html");
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+
+        document.getElementById("langModalTitle").textContent = dict.langModalTitle;
+        langSearchInput.placeholder = dict.langSearchPlaceholder;
+        renderLangGrid(langSearchInput.value);
+      }
+
+      function renderLangGrid(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = LANGUAGES.filter(
+          (l) => !q || l.label.toLowerCase().includes(q) || l.code.toLowerCase().includes(q)
+        );
+        langGrid.innerHTML = "";
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "lang-empty";
+          empty.textContent = (I18N[currentLang] || I18N.en).langEmpty;
+          langGrid.appendChild(empty);
+          return;
+        }
+        filtered.forEach((l) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "lang-option" + (l.code === currentLang ? " selected" : "");
+          btn.innerHTML = `
+            <img src="https://flagcdn.com/w40/${l.flag}.png" alt="${l.flag.toUpperCase()}">
+            <span class="lang-option-label">${l.label}</span>
+            ${l.code === currentLang ? '<span class="lang-check">✓</span>' : ""}
+          `;
+          btn.addEventListener("click", () => {
+            applyLanguage(l.code);
+            closeLangModal();
+          });
+          langGrid.appendChild(btn);
+        });
+      }
+
+      function openLangModal() {
+        langSearchInput.value = "";
+        renderLangGrid("");
+        langModal.classList.add("open");
+        langDropdownBtn.setAttribute("aria-expanded", "true");
+        setTimeout(() => langSearchInput.focus(), 40);
+      }
+
+      function closeLangModal() {
+        langModal.classList.remove("open");
+        langDropdownBtn.setAttribute("aria-expanded", "false");
+      }
+
+      langDropdownBtn.addEventListener("click", openLangModal);
+      langModalClose.addEventListener("click", closeLangModal);
+      langModal.addEventListener("click", (e) => {
+        if (e.target === langModal) closeLangModal();
+      });
+      langSearchInput.addEventListener("input", () => renderLangGrid(langSearchInput.value));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLangModal();
+          lightbox.classList.remove("open");
+        }
+      });
+
+      renderCarouselControls();
+      applyLanguage("ko");
+    })();
   </script>
-
 </body>
 </html>
