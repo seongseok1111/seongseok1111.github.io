@@ -1269,7 +1269,7 @@
     <div class="slide-dots" id="lbDots"></div>
   </div>
 
-  <!-- 기존 다국어 스크립트 파일 경로에 맞게 파일명을 맞춰 주세요 (예: i18n.js / lang.js) -->
+  <!-- 저장소의 lang.js 연결 (캐시 방지 파라미터 포함) -->
   <script src="lang.js?v=2"></script>
   <script>
     (function () {
@@ -1296,17 +1296,19 @@
         ]
       };
 
-      const LANGS = Array.isArray(window.SITE_LANGS) ? window.SITE_LANGS : [
-        { code: "ko", flag: "kr", label: "한국어", keywords: "korean korea 한국어 kr" },
-        { code: "en", flag: "us", label: "English", keywords: "english 영어 en" }
-      ];
+      const LANGS = Array.isArray(window.SITE_LANGS) && window.SITE_LANGS.length
+        ? window.SITE_LANGS
+        : [
+            { code: "ko", flag: "kr", label: "한국어", keywords: "korean korea 한국어 kr" },
+            { code: "en", flag: "us", label: "English", keywords: "english 영어 en" }
+          ];
       const I18N = window.SITE_I18N || {};
       const RTL_CODES = new Set(["ur", "ar", "he", "fa"]);
 
       let currentLang = "ko";
       let copyTimer = null;
 
-      /* 앱별 존재하는 스크린샷만 자동 감지해 썸네일 스트립 & 라이트박스 연결 */
+      /* 앱별 존재하는 스크린샷만 원래 순서대로 자동 로드 */
       const loadedGalleries = { exchange: [], unit: [], minigame: [] };
       let lbImages = [];
       let lbIndex = 0;
@@ -1352,22 +1354,37 @@
         const wrap = document.getElementById(wrapId);
         const container = document.getElementById(thumbsId);
         const candidates = SCREENSHOT_CANDIDATES[appKey] || [];
+        const results = new Array(candidates.length).fill(null);
+        let settled = 0;
 
-        candidates.forEach((src) => {
+        candidates.forEach((src, index) => {
           const probe = new Image();
-          probe.onload = () => {
-            loadedGalleries[appKey].push(src);
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "mini-thumb-btn";
-            const img = document.createElement("img");
-            img.src = src;
-            img.alt = appKey;
-            btn.appendChild(img);
-            btn.addEventListener("click", () => openLightbox(appKey, src));
-            container.appendChild(btn);
+          const finalize = () => {
+            settled += 1;
+            if (settled !== candidates.length) return;
+            const valid = results.filter(Boolean);
+            loadedGalleries[appKey] = valid;
+            if (!valid.length) return;
+
+            container.innerHTML = "";
+            valid.forEach((validSrc) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "mini-thumb-btn";
+              const img = document.createElement("img");
+              img.src = validSrc;
+              img.alt = appKey;
+              btn.appendChild(img);
+              btn.addEventListener("click", () => openLightbox(appKey, validSrc));
+              container.appendChild(btn);
+            });
             wrap.classList.add("visible");
           };
+          probe.onload = () => {
+            results[index] = src;
+            finalize();
+          };
+          probe.onerror = finalize;
           probe.src = src;
         });
       }
@@ -1393,7 +1410,10 @@
       const copyEmailBtn = document.getElementById("copyEmailBtn");
 
       function getDict(code) {
-        return I18N[code] || I18N.en || I18N.ko || {};
+        if (I18N[code]) return I18N[code];
+        const base = String(code || "").split("-")[0];
+        if (I18N[base]) return I18N[base];
+        return I18N.en || I18N.ko || {};
       }
 
       function applyLanguage(code) {
