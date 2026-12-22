@@ -422,6 +422,16 @@
       transform: translateY(-1px);
     }
 
+    .btn-soft {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-soft:hover {
+      background: #dbeafe;
+    }
+
     .btn-ghost-dark {
       background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
@@ -500,6 +510,16 @@
       background: #10b981;
     }
 
+    .status-pill.beta {
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .status-pill.beta::before {
+      background: #f59e0b;
+    }
+
     .app-title-row {
       display: flex;
       align-items: center;
@@ -547,6 +567,10 @@
 
     .icon-fallback.minigame {
       background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    }
+
+    .icon-fallback.budget {
+      background: linear-gradient(135deg, #10b981, #0d9488);
     }
 
     .app-name {
@@ -597,7 +621,7 @@
       margin-top: 2px;
     }
 
-    /* 카드 내 스크린샷 썸네일 스트립 (이미지가 있을 때 자동 노출) */
+    /* 카드 내 스크린샷 썸네일 스트립 */
     .mini-preview-wrap {
       display: none;
       margin-bottom: 20px;
@@ -653,6 +677,135 @@
       display: grid;
       gap: 8px;
       padding-top: 4px;
+    }
+
+    /* 비공개 테스트 섹션 */
+    .testing-section {
+      margin-bottom: 60px;
+      scroll-margin-top: 84px;
+    }
+
+    .testing-card {
+      background: var(--surface);
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .testing-info {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .testing-steps-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .steps-panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .steps-panel-sub {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .join-steps {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .join-step-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .join-step-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .step-text-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .join-step-item .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .testing-notice {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.8px;
+      color: #1e3a8a;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .testing-notice ul {
+      padding-inline-start: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .testing-feedback-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .testing-feedback-row .btn {
+      flex: 1;
+      min-width: 160px;
     }
 
     /* 라이트박스 모달 */
@@ -925,6 +1078,10 @@
       .apps-grid {
         grid-template-columns: 1fr;
       }
+      .testing-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
       .values-grid {
         grid-template-columns: 1fr;
       }
@@ -936,6 +1093,16 @@
       }
       .hero {
         padding: 64px 0 92px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .join-step-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .join-step-item .btn {
+        width: 100%;
       }
     }
 
@@ -976,6 +1143,7 @@
       <div class="nav-right">
         <ul class="nav-links">
           <li><a href="#apps" data-i18n="navApps">앱</a></li>
+          <li><a href="#testing" data-i18n="navTesting">테스트</a></li>
           <li><a href="#about" data-i18n="navAbout">소개</a></li>
           <li><a href="#contact" data-i18n="navContact">문의</a></li>
         </ul>
@@ -1006,7 +1174,7 @@
 
         <div class="hero-actions">
           <a href="#apps" class="btn btn-primary" data-i18n="heroExplore">앱 둘러보기</a>
-          <a href="#contact" class="btn btn-ghost-dark" data-i18n="heroContact">문의하기</a>
+          <a href="#testing" class="btn btn-ghost-dark" data-i18n="heroTesting">비공개 테스트 참여</a>
         </div>
       </div>
     </div>
@@ -1170,6 +1338,110 @@
       </div>
     </section>
 
+    <!-- 비공개 테스트 참여 섹션 -->
+    <section id="testing" class="testing-section">
+      <div class="section-head">
+        <div class="section-eyebrow">CLOSED TESTING</div>
+        <h2 class="section-title" data-i18n="testingSectionTitle">비공개 테스트 중인 앱</h2>
+      </div>
+
+      <article class="testing-card">
+        <!-- 좌측: 테스트 앱 정보 -->
+        <div class="testing-info">
+          <div class="status-pill beta" data-i18n="betaBadge">비공개 테스트 모집 중</div>
+
+          <div class="app-title-row">
+            <div class="app-icon-box">
+              <img src="images/budget-icon.png" alt="MyOwn 가계부" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="icon-fallback budget" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="app-name" data-i18n="budgetName">MyOwn 가계부</h3>
+              <div class="app-category" data-i18n="budgetCat">금융 · 간편 지출 관리</div>
+            </div>
+          </div>
+
+          <p class="app-desc" data-i18n="budgetDesc">
+            복잡한 연동이나 회원가입 없이, 오늘 쓴 지출과 수입을 가장 빠르고 가볍게 기록할 수 있도록 만든 가계부 앱입니다. 정식 출시 전 누구나 바로 테스트에 참여해 보실 수 있습니다.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="check-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span data-i18n="budgetFeat1">별도 로그인 없이 기기 내 안전하게 지출·수입 기록</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span data-i18n="budgetFeat2">카테고리별 월간 지출 현황과 직관적인 입력 화면</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span data-i18n="budgetFeat3">카드·결제 알림 기반 자동 입력 및 빠른 정리 지원</span>
+            </li>
+          </ul>
+
+          <div class="mini-preview-wrap" id="budgetPreviewWrap">
+            <div class="mini-preview-label" data-i18n="miniPreviewLabel">미리보기 (클릭하여 확대)</div>
+            <div class="mini-thumbs" id="budgetThumbs"></div>
+          </div>
+        </div>
+
+        <!-- 우측: 3단계 즉시 참여 패널 -->
+        <div class="testing-steps-panel">
+          <h4 class="steps-panel-title" data-i18n="stepsPanelTitle">누구나 바로 참여할 수 있습니다</h4>
+          <p class="steps-panel-sub" data-i18n="stepsPanelSub">아래 1단계 → 2단계 → 3단계 순서대로 누르면 별도 승인 대기 없이 즉시 설치됩니다.</p>
+
+          <div class="join-steps">
+            <div class="join-step-item">
+              <div class="join-step-left">
+                <span class="step-badge">1</span>
+                <div>
+                  <div class="step-text-title" data-i18n="step1Title">Google 그룹스 가입</div>
+                  <div class="step-text-desc" data-i18n="step1Desc">테스터 권한을 받기 위해 그룹에 가입합니다.</div>
+                </div>
+              </div>
+              <a href="https://groups.google.com/g/myownkss" class="btn btn-primary btn-sm" target="_blank" rel="noopener" data-i18n="step1Btn">그룹 가입</a>
+            </div>
+
+            <div class="join-step-item">
+              <div class="join-step-left">
+                <span class="step-badge">2</span>
+                <div>
+                  <div class="step-text-title" data-i18n="step2Title">테스터 참여 수락 (웹)</div>
+                  <div class="step-text-desc" data-i18n="step2Desc">'테스터가 되기' 버튼을 눌러 참여를 확정합니다.</div>
+                </div>
+              </div>
+              <a href="https://play.google.com/apps/testing/com.easy.budgetbook2026" class="btn btn-soft btn-sm" target="_blank" rel="noopener" data-i18n="step2Btn">참여 수락</a>
+            </div>
+
+            <div class="join-step-item">
+              <div class="join-step-left">
+                <span class="step-badge">3</span>
+                <div>
+                  <div class="step-text-title" data-i18n="step3Title">Google Play에서 설치</div>
+                  <div class="step-text-desc" data-i18n="step3Desc">안드로이드 기기에서 테스트 앱을 다운로드합니다.</div>
+                </div>
+              </div>
+              <a href="https://play.google.com/store/apps/details?id=com.easy.budgetbook2026" class="btn btn-secondary btn-sm" target="_blank" rel="noopener" data-i18n="step3Btn">앱 설치</a>
+            </div>
+          </div>
+
+          <div class="testing-notice">
+            <ul>
+              <li data-i18n="testingNote1">반드시 안드로이드 Play 스토어에 로그인된 동일한 구글 계정으로 진행해 주세요.</li>
+              <li data-i18n="testingNote2">정식 출시 심사를 위해 설치 후 14일간 테스터 참여 상태를 유지해 주시면 큰 도움이 됩니다.</li>
+            </ul>
+          </div>
+
+          <div class="testing-feedback-row">
+            <a id="budgetFeedbackLink" href="mailto:sungs.dev.contact@gmail.com" class="btn btn-secondary btn-sm" data-i18n="betaFeedbackBtn">테스트 의견·버그 보내기</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <!-- 소개 섹션 -->
     <section id="about">
       <div class="section-head">
@@ -1220,7 +1492,7 @@
         <p data-i18n="contactDesc">앱 사용 중 오류 제보나 개선 아이디어가 있다면 언제든 메일로 보내주세요.</p>
       </div>
       <div class="contact-actions">
-        <a id="sendEmailLink" href="mailto:seongseok1111@gmail.com" class="btn btn-primary" data-i18n="sendEmailBtn">이메일 보내기</a>
+        <a id="sendEmailLink" href="mailto:sungs.dev.contact@gmail.com" class="btn btn-primary" data-i18n="sendEmailBtn">이메일 보내기</a>
         <button type="button" id="copyEmailBtn" class="btn btn-secondary" data-i18n="copyEmailBtn">주소 복사</button>
       </div>
     </section>
@@ -1269,11 +1541,11 @@
     <div class="slide-dots" id="lbDots"></div>
   </div>
 
-  <!-- 저장소의 lang.js 연결 (캐시 방지 파라미터 포함) -->
-  <script src="lang.js?v=2"></script>
+  <!-- 저장소의 lang.js 연결 -->
+  <script src="lang.js?v=3"></script>
   <script>
     (function () {
-      const CONTACT_EMAIL = "seongseok1111@gmail.com";
+      const CONTACT_EMAIL = "sungs.dev.contact@gmail.com";
 
       const SCREENSHOT_CANDIDATES = {
         exchange: [
@@ -1293,7 +1565,503 @@
           "images/minigame-2.png",
           "images/minigame-3.png",
           "images/minigame-4.png"
+        ],
+        budget: [
+          "images/budget-1.png",
+          "images/budget-2.png",
+          "images/budget-3.png",
+          "images/budget-4.png"
         ]
+      };
+
+      /* 비공개 테스트 섹션 18개 언어 번역 (lang.js와 자동 병합) */
+      const TESTING_I18N = {
+        ko: {
+          navTesting: "테스트",
+          heroTesting: "비공개 테스트 참여",
+          testingSectionTitle: "비공개 테스트 중인 앱",
+          betaBadge: "비공개 테스트 모집 중",
+          budgetName: "MyOwn 가계부",
+          budgetCat: "금융 · 간편 지출 관리",
+          budgetDesc: "복잡한 연동이나 회원가입 없이, 오늘 쓴 지출과 수입을 가장 빠르고 가볍게 기록할 수 있도록 만든 가계부 앱입니다. 정식 출시 전 누구나 바로 테스트에 참여해 보실 수 있습니다.",
+          budgetFeat1: "별도 로그인 없이 기기 내 안전하게 지출·수입 기록",
+          budgetFeat2: "카테고리별 월간 지출 현황과 직관적인 입력 화면",
+          budgetFeat3: "카드·결제 알림 기반 자동 입력 및 빠른 정리 지원",
+          stepsPanelTitle: "누구나 바로 참여할 수 있습니다",
+          stepsPanelSub: "아래 1단계 → 2단계 → 3단계 순서대로 누르면 별도 승인 대기 없이 즉시 설치됩니다.",
+          step1Title: "Google 그룹스 가입",
+          step1Desc: "테스터 권한을 받기 위해 그룹에 가입합니다.",
+          step1Btn: "그룹 가입",
+          step2Title: "테스터 참여 수락 (웹)",
+          step2Desc: "'테스터가 되기' 버튼을 눌러 참여를 확정합니다.",
+          step2Btn: "참여 수락",
+          step3Title: "Google Play에서 설치",
+          step3Desc: "안드로이드 기기에서 테스트 앱을 다운로드합니다.",
+          step3Btn: "앱 설치",
+          testingNote1: "반드시 안드로이드 Play 스토어에 로그인된 동일한 구글 계정으로 진행해 주세요.",
+          testingNote2: "정식 출시 심사를 위해 설치 후 14일간 테스터 참여 상태를 유지해 주시면 큰 도움이 됩니다.",
+          betaFeedbackBtn: "테스트 의견·버그 보내기",
+          budgetFeedbackSubject: "[MyOwn 가계부] 비공개 테스트 의견 및 버그 제보"
+        },
+        en: {
+          navTesting: "Beta Test",
+          heroTesting: "Join Closed Test",
+          testingSectionTitle: "Apps in Closed Testing",
+          betaBadge: "Closed Testing Open",
+          budgetName: "MyOwn Budget Book",
+          budgetCat: "Finance · Simple Expense Tracker",
+          budgetDesc: "A lightweight budget app built to record daily income and expenses fast—no sign-ups or complicated bank links. Anyone can join the closed test right now.",
+          budgetFeat1: "Record expenses locally on your device with no login required",
+          budgetFeat2: "Monthly category summaries with a clean, fast entry flow",
+          budgetFeat3: "Supports quick auto-entry from payment notifications",
+          stepsPanelTitle: "Join Instantly in 3 Steps",
+          stepsPanelSub: "Follow Steps 1 → 2 → 3 below to install immediately without waiting for manual approval.",
+          step1Title: "Join Google Group",
+          step1Desc: "Join the tester group to unlock closed-test access.",
+          step1Btn: "Join Group",
+          step2Title: "Opt In on the Web",
+          step2Desc: "Click 'Become a tester' to confirm participation.",
+          step2Btn: "Opt In",
+          step3Title: "Install on Google Play",
+          step3Desc: "Download the test app on your Android device.",
+          step3Btn: "Install App",
+          testingNote1: "Please use the exact same Google account signed in to Google Play on your Android phone.",
+          testingNote2: "Keeping your tester status active for 14 days after installation helps complete the public release review.",
+          betaFeedbackBtn: "Send Test Feedback / Bug Report",
+          budgetFeedbackSubject: "[MyOwn Budget Book] Closed Test Feedback"
+        },
+        id: {
+          navTesting: "Uji Coba",
+          heroTesting: "Ikut Uji Coba",
+          testingSectionTitle: "Aplikasi dalam Uji Coba Tertutup",
+          betaBadge: "Uji Coba Terbuka",
+          budgetName: "MyOwn Buku Anggaran",
+          budgetCat: "Keuangan · Catatan Pengeluaran",
+          budgetDesc: "Aplikasi keuangan ringan untuk mencatat pemasukan dan pengeluaran harian dengan cepat tanpa login rumit. Siapa saja bisa langsung ikut uji coba.",
+          budgetFeat1: "Catat pengeluaran secara aman di perangkat tanpa login",
+          budgetFeat2: "Ringkasan bulanan per kategori dan input cepat",
+          budgetFeat3: "Mendukung pencatatan otomatis dari notifikasi pembayaran",
+          stepsPanelTitle: "Gabung Langsung dalam 3 Langkah",
+          stepsPanelSub: "Ikuti Langkah 1 → 2 → 3 di bawah untuk langsung memasang tanpa menunggu persetujuan.",
+          step1Title: "Gabung Google Group",
+          step1Desc: "Bergabung ke grup penguji untuk membuka akses.",
+          step1Btn: "Gabung Grup",
+          step2Title: "Konfirmasi Penguji (Web)",
+          step2Desc: "Klik tombol 'Jadi penguji' untuk mengaktifkan akses.",
+          step2Btn: "Konfirmasi",
+          step3Title: "Pasang di Google Play",
+          step3Desc: "Unduh aplikasi uji coba di perangkat Android Anda.",
+          step3Btn: "Pasang App",
+          testingNote1: "Gunakan akun Google yang sama dengan Google Play di ponsel Android Anda.",
+          testingNote2: "Mohon pertahankan status penguji selama 14 hari setelah pemasangan untuk mendukung rilis resmi.",
+          betaFeedbackBtn: "Kirim Masukan / Laporan Bug",
+          budgetFeedbackSubject: "[MyOwn Buku Anggaran] Masukan Uji Coba"
+        },
+        ja: {
+          navTesting: "テスト",
+          heroTesting: "テストに参加",
+          testingSectionTitle: "クローズドテスト中のアプリ",
+          betaBadge: "テスター募集中",
+          budgetName: "MyOwn 家計簿",
+          budgetCat: "ファイナンス · かんたん支出管理",
+          budgetDesc: "会員登録や口座連携なしで、毎日の収支を素早く記録できる軽量家計簿アプリです。正式公開前にどなたでもすぐテストに参加できます。",
+          budgetFeat1: "ログイン不要で端末内に安全に収支を記録",
+          budgetFeat2: "カテゴリ別の月間集計と直感的な入力画面",
+          budgetFeat3: "決済通知からの自動入力・整理に対応",
+          stepsPanelTitle: "3ステップですぐに参加できます",
+          stepsPanelSub: "1 → 2 → 3 の順にタップすると承認待ちなしですぐインストールできます。",
+          step1Title: "Google グループに参加",
+          step1Desc: "テスター権限を得るためにグループへ参加します。",
+          step1Btn: "グループ参加",
+          step2Title: "テスター登録（Web）",
+          step2Desc: "「テスターになる」を押して参加を確定します。",
+          step2Btn: "参加確定",
+          step3Title: "Google Play からインストール",
+          step3Desc: "Android 端末にテスト版をインストールします。",
+          step3Btn: "インストール",
+          testingNote1: "Android の Google Play にログインしている同じ Google アカウントで進めてください。",
+          testingNote2: "正式リリース審査のため、インストール後 14 日間テスター状態を維持していただけると助かります。",
+          betaFeedbackBtn: "テストの感想・不具合を送る",
+          budgetFeedbackSubject: "[MyOwn 家計簿] クローズドテストのフィードバック"
+        },
+        zh: {
+          navTesting: "内测",
+          heroTesting: "参与封闭测试",
+          testingSectionTitle: "正在封闭测试的应用",
+          betaBadge: "招募测试员",
+          budgetName: "MyOwn 记账本",
+          budgetCat: "财务 · 轻简记账",
+          budgetDesc: "无需注册或绑定银行卡，快速记录每日收支的轻量记账应用。正式上架前，任何人都可直接加入测试。",
+          budgetFeat1: "无需登录，本地安全记录收支",
+          budgetFeat2: "按分类统计月度支出，输入快捷直观",
+          budgetFeat3: "支持通过支付通知快速自动记账",
+          stepsPanelTitle: "3 步即可立即参与",
+          stepsPanelSub: "按 1 → 2 → 3 顺序点击，无需等待人工审核即可直接安装。",
+          step1Title: "加入 Google 群组",
+          step1Desc: "加入测试群组以获取测试权限。",
+          step1Btn: "加入群组",
+          step2Title: "网页确认参与测试",
+          step2Desc: "点击“成为测试员”确认加入。",
+          step2Btn: "确认参与",
+          step3Title: "在 Google Play 安装",
+          step3Desc: "在安卓设备上下载测试版应用。",
+          step3Btn: "安装应用",
+          testingNote1: "请务必使用与手机 Google Play 登录一致的 Google 账号操作。",
+          testingNote2: "安装后请保持测试员状态 14 天，以协助完成正式上架审核。",
+          betaFeedbackBtn: "发送测试反馈 / Bug",
+          budgetFeedbackSubject: "[MyOwn 记账本] 封闭测试反馈"
+        },
+        "zh-TW": {
+          navTesting: "測試",
+          heroTesting: "參與封閉測試",
+          testingSectionTitle: "封閉測試中的應用程式",
+          betaBadge: "招募測試人員",
+          budgetName: "MyOwn 記帳本",
+          budgetCat: "財經 · 輕巧記帳",
+          budgetDesc: "無須註冊或繁瑣綁定，快速記錄每日收支的輕量記帳工具。正式上架前，任何人都可立即參與測試。",
+          budgetFeat1: "免登入，於裝置內安全記錄收支",
+          budgetFeat2: "分類月度統計搭配直覺輸入介面",
+          budgetFeat3: "支援透過付款通知快速自動記帳",
+          stepsPanelTitle: "3 步驟立即參與",
+          stepsPanelSub: "依序完成 1 → 2 → 3，無須等待審核即可馬上安裝。",
+          step1Title: "加入 Google 群組",
+          step1Desc: "加入測試群組以取得測試權限。",
+          step1Btn: "加入群組",
+          step2Title: "網頁確認成為測試人員",
+          step2Desc: "點擊「成為測試人員」確認參加。",
+          step2Btn: "確認參與",
+          step3Title: "於 Google Play 安裝",
+          step3Desc: "在 Android 裝置下載測試版應用程式。",
+          step3Btn: "安裝應用",
+          testingNote1: "請使用與手機 Google Play 登入相同的 Google 帳號進行操作。",
+          testingNote2: "安裝後請維持測試人員狀態 14 天，協助順利完成正式上架。",
+          betaFeedbackBtn: "寄送測試意見 / 錯誤回報",
+          budgetFeedbackSubject: "[MyOwn 記帳本] 封閉測試回饋"
+        },
+        vi: {
+          navTesting: "Thử nghiệm",
+          heroTesting: "Tham gia thử nghiệm",
+          testingSectionTitle: "Ứng dụng đang thử nghiệm kín",
+          betaBadge: "Mở đăng ký thử nghiệm",
+          budgetName: "MyOwn Sổ Chi Tiêu",
+          budgetCat: "Tài chính · Quản lý chi tiêu",
+          budgetDesc: "Ứng dụng ghi chép thu chi hằng ngày gọn nhẹ, không cần đăng ký tài khoản. Ai cũng có thể tham gia thử nghiệm ngay.",
+          budgetFeat1: "Ghi chép an toàn trên thiết bị, không cần đăng nhập",
+          budgetFeat2: "Thống kê theo danh mục và nhập liệu nhanh gọn",
+          budgetFeat3: "Hỗ trợ tự động ghi nhận từ thông báo thanh toán",
+          stepsPanelTitle: "Tham gia ngay với 3 bước",
+          stepsPanelSub: "Thực hiện lần lượt Bước 1 → 2 → 3 để cài đặt ngay không cần chờ duyệt.",
+          step1Title: "Tham gia Google Group",
+          step1Desc: "Vào nhóm thử nghiệm để mở quyền tải ứng dụng.",
+          step1Btn: "Vào nhóm",
+          step2Title: "Xác nhận thử nghiệm (Web)",
+          step2Desc: "Nhấn 'Trở thành người thử nghiệm' để xác nhận.",
+          step2Btn: "Xác nhận",
+          step3Title: "Cài đặt trên Google Play",
+          step3Desc: "Tải ứng dụng thử nghiệm trên thiết bị Android.",
+          step3Btn: "Cài đặt",
+          testingNote1: "Vui lòng dùng đúng tài khoản Google đang đăng nhập Google Play trên điện thoại.",
+          testingNote2: "Hãy duy trì trạng thái thử nghiệm 14 ngày sau khi cài để hỗ trợ phát hành chính thức.",
+          betaFeedbackBtn: "Gửi góp ý / Báo lỗi",
+          budgetFeedbackSubject: "[MyOwn Sổ Chi Tiêu] Góp ý thử nghiệm kín"
+        },
+        es: {
+          navTesting: "Pruebas",
+          heroTesting: "Unirse a la prueba",
+          testingSectionTitle: "Apps en prueba cerrada",
+          betaBadge: "Prueba cerrada abierta",
+          budgetName: "MyOwn Presupuesto",
+          budgetCat: "Finanzas · Control de gastos",
+          budgetDesc: "App ligera para anotar ingresos y gastos diarios al instante sin registros ni enlaces bancarios. Cualquiera puede probarla ahora.",
+          budgetFeat1: "Registro local seguro sin necesidad de iniciar sesión",
+          budgetFeat2: "Resumen mensual por categoría e ingreso rápido",
+          budgetFeat3: "Soporte de registro automático desde notificaciones de pago",
+          stepsPanelTitle: "Participa al instante en 3 pasos",
+          stepsPanelSub: "Sigue los pasos 1 → 2 → 3 para instalarla de inmediato sin esperar aprobación.",
+          step1Title: "Unirse a Google Groups",
+          step1Desc: "Únete al grupo de testers para desbloquear el acceso.",
+          step1Btn: "Unirse",
+          step2Title: "Aceptar prueba (Web)",
+          step2Desc: "Pulsa 'Convertirse en tester' para confirmar.",
+          step2Btn: "Aceptar",
+          step3Title: "Instalar en Google Play",
+          step3Desc: "Descarga la versión de prueba en tu Android.",
+          step3Btn: "Instalar",
+          testingNote1: "Usa exactamente la misma cuenta de Google que tienes en Google Play en tu teléfono.",
+          testingNote2: "Mantenerte inscrito durante 14 días tras instalar ayuda a aprobar el lanzamiento oficial.",
+          betaFeedbackBtn: "Enviar comentarios / errores",
+          budgetFeedbackSubject: "[MyOwn Presupuesto] Comentarios de prueba cerrada"
+        },
+        th: {
+          navTesting: "ทดสอบ",
+          heroTesting: "ร่วมทดสอบแอป",
+          testingSectionTitle: "แอปที่กำลังทดสอบแบบปิด",
+          betaBadge: "เปิดรับผู้ทดสอบ",
+          budgetName: "MyOwn บัญชีรายรับรายจ่าย",
+          budgetCat: "การเงิน · จดรายจ่ายง่ายๆ",
+          budgetDesc: "แอปบันทึกรายรับรายจ่ายที่เบาและรวดเร็ว ไม่ต้องสมัครสมาชิก ทุกคนสามารถเข้าร่วมทดสอบได้ทันที",
+          budgetFeat1: "บันทึกข้อมูลปลอดภัยในเครื่องโดยไม่ต้องล็อกอิน",
+          budgetFeat2: "สรุปรายเดือนแยกหมวดหมู่ พร้อมหน้าจอกรอกที่รวดเร็ว",
+          budgetFeat3: "รองรับการช่วยบันทึกจากการแจ้งเตือนการชำระเงิน",
+          stepsPanelTitle: "เข้าร่วมได้ทันทีใน 3 ขั้นตอน",
+          stepsPanelSub: "กดตามลำดับ 1 → 2 → 3 ด้านล่างเพื่อติดตั้งทันทีโดยไม่ต้องรออนุมัติ",
+          step1Title: "เข้าร่วม Google Group",
+          step1Desc: "เข้าร่วมกลุ่มเพื่อรับสิทธิ์การทดสอบ",
+          step1Btn: "เข้ากลุ่ม",
+          step2Title: "ยืนยันการเป็นผู้ทดสอบ (เว็บ)",
+          step2Desc: "กดปุ่ม 'เป็นผู้ทดสอบ' เพื่อยืนยันสิทธิ์",
+          step2Btn: "ยืนยันสิทธิ์",
+          step3Title: "ติดตั้งจาก Google Play",
+          step3Desc: "ดาวน์โหลดแอปทดสอบบนอุปกรณ์ Android",
+          step3Btn: "ติดตั้งแอป",
+          testingNote1: "กรุณาใช้บัญชี Google เดียวกับที่ลงชื่อเข้าใช้ Google Play บนมือถือ Android",
+          testingNote2: "โปรดคงสถานะผู้ทดสอบไว้ 14 วันหลังติดตั้งเพื่อช่วยในการตรวจสอบเปิดตัวจริง",
+          betaFeedbackBtn: "ส่งความคิดเห็น / แจ้งปัญหา",
+          budgetFeedbackSubject: "[MyOwn บัญชีรายรับรายจ่าย] ข้อเสนอแนะการทดสอบ"
+        },
+        fr: {
+          navTesting: "Test bêta",
+          heroTesting: "Rejoindre le test",
+          testingSectionTitle: "Apps en test fermé",
+          betaBadge: "Test fermé ouvert",
+          budgetName: "MyOwn Budget",
+          budgetCat: "Finance · Suivi des dépenses",
+          budgetDesc: "Application légère pour noter vos dépenses et revenus sans inscription ni liaison bancaire. Rejoignez le test dès maintenant.",
+          budgetFeat1: "Enregistrement local sécurisé sans connexion requise",
+          budgetFeat2: "Résumé mensuel par catégorie et saisie rapide",
+          budgetFeat3: "Aide à la saisie automatique via notifications de paiement",
+          stepsPanelTitle: "Participez en 3 étapes",
+          stepsPanelSub: "Suivez les étapes 1 → 2 → 3 pour installer immédiatement sans attente.",
+          step1Title: "Rejoindre le groupe Google",
+          step1Desc: "Rejoignez le groupe pour débloquer l'accès au test.",
+          step1Btn: "Rejoindre",
+          step2Title: "Accepter le test (Web)",
+          step2Desc: "Cliquez sur « Devenir testeur » pour confirmer.",
+          step2Btn: "Accepter",
+          step3Title: "Installer via Google Play",
+          step3Desc: "Téléchargez l'application sur votre appareil Android.",
+          step3Btn: "Installer",
+          testingNote1: "Utilisez le même compte Google que celui connecté au Play Store de votre téléphone.",
+          testingNote2: "Rester testeur pendant 14 jours après l'installation aide à valider la sortie publique.",
+          betaFeedbackBtn: "Envoyer un avis / bug",
+          budgetFeedbackSubject: "[MyOwn Budget] Retour de test fermé"
+        },
+        de: {
+          navTesting: "Beta-Test",
+          heroTesting: "Am Test teilnehmen",
+          testingSectionTitle: "Apps im geschlossenen Test",
+          betaBadge: "Tester gesucht",
+          budgetName: "MyOwn Haushaltsbuch",
+          budgetCat: "Finanzen · Ausgaben-Tracker",
+          budgetDesc: "Schlankes Haushaltsbuch für schnelle tägliche Einträge ohne Registrierung. Jeder kann sofort am Test teilnehmen.",
+          budgetFeat1: "Lokale Speicherung auf dem Gerät ohne Anmeldung",
+          budgetFeat2: "Monatsübersicht nach Kategorien & schnelle Eingabe",
+          budgetFeat3: "Unterstützung für automatische Erfassung aus Zahlungsbenachrichtigungen",
+          stepsPanelTitle: "In 3 Schritten sofort dabei",
+          stepsPanelSub: "Folge den Schritten 1 → 2 → 3 für die sofortige Installation ohne Wartezeit.",
+          step1Title: "Google-Gruppe beitreten",
+          step1Desc: "Gruppe beitreten, um den Testzugang freizuschalten.",
+          step1Btn: "Beitreten",
+          step2Title: "Im Web zustimmen",
+          step2Desc: "Auf „Tester werden“ klicken, um teilzunehmen.",
+          step2Btn: "Zustimmen",
+          step3Title: "Auf Google Play installieren",
+          step3Desc: "Test-App auf dein Android-Gerät herunterladen.",
+          step3Btn: "Installieren",
+          testingNote1: "Bitte dasselbe Google-Konto verwenden, mit dem Google Play auf dem Smartphone angemeldet ist.",
+          testingNote2: "Bitte den Tester-Status 14 Tage nach Installation aktiv lassen, um die Veröffentlichung zu unterstützen.",
+          betaFeedbackBtn: "Feedback / Fehler senden",
+          budgetFeedbackSubject: "[MyOwn Haushaltsbuch] Test-Feedback"
+        },
+        hi: {
+          navTesting: "परीक्षण",
+          heroTesting: "टेस्ट में शामिल हों",
+          testingSectionTitle: "क्लोज्ड टेस्टिंग में ऐप्स",
+          betaBadge: "क्लोज्ड टेस्टिंग खुली है",
+          budgetName: "MyOwn बजट बुक",
+          budgetCat: "वित्त · आसान खर्च रिकॉर्ड",
+          budgetDesc: "बिना लॉगिन के दैनिक आय और खर्च तेज़ी से दर्ज करने वाला हल्का ऐप। कोई भी अभी टेस्टिंग में जुड़ सकता है।",
+          budgetFeat1: "बिना साइन-इन के डिवाइस में सुरक्षित रिकॉर्ड",
+          budgetFeat2: "श्रेणी-अनुसार मासिक सारांश और तेज़ एंट्री",
+          budgetFeat3: "भुगतान नोटिफिकेशन से त्वरित ऑटो-एंट्री समर्थन",
+          stepsPanelTitle: "3 चरणों में तुरंत जुड़ें",
+          stepsPanelSub: "बिना प्रतीक्षा के इंस्टॉल करने के लिए चरण 1 → 2 → 3 का पालन करें।",
+          step1Title: "Google ग्रुप से जुड़ें",
+          step1Desc: "टेस्ट एक्सेस पाने के लिए ग्रुप जॉइन करें।",
+          step1Btn: "ग्रुप जुड़ें",
+          step2Title: "वेब पर टेस्टर बनें",
+          step2Desc: "'Become a tester' दबाकर पुष्टि करें।",
+          step2Btn: "पुष्टि करें",
+          step3Title: "Google Play से इंस्टॉल करें",
+          step3Desc: "अपने Android फ़ोन पर टेस्ट ऐप डाउनलोड करें।",
+          step3Btn: "इंस्टॉल करें",
+          testingNote1: "कृपया उसी Google खाते का उपयोग करें जो आपके Android के Play Store में लॉगिन है।",
+          testingNote2: "आधिकारिक रिलीज़ समीक्षा के लिए इंस्टॉल के बाद 14 दिनों तक टेस्टर बने रहें।",
+          betaFeedbackBtn: "फ़ीडबैक / बग भेजें",
+          budgetFeedbackSubject: "[MyOwn बजट बुक] टेस्ट फ़ीडबैक"
+        },
+        ur: {
+          navTesting: "ٹیسٹ",
+          heroTesting: "ٹیسٹ میں شامل ہوں",
+          testingSectionTitle: "کلوزڈ ٹیسٹنگ ایپس",
+          betaBadge: "ٹیسٹنگ کھلی ہے",
+          budgetName: "MyOwn بجٹ بک",
+          budgetCat: "فنانس · آسان اخراجات کا ریکارڈ",
+          budgetDesc: "بغیر لاگ ان کے روزانہ آمدن اور اخراجات تیزی سے درج کرنے کی ہلکی ایپ۔ کوئی بھی فوری شامل ہو سکتا ہے۔",
+          budgetFeat1: "لاگ ان کے بغیر ڈیوائس پر محفوظ ریکارڈ",
+          budgetFeat2: "ماہانہ کیٹیگری خلاصہ اور تیز انٹری",
+          budgetFeat3: "ادائیگی نوٹیفکیشن سے خودکار اندراج کی سہولت",
+          stepsPanelTitle: "3 آسان مراحل میں شامل ہوں",
+          stepsPanelSub: "بغیر انتظار انسٹال کرنے کے لیے مرحلہ 1 → 2 → 3 پر عمل کریں۔",
+          step1Title: "Google گروپ جوائن کریں",
+          step1Desc: "ٹیسٹ رسائی کے لیے گروپ میں شامل ہوں۔",
+          step1Btn: "گروپ جوائن",
+          step2Title: "ویب پر تصدیق کریں",
+          step2Desc: "ٹیسٹر بننے کے بٹن پر کلک کریں۔",
+          step2Btn: "تصدیق کریں",
+          step3Title: "Google Play سے انسٹال کریں",
+          step3Desc: "اپنے Android فون پر ایپ ڈاؤن لوڈ کریں۔",
+          step3Btn: "انسٹال کریں",
+          testingNote1: "براہ کرم وہی Google اکاؤنٹ استعمال کریں جو آپ کے Android کے Play Store میں لاگ ان ہے۔",
+          testingNote2: "باقاعدہ ریلیز کے لیے انسٹالیشن کے بعد 14 دن تک ٹیسٹر شامل رہیں۔",
+          betaFeedbackBtn: "رائے یا بگ رپورٹ بھیجیں",
+          budgetFeedbackSubject: "[MyOwn بجٹ بک] ٹیسٹ فیڈ بیک"
+        },
+        pt: {
+          navTesting: "Testes",
+          heroTesting: "Participar do teste",
+          testingSectionTitle: "Apps em teste fechado",
+          betaBadge: "Teste fechado aberto",
+          budgetName: "MyOwn Livro de Gastos",
+          budgetCat: "Finanças · Controle de gastos",
+          budgetDesc: "App leve para registrar despesas e receitas diárias sem cadastro nem vínculo bancário. Qualquer pessoa pode testar agora.",
+          budgetFeat1: "Registro local seguro sem precisar fazer login",
+          budgetFeat2: "Resumo mensal por categoria e entrada rápida",
+          budgetFeat3: "Suporte a registro automático por notificações de pagamento",
+          stepsPanelTitle: "Participe na hora em 3 passos",
+          stepsPanelSub: "Siga os passos 1 → 2 → 3 abaixo para instalar imediatamente sem aguardar aprovação.",
+          step1Title: "Entrar no Google Groups",
+          step1Desc: "Entre no grupo para liberar o acesso ao teste.",
+          step1Btn: "Entrar",
+          step2Title: "Aceitar na Web",
+          step2Desc: "Clique em 'Tornar-se um testador' para confirmar.",
+          step2Btn: "Aceitar",
+          step3Title: "Instalar no Google Play",
+          step3Desc: "Baixe o app de teste no seu Android.",
+          step3Btn: "Instalar",
+          testingNote1: "Use exatamente a mesma conta Google conectada à Play Store do seu celular.",
+          testingNote2: "Manter-se no teste por 14 dias após instalar ajuda na aprovação do lançamento oficial.",
+          betaFeedbackBtn: "Enviar feedback / erro",
+          budgetFeedbackSubject: "[MyOwn Livro de Gastos] Feedback de teste"
+        },
+        "pt-PT": {
+          navTesting: "Testes",
+          heroTesting: "Participar no teste",
+          testingSectionTitle: "Apps em teste fechado",
+          betaBadge: "Teste fechado aberto",
+          budgetName: "MyOwn Livro de Gastos",
+          budgetCat: "Finanças · Controlo de despesas",
+          budgetDesc: "App leve para registar despesas e receitas diárias sem registo nem ligações bancárias. Qualquer pessoa pode testar já.",
+          budgetFeat1: "Registo local seguro sem iniciar sessão",
+          budgetFeat2: "Resumo mensal por categoria e introdução rápida",
+          budgetFeat3: "Apoio ao registo automático via notificações de pagamento",
+          stepsPanelTitle: "Participe já em 3 passos",
+          stepsPanelSub: "Siga os passos 1 → 2 → 3 para instalar de imediato sem aguardar aprovação.",
+          step1Title: "Aderir ao Google Groups",
+          step1Desc: "Adira ao grupo para desbloquear o acesso ao teste.",
+          step1Btn: "Aderir",
+          step2Title: "Aceitar na Web",
+          step2Desc: "Clique em 'Tornar-se testador' para confirmar.",
+          step2Btn: "Aceitar",
+          step3Title: "Instalar no Google Play",
+          step3Desc: "Transfira a app de teste no seu Android.",
+          step3Btn: "Instalar",
+          testingNote1: "Utilize exatamente a mesma conta Google ligada à Play Store do seu telemóvel.",
+          testingNote2: "Manter-se no teste durante 14 dias após instalar ajuda na aprovação do lançamento público.",
+          betaFeedbackBtn: "Enviar feedback / erro",
+          budgetFeedbackSubject: "[MyOwn Livro de Gastos] Feedback de teste"
+        },
+        bn: {
+          navTesting: "টেস্ট",
+          heroTesting: "টেস্টে যোগ দিন",
+          testingSectionTitle: "ক্লোজড টেস্টিং অ্যাপ",
+          betaBadge: "টেস্টিং চালু আছে",
+          budgetName: "MyOwn বাজেট বুক",
+          budgetCat: "অর্থ · সহজ খরচ ব্যবস্থাপনা",
+          budgetDesc: "লগইন ছাড়াই দৈনিক আয়-ব্যয় দ্রুত হিসাব রাখার হালকা অ্যাপ। যে কেউ এখনই টেস্টে অংশ নিতে পারবেন।",
+          budgetFeat1: "লগইন ছাড়াই ডিভাইসে নিরাপদ সংরক্ষণ",
+          budgetFeat2: "ক্যাটাগরি অনুযায়ী মাসিক হিসাব ও দ্রুত এন্ট্রি",
+          budgetFeat3: "পেমেন্ট নোটিফিকেশন থেকে দ্রুত অটো-এন্ট্রি সুবিধা",
+          stepsPanelTitle: "৩ ধাপে এখনই যোগ দিন",
+          stepsPanelSub: "অনুমোদনের অপেক্ষা ছাড়াই ইনস্টল করতে ধাপ ১ → ২ → ৩ অনুসরণ করুন।",
+          step1Title: "Google গ্রুপে যোগ দিন",
+          step1Desc: "টেস্ট অ্যাক্সেস পেতে গ্রুপে জয়েন করুন।",
+          step1Btn: "গ্রুপে যোগ দিন",
+          step2Title: "ওয়েবে নিশ্চিত করুন",
+          step2Desc: "'Become a tester' বাটনে ক্লিক করুন।",
+          step2Btn: "নিশ্চিত করুন",
+          step3Title: "Google Play থেকে ইনস্টল",
+          step3Desc: "আপনার Android ফোনে টেস্ট অ্যাপ ডাউনলোড করুন।",
+          step3Btn: "ইনস্টল করুন",
+          testingNote1: "আপনার Android ফোনের Play Store-এ লগইন করা একই Google অ্যাকাউন্ট ব্যবহার করুন।",
+          testingNote2: "অফিশিয়াল রিলিজ রিভিউয়ের জন্য ইনস্টলের পর ১৪ দিন টেস্টার হিসেবে যুক্ত থাকুন।",
+          betaFeedbackBtn: "মতামত / বাগ পাঠান",
+          budgetFeedbackSubject: "[MyOwn বাজেট বুক] টেস্ট ফিডব্যাক"
+        },
+        ru: {
+          navTesting: "Тест",
+          heroTesting: "Участвовать в тесте",
+          testingSectionTitle: "Приложения в закрытом тесте",
+          betaBadge: "Набор тестировщиков",
+          budgetName: "MyOwn Бюджет",
+          budgetCat: "Финансы · Учёт расходов",
+          budgetDesc: "Лёгкое приложение для быстрого учёта доходов и расходов без регистрации и привязки карт. Присоединиться может каждый.",
+          budgetFeat1: "Локальное хранение на устройстве без входа в аккаунт",
+          budgetFeat2: "Месячная сводка по категориям и быстрый ввод",
+          budgetFeat3: "Поддержка автозаписи из уведомлений о платежах",
+          stepsPanelTitle: "Участие в 3 простых шага",
+          stepsPanelSub: "Выполните шаги 1 → 2 → 3, чтобы установить сразу без ожидания одобрения.",
+          step1Title: "Вступить в Google Группу",
+          step1Desc: "Откроет доступ к закрытому тестированию.",
+          step1Btn: "Вступить",
+          step2Title: "Подтвердить в браузере",
+          step2Desc: "Нажмите «Стать тестировщиком» для участия.",
+          step2Btn: "Подтвердить",
+          step3Title: "Установить из Google Play",
+          step3Desc: "Скачайте тестовую версию на Android.",
+          step3Btn: "Установить",
+          testingNote1: "Используйте тот же аккаунт Google, который выполнен в Google Play на вашем телефоне.",
+          testingNote2: "Сохранение статуса тестировщика 14 дней после установки поможет пройти публикацию.",
+          betaFeedbackBtn: "Отправить отзыв / ошибку",
+          budgetFeedbackSubject: "[MyOwn Бюджет] Отзыв о тестировании"
+        },
+        am: {
+          navTesting: "ሙከራ",
+          heroTesting: "ሙከራ ይቀላቀሉ",
+          testingSectionTitle: "በዝግ ሙከራ ላይ ያሉ መተግበሪያዎች",
+          betaBadge: "ዝግ ሙከራ ክፍት ነው",
+          budgetName: "MyOwn የበጀት መዝገብ",
+          budgetCat: "ፋይናንስ · ቀላል የወጪ መዝገብ",
+          budgetDesc: "ያለ ምዝገባ ዕለታዊ ገቢ እና ወጪን በፍጥነት ለመመዝገብ የተሰራ ቀላል መተግበሪያ። ማንኛውም ሰው አሁን መቀላቀል ይችላል።",
+          budgetFeat1: "ያለ መግቢያ በመሣሪያዎ ላይ በደህንነት ይመዝግቡ",
+          budgetFeat2: "ወርሃዊ የምድብ ማጠቃለያ እና ፈጣን ማስገቢያ",
+          budgetFeat3: "ከክፍያ ማሳወቂያዎች ፈጣን ራስ-ሰር ምዝገባ ድጋፍ",
+          stepsPanelTitle: "በ3 ደረጃዎች ወዲያውኑ ይቀላቀሉ",
+          stepsPanelSub: "ያለ መጠበቅ ለመጫን ደረጃ 1 → 2 → 3 ይከተሉ።",
+          step1Title: "Google ቡድን ይቀላቀሉ",
+          step1Desc: "የሙከራ ፈቃድ ለማግኘት ቡድኑን ይቀላቀሉ።",
+          step1Btn: "ቡድን ይቀላቀሉ",
+          step2Title: "በድር ላይ ያረጋግጡ",
+          step2Desc: "ተሳትፎን ለማረጋገጥ 'Become a tester' ይጫኑ።",
+          step2Btn: "ያረጋግጡ",
+          step3Title: "ከGoogle Play ይጫኑ",
+          step3Desc: "የሙከራ መተግበሪያውን በAndroid ላይ ያውርዱ።",
+          step3Btn: "ይጫኑ",
+          testingNote1: "በስልክዎ Play Store ላይ የገቡበትን ተመሳሳይ የGoogle መለያ ይጠቀሙ።",
+          testingNote2: "ከጫኑ በኋላ ለ14 ቀናት ሞካሪ ሆነው መቆየትዎ ይፋዊ ልቀትን ያግዛል።",
+          betaFeedbackBtn: "አስተያየት / ስህተት ይላኩ",
+          budgetFeedbackSubject: "[MyOwn የበጀት መዝገብ] የሙከራ አስተያየት"
+        }
       };
 
       const LANGS = Array.isArray(window.SITE_LANGS) && window.SITE_LANGS.length
@@ -1309,7 +2077,7 @@
       let copyTimer = null;
 
       /* 앱별 존재하는 스크린샷만 원래 순서대로 자동 로드 */
-      const loadedGalleries = { exchange: [], unit: [], minigame: [] };
+      const loadedGalleries = { exchange: [], unit: [], minigame: [], budget: [] };
       let lbImages = [];
       let lbIndex = 0;
 
@@ -1392,6 +2160,7 @@
       setupAppThumbnails("exchange", "exchangePreviewWrap", "exchangeThumbs");
       setupAppThumbnails("unit", "unitPreviewWrap", "unitThumbs");
       setupAppThumbnails("minigame", "minigamePreviewWrap", "minigameThumbs");
+      setupAppThumbnails("budget", "budgetPreviewWrap", "budgetThumbs");
 
       lbPrevBtn.addEventListener("click", () => renderLightbox(lbIndex - 1));
       lbNextBtn.addEventListener("click", () => renderLightbox(lbIndex + 1));
@@ -1407,13 +2176,18 @@
       const langSearchInput = document.getElementById("langSearchInput");
       const langGrid = document.getElementById("langGrid");
       const sendEmailLink = document.getElementById("sendEmailLink");
+      const budgetFeedbackLink = document.getElementById("budgetFeedbackLink");
       const copyEmailBtn = document.getElementById("copyEmailBtn");
 
-      function getDict(code) {
-        if (I18N[code]) return I18N[code];
+      function resolveMap(map, code) {
+        if (map[code]) return map[code];
         const base = String(code || "").split("-")[0];
-        if (I18N[base]) return I18N[base];
-        return I18N.en || I18N.ko || {};
+        if (map[base]) return map[base];
+        return map.en || map.ko || {};
+      }
+
+      function getDict(code) {
+        return Object.assign({}, resolveMap(I18N, code), resolveMap(TESTING_I18N, code));
       }
 
       function applyLanguage(code) {
@@ -1442,8 +2216,11 @@
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
 
-        const subject = encodeURIComponent(dict.contactSubject || "[MyOwn] App Inquiry");
-        sendEmailLink.href = `mailto:${CONTACT_EMAIL}?subject=${subject}`;
+        const contactSubject = encodeURIComponent(dict.contactSubject || "[MyOwn] App Inquiry");
+        sendEmailLink.href = `mailto:${CONTACT_EMAIL}?subject=${contactSubject}`;
+
+        const budgetSubject = encodeURIComponent(dict.budgetFeedbackSubject || "[MyOwn Budget Book] Closed Test Feedback");
+        budgetFeedbackLink.href = `mailto:${CONTACT_EMAIL}?subject=${budgetSubject}`;
 
         document.getElementById("langModalTitle").textContent = dict.langModalTitle || "Select Language";
         langSearchInput.placeholder = dict.langModalSearch || "Search language...";
